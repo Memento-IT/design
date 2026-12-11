@@ -44,9 +44,7 @@ const attrs = useAttrs();
         decorative
         :status="status"
       />
-      <div class="min-w-0 flex-1 break-words">
-        <slot />
-      </div>
+      <div class="min-w-0 flex-1 break-words"><slot /></div>
     </template>
   </OvMessage>
 </template>

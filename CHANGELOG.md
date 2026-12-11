@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.1.2 (2026-12-11)
+
+- Fix: 0.1.0's lint auto-fix had moved some elements' text onto lines of its own, which Vue renders
+  as spaces (a breadcrumb read "Settings / Repositories"). The templates are back to Atlas' and
+  ESLint no longer reflows element content.
+
 ## 0.1.1 (2026-12-11)
 
 - `@memento/ui/vite`: `mementoUiOptimizeDeps` for an app's `vite.config.ts` (its list is tested against the kit's imports).

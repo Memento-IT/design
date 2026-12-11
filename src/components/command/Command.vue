@@ -221,9 +221,7 @@ const passThrough = (withEmpty: boolean) => ({
         <slot
           name="option"
           :option="option"
-        >
-          {{ option.label }}
-        </slot>
+        >{{ option.label }}</slot>
         <span
           v-if="option.shortcut"
           class="ml-auto flex shrink-0 items-center gap-1 text-xs text-muted-foreground"

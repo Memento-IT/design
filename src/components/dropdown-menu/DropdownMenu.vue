@@ -473,9 +473,7 @@ const pt = computed(() => ({
         <slot
           :item="asLabel(ov)"
           name="label"
-        >
-          {{ asLabel(ov).label }}
-        </slot>
+        >{{ asLabel(ov).label }}</slot>
       </div>
     </template>
   </OvMenu>
