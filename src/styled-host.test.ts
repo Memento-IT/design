@@ -8,11 +8,13 @@ import { Breadcrumb } from "./components/breadcrumb";
 import { Button } from "./components/button";
 import { Callout } from "./components/callout";
 import { Checkbox } from "./components/checkbox";
+import { Combobox } from "./components/combobox";
 import { Command } from "./components/command";
 import { Dialog, DialogContent, DialogTitle } from "./components/dialog";
 import { DropdownMenu } from "./components/dropdown-menu";
 import { Input } from "./components/input";
 import { Popover, PopoverContent, PopoverTrigger } from "./components/popover";
+import { SegmentedControl } from "./components/segmented-control";
 import { Select } from "./components/select";
 import { Sheet, SheetContent, SheetTitle } from "./components/sheet";
 import { Skeleton } from "./components/skeleton";
@@ -62,11 +64,13 @@ describe("in an app that runs OpenVue styled", () => {
         Button: () => h(Button, null, () => "Save"),
         Callout: () => h(Callout, null, () => "Note"),
         Checkbox: () => h(Checkbox, { modelValue: true }),
+        Combobox: () => h(Combobox, { options: [{ value: "a", label: "srv-01" }], modelValue: "a", clearable: true }),
         Command: () => h(Command, { groups: [{ heading: "Servers", options: [{ value: "a", label: "srv-01", select: () => {} }] }] }),
         Dialog: () => h(Dialog, { open: true }, () => h(DialogContent, null, () => h(DialogTitle, null, () => "Dialog"))),
         DropdownMenu: () => h(DropdownMenu, { items: [{ label: "Open" }] }, () => h(Button, null, () => "More")),
         Input: () => h(Input, { modelValue: "x" }),
         Popover: () => h(Popover, { open: true }, () => [h(PopoverTrigger, null, () => "Open"), h(PopoverContent, null, () => "Body")]),
+        SegmentedControl: () => h(SegmentedControl, { options: [{ value: "a", label: "Week" }, { value: "b", label: "Month" }], modelValue: "a" }),
         Select: () => h(Select, { options: [{ value: "a", label: "A" }], modelValue: "a" }),
         Sheet: () => h(Sheet, { open: true }, () => h(SheetContent, null, () => h(SheetTitle, null, () => "Sheet"))),
         Skeleton: () => h(Skeleton, { class: "h-4" }),

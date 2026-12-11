@@ -1,6 +1,6 @@
 ---
 title: Components
-description: "The kit's thirty parts, by what they are for. Each page shows it working, says when to use it, and gives the code."
+description: "The kit's parts, by what they are for. Each page shows it working, says when to use it, and gives the code."
 ---
 
 Every part is drawn with the kit's tokens and works in the light and the dark theme, with a keyboard and on a phone. Pick by what the screen has to do.
@@ -21,6 +21,8 @@ Every part is drawn with the kit's tokens and works in the light and the dark th
 | [Textarea](./textarea.html) | A box for text longer than a line, that grows as the reader writes. |
 | [Select](./select.html) | A choice of one from a list that opens under the field, drawn and worked like the rest of the kit. |
 | [Native select](./native-select.html) | The browser's own drop-down, drawn like the kit's fields, for plain lists of options. |
+| [Combobox](./combobox.html) | A field to type into to find one item in a long list, with a button that lists them all. |
+| [Segmented control](./segmented-control.html) | Two to five options side by side, one always picked: a period, a status filter, a way to sign in. |
 | [Checkbox](./checkbox.html) | A box to tick, for a choice that is on or off, or for picking several things from a list. |
 | [Switch](./switch.html) | Turns one setting on or off, at once, without a save button. |
 | [Label](./label.html) | The name of a field or a control. A click on it moves to the field or ticks the box. |

@@ -1,5 +1,18 @@
 # Changelog
 
+## 0.2.0 (unreleased)
+
+- `SegmentedControl` (`@memento/ui/segmented-control`): two to five options side by side, one
+  picked, on OpenVue's SelectButton with the tabs' look. A radio group (one Tab stop, arrows move
+  and pick); `options`, `v-model`, `default-value`, `allow-empty` (off), `fluid`, `size`,
+  `disabled`, `#option`.
+- `Combobox` (`@memento/ui/combobox`): a field to type into to find one item in a long list, on
+  OpenVue's AutoComplete with `Select`'s list. `v-model` is the value (typed text is a search); it
+  filters `options` (or groups) itself, ignoring case and accents, or leaves it to `@search`;
+  leaving the field puts back the picked item over a text that names nothing; Escape leaves a
+  surrounding sheet open; `dropdown`, `clearable`, `empty-message`, `#leading` (a mark in the list
+  and the field), `#option`. The site's gates check it open.
+
 ## 0.1.3 (2026-12-11)
 
 - `.monogram` is the kit's: `ListRow`'s `hue` works without app CSS (an app that defined it, such
