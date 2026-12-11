@@ -7,6 +7,15 @@
   a year, a period (`selection-mode="range"`), a time (`time-only`) or the calendar alone (`inline`).
   Escape closes it and nothing else; it opens on a press, not on focus.
 
+- `NumberInput` (`@memento/ui/number-input`), on OpenVue's InputNumber: a number field drawn like
+  `Input`, tabular figures, `align`, a currency or a suffix, optional minus/plus buttons (greyed at
+  `min`/`max`, a finger's press does not open the keyboard). `v-model` is a `number` or `null`; the
+  phone's pad is `decimal` unless `max-fraction-digits` is 0.
+- `PasswordInput` (`@memento/ui/password-input`), on OpenVue's Password: a show/hide toggle that
+  keeps the focus in the field, and with `feedback` an inline strength meter (weak red, medium
+  orange, strong grey) instead of OpenVue's floating panel. Words from the app's OpenVue locale or
+  props.
+
 ## 0.1.3 (2026-12-11)
 
 - `.monogram` is the kit's: `ListRow`'s `hue` works without app CSS (an app that defined it, such

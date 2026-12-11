@@ -34,6 +34,8 @@ export const COMPONENTS: NavLink[] = [
     ["List row", "list-row"],
     ["List section", "list-section"],
     ["Native select", "native-select"],
+    ["Number input", "number-input"],
+    ["Password input", "password-input"],
     ["Popover", "popover"],
     ["Property list", "property-list"],
     ["Select", "select"],
