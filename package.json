@@ -56,7 +56,8 @@
         "check": "pnpm lint && pnpm typecheck && pnpm test",
         "docs:dev": "vitepress dev docs --port 5393",
         "docs:build": "vitepress build docs",
-        "docs:preview": "vitepress preview docs --port 5393"
+        "docs:preview": "vitepress preview docs --port 5393",
+        "test:gates": "node scripts/site-gates.mjs"
     },
     "dependencies": {
         "@floating-ui/dom": "1.8.0",
