@@ -28,6 +28,7 @@ const attrs = useAttrs();
       },
       activeBar: { class: 'hidden' },
     }"
+    unstyled
   >
     <slot />
   </OvTabList>

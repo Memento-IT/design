@@ -49,6 +49,7 @@ const text = computed(() => (modelValue.value === undefined ? undefined : String
       'aria-invalid:ring-destructive/20 dark:aria-invalid:ring-destructive/40 aria-invalid:border-destructive',
       props.class,
     ) } }"
+    unstyled
     @update:model-value="update"
   />
 </template>

@@ -43,6 +43,7 @@ const LINK = "truncate text-muted-foreground no-underline transition-colors hove
         class: cn('inline-flex min-w-0 items-center gap-1.5', (context.item['crumb'] as BreadcrumbCrumb).class),
       }),
     }"
+    unstyled
   >
     <template #separator>/</template>
     <template #item="{ item }">

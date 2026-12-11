@@ -26,6 +26,10 @@ const props = withDefaults(defineProps<Props>(), {
 
 // Otherwise OpenVue's Button, unstyled: its root takes our classes, the label is our slot. (No
 // comments in the template: in dev a comment between the branches makes the root a fragment.)
+// `button` goes to OpenVue as `BUTTON`, its own default: it draws `as` through
+// resolveDynamicComponent, which resolves a lowercase `button` to the component itself (its name
+// is Button), so a second OpenVue Button rendered inside the first, without our `unstyled`.
+const element = () => (props.as === "button" ? "BUTTON" : props.as);
 const classes = () => cn(buttonVariants({ variant: props.variant, size: props.size }), props.loading && "disabled:opacity-70", props.class);
 </script>
 
@@ -43,12 +47,13 @@ const classes = () => cn(buttonVariants({ variant: props.variant, size: props.si
   <OvButton
     v-else
     :aria-busy="loading || undefined"
-    :as="as"
+    :as="element()"
     :data-size="size"
     data-slot="button"
     :data-variant="variant"
     :disabled="disabled || loading || undefined"
     :pt="{ root: { class: classes() } }"
+    unstyled
   >
     <LoaderCircle
       v-if="loading"
