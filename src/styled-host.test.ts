@@ -9,12 +9,14 @@ import { Button } from "./components/button";
 import { Callout } from "./components/callout";
 import { Checkbox } from "./components/checkbox";
 import { Command } from "./components/command";
+import { ConfirmHost, useConfirm } from "./components/confirm";
 import { Dialog, DialogContent, DialogTitle } from "./components/dialog";
 import { DropdownMenu } from "./components/dropdown-menu";
+import { FileUpload } from "./components/file-upload";
 import { Input } from "./components/input";
 import { Popover, PopoverContent, PopoverTrigger } from "./components/popover";
 import { Select } from "./components/select";
-import { Sheet, SheetContent, SheetTitle } from "./components/sheet";
+import { Sheet, SheetBody, SheetContent, SheetHeader, SheetTitle } from "./components/sheet";
 import { Skeleton } from "./components/skeleton";
 import { Switch } from "./components/switch";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "./components/tabs";
@@ -42,6 +44,12 @@ beforeAll(() => {
     testConfig.global.plugins.push([OpenVue, { unstyled: false, ripple: false }]);
 });
 
+/** A host with a question already asked, as an app's code would ask it. */
+const AskedConfirm = defineComponent(() => {
+    void useConfirm()({ title: "Delete?", description: "Gone for good.", confirmLabel: "Delete", destructive: true });
+    return () => h(ConfirmHost, { cancelLabel: "Cancel" });
+});
+
 async function render (node: () => ReturnType<typeof h> | ReturnType<typeof h>[]) {
     mount(defineComponent(() => node), { attachTo: document.body });
     await flushPromises();
@@ -63,12 +71,19 @@ describe("in an app that runs OpenVue styled", () => {
         Callout: () => h(Callout, null, () => "Note"),
         Checkbox: () => h(Checkbox, { modelValue: true }),
         Command: () => h(Command, { groups: [{ heading: "Servers", options: [{ value: "a", label: "srv-01", select: () => {} }] }] }),
+        Confirm: () => h(AskedConfirm),
         Dialog: () => h(Dialog, { open: true }, () => h(DialogContent, null, () => h(DialogTitle, null, () => "Dialog"))),
         DropdownMenu: () => h(DropdownMenu, { items: [{ label: "Open" }] }, () => h(Button, null, () => "More")),
+        FileUpload: () => h(FileUpload, { label: "Upload" }),
+        FileUploadDropzone: () => h(FileUpload, { variant: "dropzone", loading: true, error: "Too big" }),
         Input: () => h(Input, { modelValue: "x" }),
         Popover: () => h(Popover, { open: true }, () => [h(PopoverTrigger, null, () => "Open"), h(PopoverContent, null, () => "Body")]),
         Select: () => h(Select, { options: [{ value: "a", label: "A" }], modelValue: "a" }),
         Sheet: () => h(Sheet, { open: true }, () => h(SheetContent, null, () => h(SheetTitle, null, () => "Sheet"))),
+        SheetBottom: () => h(Sheet, { open: true }, () => h(SheetContent, { side: "bottom" }, () => [
+            h(SheetHeader, null, () => h(SheetTitle, null, () => "Sheet")),
+            h(SheetBody, null, () => "Body"),
+        ])),
         Skeleton: () => h(Skeleton, { class: "h-4" }),
         Switch: () => h(Switch, { modelValue: true }),
         Tabs: () => h(Tabs, { defaultValue: "a" }, () => [
