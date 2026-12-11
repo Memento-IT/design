@@ -9,7 +9,7 @@ import { Slot } from "../../lib/slot";
  * One row of a list, the way T3 Code draws them: no card, rows separated by space. A leading
  * monogram (from `monogram`, e.g. a repo's initials) or the `leading` slot (an icon), the title,
  * one meta line under it, and on the right the time (mono) and the status. `hue` tints the
- * monogram (`.monogram`, a repo's colour from `lib/monogram.ts`). Give it `as="a"` /
+ * monogram (`.monogram` in theme.css; any hue 0–360, e.g. one derived from a repo's name). Give it `as="a"` /
  * `:as="RouterLink"` to make the whole row the link (`as-child` lends the row's look to the one
  * element in its slot instead).
  */

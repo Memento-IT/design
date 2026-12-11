@@ -304,6 +304,18 @@
   }
 }
 
+/* A monogram's tint (ListRow's `hue`, `--mono-h`, 0–360): grey, like everything that is not a
+   signal (the colour rule above), leaning only barely to the hue, so the letters tell the items
+   apart without a colour meaning anything. Without a hue it leans to the brand's. */
+.monogram {
+  background: oklch(0.93 0.008 var(--mono-h, var(--brand-hue)));
+  color: oklch(0.42 0.015 var(--mono-h, var(--brand-hue)));
+}
+.dark .monogram {
+  background: oklch(0.28 0.008 var(--mono-h, var(--brand-hue)));
+  color: oklch(0.82 0.012 var(--mono-h, var(--brand-hue)));
+}
+
 /* The phone's shape (#188). `viewport-fit=cover` draws under the notch and the home indicator, so
    the shell pads by the safe areas (0 in a browser tab). `--kb` is the on-screen keyboard's height
    (`lib/keyboard-inset.ts`): composers and sheets keep clear of it. */

@@ -54,6 +54,29 @@ useMutationObserver(document.documentElement, () => (dark.value = isDark()), { a
 
 <style>
 /*
+ * The kit's font and the toast layer of the stacking scale, not vue-sonner's system font and its
+ * z-index of a billion. The icons follow the colour rule: red is broken, orange waits on you, blue
+ * is the product at work; done is grey, like everything that is fine.
+ */
+[data-sonner-toaster][data-sonner-theme] {
+  font-family: var(--font-sans);
+  z-index: var(--z-toast);
+}
+[data-sonner-toaster][data-sonner-theme] [data-sonner-toast] [data-icon] {
+  color: var(--muted-foreground);
+}
+[data-sonner-toaster][data-sonner-theme] [data-sonner-toast][data-type="error"] [data-icon] {
+  color: var(--destructive-foreground);
+}
+[data-sonner-toaster][data-sonner-theme] [data-sonner-toast][data-type="warning"] [data-icon] {
+  color: var(--warning-foreground);
+}
+[data-sonner-toaster][data-sonner-theme] [data-sonner-toast][data-type="info"] [data-icon],
+[data-sonner-toaster][data-sonner-theme] [data-sonner-toast][data-type="loading"] [data-icon] {
+  color: var(--info-foreground);
+}
+
+/*
  * The close button as the design system's ghost icon button, inside the toast's top-right corner,
  * instead of Sonner's bordered circle hanging off the top-left one. The selectors outrank
  * vue-sonner's own (theme and hover rules included), whatever order the two sheets load in.

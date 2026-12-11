@@ -7,6 +7,7 @@ import { ListRow } from "@memento/ui/list-row";
     <ListRow
       as="a"
       href="#ticket-4021"
+      :hue="200"
       meta="Fjord Logistikk AS · Ingrid Berg"
       monogram="FL"
       status="waiting"
@@ -16,6 +17,7 @@ import { ListRow } from "@memento/ui/list-row";
     <ListRow
       as="a"
       href="#ticket-4019"
+      :hue="40"
       meta="Bergen Bygg AS · srv-bygg-02"
       monogram="BB"
       status="running"
@@ -25,6 +27,7 @@ import { ListRow } from "@memento/ui/list-row";
     <ListRow
       as="a"
       href="#ticket-4017"
+      :hue="200"
       meta="Fjord Logistikk AS · Microsoft 365"
       monogram="FL"
       status="failed"
@@ -34,6 +37,7 @@ import { ListRow } from "@memento/ui/list-row";
     <ListRow
       as="a"
       href="#ticket-4012"
+      :hue="320"
       meta="Nordlys Regnskap AS · Printer"
       monogram="NR"
       status="done"
