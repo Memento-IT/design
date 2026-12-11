@@ -1,0 +1,83 @@
+---
+title: Components
+description: "The kit's thirty parts, by what they are for. Each page shows it working, says when to use it, and gives the code."
+---
+
+Every part is drawn with the kit's tokens and works in the light and the dark theme, with a keyboard and on a phone. Pick by what the screen has to do.
+
+## Actions
+
+| Part | What it is for |
+| --- | --- |
+| [Button](./button.html) | What the reader presses to do something. One blue button per page, quiet buttons for the rest. |
+| [Dropdown menu](./dropdown-menu.html) | A short list of actions or choices that opens from a button. The way to keep a row or a toolbar to one visible button. |
+| [Command](./command.html) | A search box over a list of actions and pages. Type to narrow it, arrows to move, Enter to run. |
+
+## Forms
+
+| Part | What it is for |
+| --- | --- |
+| [Input](./input.html) | A one-line text field, with its label above it and a hint or an error under it. |
+| [Textarea](./textarea.html) | A box for text longer than a line, that grows as the reader writes. |
+| [Select](./select.html) | A choice of one from a list that opens under the field, drawn and worked like the rest of the kit. |
+| [Native select](./native-select.html) | The browser's own drop-down, drawn like the kit's fields, for plain lists of options. |
+| [Checkbox](./checkbox.html) | A box to tick, for a choice that is on or off, or for picking several things from a list. |
+| [Switch](./switch.html) | Turns one setting on or off, at once, without a save button. |
+| [Label](./label.html) | The name of a field or a control. A click on it moves to the field or ticks the box. |
+
+## Over the page
+
+| Part | What it is for |
+| --- | --- |
+| [Dialog](./dialog.html) | A panel in front of the page for a short task (a small form, a detail) that the reader finishes or closes. |
+| [Alert dialog](./alert-dialog.html) | A question in front of the page before an action that cannot be undone. The reader answers it before going on. |
+| [Sheet](./sheet.html) | A panel that slides in from an edge of the screen over the page, for filters, a menu or a record's detail. |
+| [Popover](./popover.html) | A small panel that opens from a button, next to it, for a detail or a quick change, without leaving the page. |
+| [Tooltip](./tooltip.html) | A short label that appears when the pointer rests on a control, or the keyboard reaches it. |
+
+## Telling the reader something
+
+| Part | What it is for |
+| --- | --- |
+| [Status dot](./status-dot.html) | A small mark for the state of a thing, always with its word. It carries the kit's colour rule. |
+| [Badge](./badge.html) | A short word beside a name. Its colour follows the kit's rule; most badges are only a word in a colour. |
+| [Callout](./callout.html) | A one-line note above a page's content, with a status mark that carries the colour. |
+| [Alert](./alert.html) | A box at the top of a page or a section that says something the reader must know before going on. |
+| [Sonner (toasts)](./sonner.html) | A short message in the corner that confirms what the reader just did, then goes away. |
+| [Empty](./empty.html) | What a list or a page shows when it has nothing to show, and the way to its first item. |
+| [Skeleton](./skeleton.html) | Grey shapes where content is about to appear, so the page does not jump when it arrives. |
+
+## Lists and data
+
+| Part | What it is for |
+| --- | --- |
+| [List row](./list-row.html) | One thing in a list, on one line: its mark, its name, one line of detail, and on the right its time and status. |
+| [List section](./list-section.html) | A titled group of rows that folds: a quiet header with the group's name and count, the rows under it. |
+| [Table](./table.html) | Rows and columns, for values the reader compares down a column. |
+| [Property list](./property-list.html) | The state of one thing at a glance, under its title: small grey labels over quiet values. |
+
+## Finding the way
+
+| Part | What it is for |
+| --- | --- |
+| [Breadcrumb](./breadcrumb.html) | The trail from the top of the app to the page you are on, in the top bar. The way back up. |
+| [Tabs](./tabs.html) | Several views of one thing, one at a time, under a row of tabs. |
+| [Kbd](./kbd.html) | A key on the keyboard, drawn as a small grey key, for shortcuts in text, menus and tooltips. |
+| [Theme toggle](./theme-toggle.html) | Lets the reader pick light, dark, or whatever their device uses. |
+
+::: details For developers
+
+Each part is a folder in `src/components/` and a subpath of the package:
+
+```ts
+import { Button } from "@memento/ui/button";
+import { DropdownMenu, type DropdownMenuEntry } from "@memento/ui/dropdown-menu";
+```
+
+OpenVue gives the behaviour (keyboard, focus, ARIA), unstyled; the classes give the look, on the
+tokens. The data controls take arrays (`DropdownMenu :items`, `Select :options`,
+`Command :groups`, `Breadcrumb :items`); the layout parts are compositional
+(`Dialog` / `DialogContent` / `DialogTitle` / …). `as-child` lends a part's look and behaviour to
+its one child (a `RouterLink`, an `<a>`). Every part takes a `class`, merged last.
+
+:::

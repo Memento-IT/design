@@ -1,0 +1,44 @@
+<script setup lang="ts">
+import { ListRow } from "@memento/ui/list-row";
+</script>
+
+<template>
+  <div class="rows">
+    <ListRow
+      as="a"
+      href="#ticket-4021"
+      meta="Fjord Logistikk AS · Ingrid Berg"
+      monogram="FL"
+      status="waiting"
+      time="09:12"
+      title="New laptop for the warehouse office"
+    />
+    <ListRow
+      as="a"
+      href="#ticket-4019"
+      meta="Bergen Bygg AS · srv-bygg-02"
+      monogram="BB"
+      status="running"
+      time="08:47"
+      title="Restore last night's backup"
+    />
+    <ListRow
+      as="a"
+      href="#ticket-4017"
+      meta="Fjord Logistikk AS · Microsoft 365"
+      monogram="FL"
+      status="failed"
+      time="Yesterday"
+      title="Licence renewal was refused"
+    />
+    <ListRow
+      as="a"
+      href="#ticket-4012"
+      meta="Nordlys Regnskap AS · Printer"
+      monogram="NR"
+      status="done"
+      time="Mon"
+      title="Printer on the second floor"
+    />
+  </div>
+</template>
