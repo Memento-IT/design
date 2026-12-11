@@ -3,16 +3,9 @@ import ui from "@drwade/eslint-config/ui";
 
 export default [
     ...config,
-    // Colours come from the design tokens (handbook ci.md § UI gates); theme.ts defines them.
+    // Colours come from the tokens in src/styles/theme.css, never typed in place (handbook ci.md, UI gates).
     ...ui,
-    { files: ["services/client/src/theme.ts"], rules: { "no-restricted-syntax": "off" } },
-    {
-        ignores: [
-            "**/dist/**",
-            "**/coverage/**",
-            "**/src/generated/**",
-            "playwright-report/**",
-            "test-results/**"
-        ]
-    }
+    // Optional props are optional: undefined is their default (TypeScript says so).
+    { files: ["**/*.vue"], rules: { "vue/require-default-prop": "off" } },
+    { ignores: ["**/dist/**", "**/coverage/**", "**/.vitepress/cache/**", "**/.vitepress/dist/**"] }
 ];

@@ -1,8 +1,6 @@
 node_modules/
 dist/
 coverage/
-.env
+docs/.vitepress/cache/
+docs/.vitepress/dist/
 *.tsbuildinfo
-packages/database/src/generated/
-playwright-report/
-test-results/

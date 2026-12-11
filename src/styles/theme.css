@@ -1,0 +1,347 @@
+/*
+ * @memento/ui's tokens and base styles. Import after Tailwind and tw-animate-css, then point
+ * Tailwind at the kit's classes:
+ *
+ *   @import 'tailwindcss';
+ *   @import 'tw-animate-css';
+ *   @import '@memento/ui/theme.css';
+ *   @source '../node_modules/@memento/ui/src';
+ *
+ * Linear's calm, dense surfaces on the brand's blue (they came from Atlas' console). The page sits
+ * in a frame (`--sidebar`) as an inset panel (`--background`); cards and popovers are a step lighter
+ * in dark, white in light. Neutrals lean to the brand's hue. Colour has three meanings and no
+ * others, so a page needs no legend: blue (`--info`, `--primary`) is the product at work and what you
+ * can act with, orange (`--warning`) waits on you, red (`--destructive`) is broken or urgent. Done
+ * and fine are grey, not green (`--success` is for charts and the few places a green tick is the
+ * content). Semantic names only; Tailwind reads them through `@theme inline`. The theme is the
+ * `.dark` class on <html> (lib/theme.ts); `.light` pins a subtree to light.
+ *
+ * A company's brand is three variables (profil/tokens.css sets Memento IT's; another company's
+ * design repo sets its own after this file): `--brand-hue` (the neutrals lean to it, the blues sit
+ * on it), `--brand-chroma` (how saturated the blues are, 1 = the tuned values below) and
+ * `--brand-primary` (the exact primary of the light theme). Every lightness here is tuned for WCAG
+ * AA: change the hue and the chroma, not the lightness.
+ *
+ * Layout conventions, so every page reads alike:
+ * (after Linear's: attention is earned, structure is felt rather than drawn)
+ * - Header: `PageHeader` with the title, a one-line lead and the page's actions on the right. No back
+ *   link on a desktop, where the top bar's breadcrumb is the way back; `back` adds one for phones.
+ * - A detail page (one issue, repo, report, server) shows its state as a `PropertyList` under the
+ *   title, not a sentence of badges and links.
+ * - Callouts (warnings, errors, notes) are `Callout` / `Alert`: neutral, the status mark carries the
+ *   colour. A tinted box only inside a confirm step, where the stakes are the point.
+ * - Lists are rows with a soft hairline between them (the `rows` utility on the list, below):
+ *   softened, not removed, as Linear did; a dense list without rules loses its rows. No box around
+ *   a list and no tinted group band. Columns to compare keep their column labels, still without the
+ *   box. A settings form's grouped card is a form, not a list.
+ * - Headings: the page title is the only `text-xl`; a section's `h2` is `text-base`. A list's group
+ *   header and a side column's labels are smaller and grey: they label, the rows are read.
+ * - In a row: repeated values in fixed-width right-hand columns, so they line up; at most one
+ *   visible action, an outline `size="sm"` button, in a reserved column that is always the last one
+ *   (a button of varying width before a column would shift it from row to row).
+ * - A status is a mark and a word; the `StatusDot` is `decorative` when its word is beside it.
+ */
+/* `dark:` applies under `.dark` but not inside a `.light` subtree (a pinned-light panel). */
+@custom-variant dark (&:where(.dark, .dark *):not(:where(.light, .light *)));
+
+@font-face {
+  font-family: 'Inter Variable';
+  src: url('../../fonts/inter-latin-wght-normal.woff2') format('woff2');
+  font-weight: 100 900;
+  font-style: normal;
+  font-display: swap;
+}
+
+/*
+ * The brand: Memento IT's by default (profil/tokens.json, `brand`; test/tokens.spec.ts keeps the two
+ * in step). Another company's theme sets these three after this file.
+ */
+:root {
+  --brand-hue: 256;
+  --brand-chroma: 0.76;
+  --brand-primary: oklch(0.485 0.164 256);
+  /* Behind a dialog or a sheet, the same in both themes. */
+  --scrim: oklch(0 0 0 / 80%);
+}
+
+/*
+ * Stacking, one scale for the whole kit, lowest first. In-page layers (a panel over the 3D office,
+ * a sticky header) stay under 30. Bars: the top bar, the phone's tab bar. Then what floats over the
+ * page: dialogs and sheets, then menus, selects and popovers (above the dialog they open from), then
+ * tooltips, then toasts. OpenVue's overlays take the same numbers (main.ts, `zIndex`) and add 2 per
+ * overlay of a kind open at once. Use `z-(--z-modal)` and friends; never a bare z-50 for an overlay.
+ */
+:root {
+  --z-bar: 30;
+  --z-tabbar: 40;
+  --z-modal: 50;
+  --z-overlay: 60;
+  --z-tooltip: 70;
+  --z-toast: 80;
+}
+
+:root,
+.light {
+  color-scheme: light;
+  --background: oklch(0.997 0.001 var(--brand-hue));
+  --foreground: oklch(0.22 0.012 var(--brand-hue));
+  --card: oklch(1 0 0);
+  --card-foreground: oklch(0.22 0.012 var(--brand-hue));
+  --popover: oklch(1 0 0);
+  --popover-foreground: oklch(0.22 0.012 var(--brand-hue));
+  --primary: var(--brand-primary);
+  --primary-foreground: oklch(1 0 0);
+  --secondary: oklch(0.3 0.02 var(--brand-hue) / 5%);
+  --secondary-foreground: oklch(0.22 0.012 var(--brand-hue));
+  --muted: oklch(0.3 0.02 var(--brand-hue) / 4%);
+  --muted-foreground: oklch(0.5 0.016 var(--brand-hue));
+  /* Hover and selection: a cool tint of the brand hue, not plain black alpha. */
+  --accent: oklch(0.45 0.05 var(--brand-hue) / 7%);
+  --accent-foreground: oklch(0.22 0.012 var(--brand-hue));
+  --border: oklch(0.915 0.006 var(--brand-hue));
+  --input: oklch(0.87 0.008 var(--brand-hue));
+  --ring: var(--brand-primary);
+  /* Blue as text (links, Show all): the button's blue in light; lighter in dark, where white on the
+     fill and the fill's blue as text on the grey panel cannot both be AA. */
+  --link: var(--brand-primary);
+  --destructive: oklch(0.6 0.22 27);
+  --destructive-foreground: oklch(0.5 0.2 27);
+  --success: oklch(0.696 0.17 162.48);
+  --success-foreground: oklch(0.508 0.118 165.612);
+  --warning: oklch(0.68 0.18 48);
+  --warning-foreground: oklch(0.52 0.16 45);
+  /* Text on a solid fill (a count badge, a selected chip): the same in both themes, since the
+     fills barely change. `-foreground` above is the colour as text on the page. */
+  --on-destructive: oklch(1 0 0);
+  --on-warning: oklch(0.145 0 0);
+  --info: oklch(0.58 calc(0.2 * var(--brand-chroma)) var(--brand-hue));
+  --info-foreground: oklch(0.48 calc(0.2 * var(--brand-chroma)) var(--brand-hue));
+  --sidebar: oklch(0.967 0.004 var(--brand-hue));
+  --sidebar-foreground: oklch(0.22 0.012 var(--brand-hue));
+  --sidebar-primary: var(--brand-primary);
+  --sidebar-primary-foreground: oklch(1 0 0);
+  --sidebar-accent: oklch(0.45 0.05 var(--brand-hue) / 8%);
+  --sidebar-accent-foreground: oklch(0.22 0.012 var(--brand-hue));
+  --sidebar-border: oklch(0.905 0.006 var(--brand-hue));
+  --sidebar-ring: var(--brand-primary);
+  /* Charts (Usage). Outcomes in the stacked bar's order: done, failed, running, timed out, then
+     cancelled as the de-emphasis grey. Checked with the dataviz validator against both surfaces
+     (lightness band, chroma, CVD separation of neighbours, contrast); re-run it if one changes. */
+  --chart-done: #009966;
+  --chart-failed: #fb2c36;
+  --chart-running: #2b7fff;
+  --chart-timed-out: #e17100;
+  --chart-rest: #b4b4bc;
+  --chart-grid: oklch(0.92 0.004 var(--brand-hue));
+  /* The Atlas mark (components/shell/AtlasMark.vue, public/favicon.svg): the same in both themes. */
+  --logo-from: #346bf1;
+  --logo-to: #1b4ed8;
+  --logo-mark: #fff;
+}
+
+.dark {
+  color-scheme: dark;
+  --background: oklch(0.185 0.006 var(--brand-hue));
+  --foreground: oklch(0.94 0.004 var(--brand-hue));
+  --card: oklch(0.21 0.007 var(--brand-hue));
+  --card-foreground: oklch(0.94 0.004 var(--brand-hue));
+  --popover: oklch(0.225 0.008 var(--brand-hue));
+  --popover-foreground: oklch(0.94 0.004 var(--brand-hue));
+  --primary: oklch(0.56 calc(0.21 * var(--brand-chroma)) var(--brand-hue));
+  --primary-foreground: oklch(1 0 0);
+  --secondary: oklch(1 0 0 / 6%);
+  --secondary-foreground: oklch(0.94 0.004 var(--brand-hue));
+  --muted: oklch(1 0 0 / 5%);
+  --muted-foreground: oklch(0.7 0.012 var(--brand-hue));
+  --accent: oklch(0.8 0.05 var(--brand-hue) / 9%);
+  --accent-foreground: oklch(0.94 0.004 var(--brand-hue));
+  --border: oklch(1 0 0 / 8%);
+  --input: oklch(1 0 0 / 12%);
+  --ring: oklch(0.68 calc(0.16 * var(--brand-chroma)) var(--brand-hue));
+  --link: oklch(0.74 calc(0.13 * var(--brand-chroma)) var(--brand-hue));
+  --destructive: oklch(0.64 0.2 25);
+  --destructive-foreground: oklch(0.74 0.16 25);
+  --success: oklch(0.696 0.17 162.48);
+  --success-foreground: oklch(0.765 0.177 163.223);
+  --warning: oklch(0.74 0.16 52);
+  --warning-foreground: oklch(0.8 0.13 58);
+  --info: oklch(0.66 calc(0.17 * var(--brand-chroma)) var(--brand-hue));
+  --info-foreground: oklch(0.76 calc(0.12 * var(--brand-chroma)) var(--brand-hue));
+  --sidebar: oklch(0.155 0.005 var(--brand-hue));
+  --sidebar-foreground: oklch(0.94 0.004 var(--brand-hue));
+  --sidebar-primary: oklch(0.56 calc(0.21 * var(--brand-chroma)) var(--brand-hue));
+  --sidebar-primary-foreground: oklch(1 0 0);
+  --sidebar-accent: oklch(1 0 0 / 6%);
+  --sidebar-accent-foreground: oklch(0.94 0.004 var(--brand-hue));
+  --sidebar-border: oklch(1 0 0 / 7%);
+  --sidebar-ring: oklch(0.68 calc(0.16 * var(--brand-chroma)) var(--brand-hue));
+  --chart-done: #009966;
+  --chart-failed: #fb2c36;
+  --chart-running: #2b7fff;
+  --chart-timed-out: #e17100;
+  --chart-rest: #52525c;
+  --chart-grid: oklch(1 0 0 / 10%);
+}
+
+@theme inline {
+  --font-sans: -apple-system, BlinkMacSystemFont, 'Inter Variable', system-ui, sans-serif;
+  --font-mono: ui-monospace, 'SF Mono', Menlo, monospace;
+
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-link: var(--link);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-success: var(--success);
+  --color-success-foreground: var(--success-foreground);
+  --color-warning: var(--warning);
+  --color-warning-foreground: var(--warning-foreground);
+  --color-on-destructive: var(--on-destructive);
+  --color-scrim: var(--scrim);
+  --color-on-warning: var(--on-warning);
+  --color-info: var(--info);
+  --color-info-foreground: var(--info-foreground);
+  --color-sidebar: var(--sidebar);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar-primary: var(--sidebar-primary);
+  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+  --color-sidebar-accent: var(--sidebar-accent);
+  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+  --color-sidebar-border: var(--sidebar-border);
+  --color-sidebar-ring: var(--sidebar-ring);
+  --color-chart-done: var(--chart-done);
+  --color-chart-failed: var(--chart-failed);
+  --color-chart-running: var(--chart-running);
+  --color-chart-timed-out: var(--chart-timed-out);
+  --color-chart-rest: var(--chart-rest);
+  --color-chart-grid: var(--chart-grid);
+
+  /* One radius: `rounded-lg` is the control radius (buttons, inputs, menus), `rounded-xl` the
+     panel radius (dialogs, sheets, popovers' containers). */
+  --radius: 0.5rem;
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+
+  /* Metadata sizes under `text-xs` (12px): 11px and 10px. */
+  --text-2xs: 0.6875rem;
+  --text-2xs--line-height: 1rem;
+  --text-3xs: 0.625rem;
+  --text-3xs--line-height: 0.875rem;
+
+  --ease-drawer: cubic-bezier(0.32, 0.72, 0, 1);
+}
+
+@layer base {
+  * {
+    border-color: var(--border);
+  }
+  html {
+    background: var(--background);
+  }
+  /* The root stays at the browser's 16px, so `rem` (every Tailwind size, the 44px touch targets
+     included) means what it says; only the body text is set: 15px on a phone, dense 14px from md
+     up. */
+  body {
+    background: var(--background);
+    color: var(--foreground);
+    font-family: var(--font-sans);
+    font-size: 0.9375rem;
+    line-height: 1.5;
+    -webkit-font-smoothing: antialiased;
+  }
+  @media (min-width: 48rem) {
+    body {
+      font-size: 0.875rem;
+    }
+  }
+  a {
+    color: var(--link);
+  }
+  :focus-visible {
+    outline: 2px solid var(--ring);
+    outline-offset: 2px;
+  }
+  h1,
+  h2,
+  h3 {
+    letter-spacing: -0.01em;
+    font-weight: 600;
+    text-wrap: balance;
+  }
+  /* Numbers line up: counts, durations, diffs and SHAs are mono with tabular figures. */
+  .font-mono,
+  code,
+  kbd,
+  samp {
+    font-variant-numeric: tabular-nums;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+    }
+  }
+}
+
+/* The phone's shape (#188). `viewport-fit=cover` draws under the notch and the home indicator, so
+   the shell pads by the safe areas (0 in a browser tab). `--kb` is the on-screen keyboard's height
+   (`lib/keyboard-inset.ts`): composers and sheets keep clear of it. */
+:root {
+  --kb: 0px;
+}
+@utility pt-safe {
+  padding-top: env(safe-area-inset-top);
+}
+@utility pb-safe {
+  padding-bottom: env(safe-area-inset-bottom);
+}
+@utility pl-safe {
+  padding-left: env(safe-area-inset-left);
+}
+@utility pr-safe {
+  padding-right: env(safe-area-inset-right);
+}
+/* Under the keyboard and the home indicator: the bottom of a scrolling sheet. */
+@utility pb-keyboard {
+  padding-bottom: calc(env(safe-area-inset-bottom) + var(--kb));
+}
+textarea,
+input {
+  scroll-margin-bottom: calc(var(--kb) + 1rem);
+}
+/* iOS zooms into a field whose text is under 16px. Unlayered, so it wins over `text-sm`. */
+@media (max-width: 47.999rem) {
+  input:not([type='checkbox'], [type='radio'], [type='range']),
+  textarea,
+  select {
+    font-size: 1rem;
+  }
+}
+
+/* A list's rows (the layout conventions above): a hairline between them, softer than a card's
+   border. On the list element (`ul.rows`, `div.rows`); nested lists draw their own. */
+@utility rows {
+  & > :where(* + *) {
+    border-top: 1px solid color-mix(in oklch, var(--border) 70%, transparent);
+  }
+}

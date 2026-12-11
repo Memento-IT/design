@@ -1,7 +1,5 @@
 **/node_modules
 **/dist
 **/coverage
+docs/.vitepress/cache
 .git
-.env
-playwright-report
-test-results
