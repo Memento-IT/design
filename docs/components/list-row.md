@@ -57,7 +57,7 @@ import { ListRow } from "@memento/ui/list-row";
 | `title` | `string` | The row's name (or the default slot). |
 | `meta` | `string` | One grey line under it (or `#meta`). |
 | `monogram` | `string` | Initials in the leading square; the first two letters, upper case. |
-| `hue` | `number` | Tints the monogram through a `.monogram` class, which the kit does not define: the app must. |
+| `hue` | `number` | Leans the monogram's grey towards a hue (0–360), barely: tells items apart without a colour meaning anything (`.monogram` in theme.css). |
 | `time` | `string` | Right-hand, mono, tabular. |
 | `status` | `Status` | A [Status dot](./status-dot.html) at the end. |
 | `as` | `string \| Component` | `div` by default; `a`, `button` or a component (`RouterLink`) makes the row interactive (hover, focus). |

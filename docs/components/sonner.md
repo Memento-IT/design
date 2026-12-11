@@ -65,8 +65,10 @@ anywhere. `Toaster` takes vue-sonner's `ToasterProps`:
 | `visibleToasts` | `number` | How many show at once. Default 3. |
 | `richColors` | `boolean` | Leave off: tinted toasts break the colour rule. |
 
-The kit's Toaster draws the toasts on the popover surface with the kit's border and radius, gives
-each kind a lucide icon (success, info, warning, error, loading) and a ghost close button.
+The kit's Toaster draws the toasts on the popover surface with the kit's font, border and radius,
+on the toast layer of the stacking scale, and gives each kind a lucide icon and a ghost close
+button. The icons follow the colour rule: an error's is red, a warning's orange, info and loading
+blue, and a success's grey, like everything that is fine.
 `toast.success`, `.info`, `.warning`, `.error`, `.promise` and `toast(message, { description,
 action })` are vue-sonner's own.
 

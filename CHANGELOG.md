@@ -1,7 +1,13 @@
 # Changelog
 
-## Unreleased
+## 0.1.3 (unreleased)
 
+- `.monogram` is the kit's: `ListRow`'s `hue` works without app CSS (an app that defined it, such
+  as Atlas' console, drops its copy).
+- Toasts take the kit's font and the toast layer of the stacking scale, and colour their icons by
+  the colour rule (error red, warning orange, info and loading blue, success grey).
+- `DialogScrollContent`'s backdrop is the `scrim` token; every panel is on the stacking scale (no
+  bare `z-50` left).
 - The design site: a page per component with live demos, the profile (logo, colours, type), the
   foundations and the layout conventions, search, light and dark; `pnpm test:gates` runs axe on it.
 - `--destructive` is darker (0.58 in both themes): white on the destructive button was under AA.
