@@ -12,6 +12,8 @@ import { Command } from "./components/command";
 import { Dialog, DialogContent, DialogTitle } from "./components/dialog";
 import { DropdownMenu } from "./components/dropdown-menu";
 import { Input } from "./components/input";
+import { NumberInput } from "./components/number-input";
+import { PasswordInput } from "./components/password-input";
 import { Popover, PopoverContent, PopoverTrigger } from "./components/popover";
 import { Select } from "./components/select";
 import { Sheet, SheetContent, SheetTitle } from "./components/sheet";
@@ -66,6 +68,8 @@ describe("in an app that runs OpenVue styled", () => {
         Dialog: () => h(Dialog, { open: true }, () => h(DialogContent, null, () => h(DialogTitle, null, () => "Dialog"))),
         DropdownMenu: () => h(DropdownMenu, { items: [{ label: "Open" }] }, () => h(Button, null, () => "More")),
         Input: () => h(Input, { modelValue: "x" }),
+        NumberInput: () => [h(NumberInput, { modelValue: 3, showButtons: true }), h(NumberInput, { modelValue: 3, showButtons: true, buttonLayout: "stacked" })],
+        PasswordInput: () => h(PasswordInput, { modelValue: "x", feedback: true }),
         Popover: () => h(Popover, { open: true }, () => [h(PopoverTrigger, null, () => "Open"), h(PopoverContent, null, () => "Body")]),
         Select: () => h(Select, { options: [{ value: "a", label: "A" }], modelValue: "a" }),
         Sheet: () => h(Sheet, { open: true }, () => h(SheetContent, null, () => h(SheetTitle, null, () => "Sheet"))),

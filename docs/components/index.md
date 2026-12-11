@@ -1,6 +1,6 @@
 ---
 title: Components
-description: "The kit's thirty parts, by what they are for. Each page shows it working, says when to use it, and gives the code."
+description: "The kit's parts, by what they are for. Each page shows it working, says when to use it, and gives the code."
 ---
 
 Every part is drawn with the kit's tokens and works in the light and the dark theme, with a keyboard and on a phone. Pick by what the screen has to do.
@@ -18,6 +18,8 @@ Every part is drawn with the kit's tokens and works in the light and the dark th
 | Part | What it is for |
 | --- | --- |
 | [Input](./input.html) | A one-line text field, with its label above it and a hint or an error under it. |
+| [Number input](./number-input.html) | A field for a number, an amount or a count, written the reader's way, with optional minus and plus buttons. |
+| [Password input](./password-input.html) | A field for a password or a secret, with a button to show what was typed and, for a new password, how strong it is. |
 | [Textarea](./textarea.html) | A box for text longer than a line, that grows as the reader writes. |
 | [Select](./select.html) | A choice of one from a list that opens under the field, drawn and worked like the rest of the kit. |
 | [Native select](./native-select.html) | The browser's own drop-down, drawn like the kit's fields, for plain lists of options. |
