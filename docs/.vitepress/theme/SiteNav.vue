@@ -25,12 +25,12 @@ const current = (link: string) => props.path === link;
     >
       <img
         alt=""
-        class="size-7 dark:hidden"
+        class="h-7 w-auto dark:hidden"
         :src="logo"
       >
       <img
         alt=""
-        class="hidden size-7 dark:block"
+        class="hidden h-7 w-auto dark:block"
         :src="logoWhite"
       >
       <span class="leading-tight">

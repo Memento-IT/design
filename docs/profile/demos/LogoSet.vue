@@ -31,7 +31,7 @@ const LOGOS = [
       >
         <img
           :alt="`Memento IT logo, ${logo.name.toLowerCase()}`"
-          :class="logo.wide ? 'h-12 w-auto max-w-full' : 'size-16'"
+          :class="logo.wide ? 'h-12 w-auto max-w-full' : 'h-16 w-auto'"
           :src="logo.src"
         >
       </div>
