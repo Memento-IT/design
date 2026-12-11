@@ -2,7 +2,7 @@
 import type { HTMLAttributes } from "vue";
 import type { SegmentedOption } from ".";
 import OvSelectButton from "openvue/selectbutton";
-import { computed, ref, watch } from "vue";
+import { computed, nextTick, onMounted, ref, watch } from "vue";
 import { cn, touchTarget } from "../../lib/utils";
 
 /*
@@ -48,6 +48,20 @@ const enabled = computed(() => (props.disabled ? [] : props.options.filter(o => 
 const tabStop = computed(() => (enabled.value.some(o => o.value === current.value) ? current.value : enabled.value[0]?.value));
 
 const group = ref<{ $el: HTMLElement } | null>(null);
+
+/** An inline track that scrolls keeps the picked option in sight: on first draw and when it changes. */
+function revealPicked () {
+    const index = props.options.findIndex(o => o.value === current.value);
+    const option = group.value?.$el.querySelectorAll<HTMLElement>("[role=radio]")[index];
+    if (!option || props.fluid) return;
+    const track = group.value!.$el;
+    if (track.scrollWidth <= track.clientWidth) return;
+    const left = option.offsetLeft - track.offsetLeft;
+    if (left < track.scrollLeft) track.scrollLeft = left;
+    else if (left + option.offsetWidth > track.scrollLeft + track.clientWidth) track.scrollLeft = left + option.offsetWidth - track.clientWidth;
+}
+onMounted(revealPicked);
+watch(current, () => nextTick(revealPicked));
 /** A radio group's arrows: move to the next (or previous) option that can be picked, and pick it. */
 function onKeydown (event: KeyboardEvent) {
     if (event.altKey || event.ctrlKey || event.metaKey || !enabled.value.length) return;
@@ -100,7 +114,9 @@ const pt = computed(() => ({
         "onKeydown": onKeydown,
         "class": cn(
             "bg-muted text-muted-foreground items-center rounded-lg p-0.75 data-[size=default]:h-9 data-[size=sm]:h-8 pointer-coarse:h-11!",
-            props.fluid ? "flex w-full" : "inline-flex w-fit max-w-full",
+            // Inline, a row wider than its container scrolls inside the track (no scrollbar drawn)
+            // instead of spilling out of it and widening a phone's page; fluid options shrink and truncate.
+            props.fluid ? "flex w-full" : "inline-flex w-fit max-w-full overflow-x-auto [scrollbar-width:none] [&::-webkit-scrollbar]:hidden",
             props.class,
         ),
     },
@@ -112,7 +128,7 @@ const pt = computed(() => ({
             "tabindex": instance.$.vnode.key === tabStop.value ? 0 : -1,
             "data-slot": "segmented-control-item",
             "data-state": context.active ? "active" : "inactive",
-            "class": cn(BUTTON, touchTarget, props.fluid && "min-w-0"),
+            "class": cn(BUTTON, touchTarget, props.fluid ? "min-w-0" : "shrink-0"),
         }),
         content: { class: "contents" },
     },
