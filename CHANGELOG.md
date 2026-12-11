@@ -1,6 +1,6 @@
 # Changelog
 
-## 0.1.3 (unreleased)
+## 0.1.3 (2026-12-11)
 
 - `.monogram` is the kit's: `ListRow`'s `hue` works without app CSS (an app that defined it, such
   as Atlas' console, drops its copy).
