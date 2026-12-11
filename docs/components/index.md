@@ -19,6 +19,7 @@ Every part is drawn with the kit's tokens and works in the light and the dark th
 | --- | --- |
 | [Input](./input.html) | A one-line text field, with its label above it and a hint or an error under it. |
 | [Textarea](./textarea.html) | A box for text longer than a line, that grows as the reader writes. |
+| [Date picker](./date-picker.html) | A date field that opens a calendar, for a day, a month, a year, a period or a time. |
 | [Select](./select.html) | A choice of one from a list that opens under the field, drawn and worked like the rest of the kit. |
 | [Native select](./native-select.html) | The browser's own drop-down, drawn like the kit's fields, for plain lists of options. |
 | [Checkbox](./checkbox.html) | A box to tick, for a choice that is on or off, or for picking several things from a list. |

@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.2.0 (unreleased)
+
+- `DatePicker` (`@memento/ui/date-picker`), on OpenVue's DatePicker: a date field drawn as `Input`
+  with a calendar button, and its calendar under it (`useFloating`); a day, a month (`view="month"`),
+  a year, a period (`selection-mode="range"`), a time (`time-only`) or the calendar alone (`inline`).
+  Escape closes it and nothing else; it opens on a press, not on focus.
+
 ## 0.1.3 (2026-12-11)
 
 - `.monogram` is the kit's: `ListRow`'s `hue` works without app CSS (an app that defined it, such

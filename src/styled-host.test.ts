@@ -9,6 +9,7 @@ import { Button } from "./components/button";
 import { Callout } from "./components/callout";
 import { Checkbox } from "./components/checkbox";
 import { Command } from "./components/command";
+import { DatePicker } from "./components/date-picker";
 import { Dialog, DialogContent, DialogTitle } from "./components/dialog";
 import { DropdownMenu } from "./components/dropdown-menu";
 import { Input } from "./components/input";
@@ -63,6 +64,9 @@ describe("in an app that runs OpenVue styled", () => {
         Callout: () => h(Callout, null, () => "Note"),
         Checkbox: () => h(Checkbox, { modelValue: true }),
         Command: () => h(Command, { groups: [{ heading: "Servers", options: [{ value: "a", label: "srv-01", select: () => {} }] }] }),
+        DatePicker: () => h(DatePicker, { modelValue: new Date(2026, 11, 9), showButtonBar: true }),
+        DatePickerInline: () => h(DatePicker, { inline: true, showButtonBar: true, selectionMode: "range", modelValue: [new Date(2026, 11, 7), new Date(2026, 11, 9)] }),
+        DatePickerTime: () => h(DatePicker, { inline: true, timeOnly: true, modelValue: new Date(2026, 11, 9, 8, 30) }),
         Dialog: () => h(Dialog, { open: true }, () => h(DialogContent, null, () => h(DialogTitle, null, () => "Dialog"))),
         DropdownMenu: () => h(DropdownMenu, { items: [{ label: "Open" }] }, () => h(Button, null, () => "More")),
         Input: () => h(Input, { modelValue: "x" }),

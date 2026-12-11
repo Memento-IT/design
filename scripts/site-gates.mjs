@@ -56,6 +56,10 @@ const STATES = [
         await page.getByRole("combobox").fill("colour");
         await page.waitForSelector("[data-slot=command-item]");
     }],
+    ["/components/date-picker.html", "calendar", async page => {
+        await page.locator("#date-period").click();
+        await page.waitForSelector("[data-slot=date-picker-content]");
+    }],
     ["/components/dialog.html", "dialog", async page => {
         await page.locator("figure.demo button").first().click();
         await page.waitForSelector("[data-slot=dialog-content]");

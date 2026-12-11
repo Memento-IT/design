@@ -19,6 +19,7 @@ export const MEMENTO_UI_IMPORTS = [
     "openvue/breadcrumb",
     "openvue/button",
     "openvue/checkbox",
+    "openvue/datepicker",
     "openvue/dialog",
     "openvue/inputtext",
     "openvue/listbox",

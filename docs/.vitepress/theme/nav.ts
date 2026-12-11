@@ -24,6 +24,7 @@ export const COMPONENTS: NavLink[] = [
     ["Callout", "callout"],
     ["Checkbox", "checkbox"],
     ["Command", "command"],
+    ["Date picker", "date-picker"],
     ["Dialog", "dialog"],
     ["Dropdown menu", "dropdown-menu"],
     ["Empty", "empty"],
