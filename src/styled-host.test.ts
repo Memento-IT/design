@@ -8,6 +8,7 @@ import { Breadcrumb } from "./components/breadcrumb";
 import { Button } from "./components/button";
 import { Callout } from "./components/callout";
 import { Checkbox } from "./components/checkbox";
+import { Combobox } from "./components/combobox";
 import { Command } from "./components/command";
 import { DatePicker } from "./components/date-picker";
 import { Dialog, DialogContent, DialogTitle } from "./components/dialog";
@@ -16,6 +17,7 @@ import { Input } from "./components/input";
 import { NumberInput } from "./components/number-input";
 import { PasswordInput } from "./components/password-input";
 import { Popover, PopoverContent, PopoverTrigger } from "./components/popover";
+import { SegmentedControl } from "./components/segmented-control";
 import { Select } from "./components/select";
 import { Sheet, SheetContent, SheetTitle } from "./components/sheet";
 import { Skeleton } from "./components/skeleton";
@@ -65,6 +67,7 @@ describe("in an app that runs OpenVue styled", () => {
         Button: () => h(Button, null, () => "Save"),
         Callout: () => h(Callout, null, () => "Note"),
         Checkbox: () => h(Checkbox, { modelValue: true }),
+        Combobox: () => h(Combobox, { options: [{ value: "a", label: "srv-01" }], modelValue: "a", clearable: true }),
         Command: () => h(Command, { groups: [{ heading: "Servers", options: [{ value: "a", label: "srv-01", select: () => {} }] }] }),
         DatePicker: () => h(DatePicker, { modelValue: new Date(2026, 11, 9), showButtonBar: true }),
         DatePickerInline: () => h(DatePicker, { inline: true, showButtonBar: true, selectionMode: "range", modelValue: [new Date(2026, 11, 7), new Date(2026, 11, 9)] }),
@@ -75,6 +78,7 @@ describe("in an app that runs OpenVue styled", () => {
         NumberInput: () => [h(NumberInput, { modelValue: 3, showButtons: true }), h(NumberInput, { modelValue: 3, showButtons: true, buttonLayout: "stacked" })],
         PasswordInput: () => h(PasswordInput, { modelValue: "x", feedback: true }),
         Popover: () => h(Popover, { open: true }, () => [h(PopoverTrigger, null, () => "Open"), h(PopoverContent, null, () => "Body")]),
+        SegmentedControl: () => h(SegmentedControl, { options: [{ value: "a", label: "Week" }, { value: "b", label: "Month" }], modelValue: "a" }),
         Select: () => h(Select, { options: [{ value: "a", label: "A" }], modelValue: "a" }),
         Sheet: () => h(Sheet, { open: true }, () => h(SheetContent, null, () => h(SheetTitle, null, () => "Sheet"))),
         Skeleton: () => h(Skeleton, { class: "h-4" }),

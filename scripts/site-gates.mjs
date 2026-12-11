@@ -67,6 +67,11 @@ const STATES = [
     ["/components/dropdown-menu.html", "menu", async page => {
         await page.locator("figure.demo button").first().click();
         await page.waitForSelector("[role=menu]");
+    }],
+    ["/components/combobox.html", "combobox", async page => {
+        await page.locator("figure.demo [role=combobox]").first().pressSequentially("berg");
+        await page.waitForSelector("[data-slot=combobox-item]");
+        await page.keyboard.press("ArrowDown");
     }]
 ];
 

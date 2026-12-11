@@ -24,6 +24,8 @@ Every part is drawn with the kit's tokens and works in the light and the dark th
 | [Date picker](./date-picker.html) | A date field that opens a calendar, for a day, a month, a year, a period or a time. |
 | [Select](./select.html) | A choice of one from a list that opens under the field, drawn and worked like the rest of the kit. |
 | [Native select](./native-select.html) | The browser's own drop-down, drawn like the kit's fields, for plain lists of options. |
+| [Combobox](./combobox.html) | A field to type into to find one item in a long list, with a button that lists them all. |
+| [Segmented control](./segmented-control.html) | Two to five options side by side, one always picked: a period, a status filter, a way to sign in. |
 | [Checkbox](./checkbox.html) | A box to tick, for a choice that is on or off, or for picking several things from a list. |
 | [Switch](./switch.html) | Turns one setting on or off, at once, without a save button. |
 | [Label](./label.html) | The name of a field or a control. A click on it moves to the field or ticks the box. |
