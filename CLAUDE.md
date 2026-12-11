@@ -36,7 +36,8 @@ every push: **a push to `main` publishes the site**. Apps take the kit by tag, s
   (`pnpm tokens`) and `test/tokens.spec.ts` fails when it, or `theme.css`'s defaults, drift.
 - **Nothing app-specific**: no app's routes, stores, API or words. A component's words come in as
   props or slots.
-- **A component change updates its page on the site** in the same PR (`docs/`).
+- **A component change updates its page on the site** in the same PR (`docs/`). How the pages
+  are written (the picture first, plain rules, code in a «For developers» fold): `docs/WRITING.md`.
 
 ## Commands
 
@@ -44,5 +45,6 @@ every push: **a push to `main` publishes the site**. Apps take the kit by tag, s
 pnpm check        # lint + typecheck + tests, before every commit
 pnpm docs:dev     # the site, http://localhost:5393
 pnpm docs:build   # what the deploy runs
+pnpm test:gates   # after docs:build: axe on every page, light and dark, desktop and 390 px
 pnpm tokens       # regenerate profil/tokens.css
 ```

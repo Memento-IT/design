@@ -16,5 +16,6 @@
         "resolveJsonModule": true,
         "noEmit": true
     },
-    "include": ["src/**/*", "test/**/*", "*.config.ts"]
+    // The design site (docs/) too: its theme and demos use the kit as an app does.
+    "include": ["src/**/*", "test/**/*", "*.config.ts", "docs/**/*.ts", "docs/**/*.vue", "docs/.vitepress/**/*.ts", "docs/.vitepress/**/*.vue"]
 }

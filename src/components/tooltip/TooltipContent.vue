@@ -113,7 +113,7 @@ const contentClass = computed(() => cn(
           :class="arrowClass"
         >
           <svg
-            class="bg-foreground fill-foreground z-50 size-2.5 translate-y-[calc(-50%_-_2px)] rotate-45 rounded-xs"
+            class="bg-foreground fill-foreground z-(--z-tooltip) size-2.5 translate-y-[calc(-50%_-_2px)] rotate-45 rounded-xs"
             height="5"
             preserveAspectRatio="none"
             style="display: block"

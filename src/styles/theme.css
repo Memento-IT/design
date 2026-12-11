@@ -104,7 +104,8 @@
   /* Blue as text (links, Show all): the button's blue in light; lighter in dark, where white on the
      fill and the fill's blue as text on the grey panel cannot both be AA. */
   --link: var(--brand-primary);
-  --destructive: oklch(0.6 0.22 27);
+  /* The fill under white text (a destructive button): 4.5:1 with it, in both themes. */
+  --destructive: oklch(0.58 0.22 27);
   --destructive-foreground: oklch(0.5 0.2 27);
   --success: oklch(0.696 0.17 162.48);
   --success-foreground: oklch(0.508 0.118 165.612);
@@ -159,7 +160,7 @@
   --input: oklch(1 0 0 / 12%);
   --ring: oklch(0.68 calc(0.16 * var(--brand-chroma)) var(--brand-hue));
   --link: oklch(0.74 calc(0.13 * var(--brand-chroma)) var(--brand-hue));
-  --destructive: oklch(0.64 0.2 25);
+  --destructive: oklch(0.58 0.2 25);
   --destructive-foreground: oklch(0.74 0.16 25);
   --success: oklch(0.696 0.17 162.48);
   --success-foreground: oklch(0.765 0.177 163.223);
@@ -301,6 +302,18 @@
       transition-duration: 0.01ms !important;
     }
   }
+}
+
+/* A monogram's tint (ListRow's `hue`, `--mono-h`, 0–360): grey, like everything that is not a
+   signal (the colour rule above), leaning only barely to the hue, so the letters tell the items
+   apart without a colour meaning anything. Without a hue it leans to the brand's. */
+.monogram {
+  background: oklch(0.93 0.008 var(--mono-h, var(--brand-hue)));
+  color: oklch(0.42 0.015 var(--mono-h, var(--brand-hue)));
+}
+.dark .monogram {
+  background: oklch(0.28 0.008 var(--mono-h, var(--brand-hue)));
+  color: oklch(0.82 0.012 var(--mono-h, var(--brand-hue)));
 }
 
 /* The phone's shape (#188). `viewport-fit=cover` draws under the notch and the home indicator, so

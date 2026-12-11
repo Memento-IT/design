@@ -81,14 +81,14 @@ const visible = computed(() =>
         }))
         .filter(g => g.options.length > 0),
 );
-
+/** Each row's accessible name: its own (`ariaLabel`, else the label and the shortcut as the row shows them, so the visible text is in the name), then its group's heading. */
 /** Each row's accessible name: its own (`ariaLabel`, else the label and the shortcut), then its group's heading. */
 const names = computed(() => {
     const map = new WeakMap<CommandOption, string>();
     for (const g of visible.value) {
         for (const o of g.options) {
             const shortcut = typeof o.shortcut === "string" ? o.shortcut : o.shortcut?.join("");
-            map.set(o, `${o.ariaLabel ?? [o.label, shortcut].filter(Boolean).join(", ")}, ${g.heading}`);
+            map.set(o, `${o.ariaLabel ?? [o.label, shortcut].filter(Boolean).join(" ")}, ${g.heading}`);
         }
     }
     return map;
@@ -222,6 +222,8 @@ const passThrough = (withEmpty: boolean) => ({
           name="option"
           :option="option"
         >{{ option.label }}</slot>
+        <!-- A space, so the row's text reads "Companies G C" as its name does (the row is a flex box: no gap drawn). -->
+        <template v-if="option.shortcut">{{ " " }}</template>
         <span
           v-if="option.shortcut"
           class="ml-auto flex shrink-0 items-center gap-1 text-xs text-muted-foreground"
