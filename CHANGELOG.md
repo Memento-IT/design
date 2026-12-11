@@ -8,9 +8,6 @@
   the colour rule (error red, warning orange, info and loading blue, success grey).
 - `DialogScrollContent`'s backdrop is the `scrim` token; every panel is on the stacking scale (no
   bare `z-50` left).
-
-## Unreleased
-
 - The design site: a page per component with live demos, the profile (logo, colours, type), the
   foundations and the layout conventions, search, light and dark; `pnpm test:gates` runs axe on it.
 - `--destructive` is darker (0.58 in both themes): white on the destructive button was under AA.
