@@ -7,7 +7,7 @@ const props = defineProps<{ class?: HTMLAttributes["class"] }>();
 
 <template>
   <div
-    :class="cn('mt-auto flex flex-col gap-2 p-4', props.class)
+    :class="cn('mt-auto flex shrink-0 flex-col gap-2 p-4', props.class)
     "
     data-slot="sheet-footer"
   >

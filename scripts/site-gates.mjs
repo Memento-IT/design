@@ -64,6 +64,14 @@ const STATES = [
         await page.locator("figure.demo button").first().click();
         await page.waitForSelector("[data-slot=dialog-content]");
     }],
+    ["/components/confirm.html", "confirm", async page => {
+        await page.locator("figure.demo button").first().click();
+        await page.waitForSelector("[role=alertdialog]");
+    }],
+    ["/components/sheet.html", "bottom sheet", async page => {
+        await page.getByRole("button", { name: "Assign the ticket" }).click();
+        await page.waitForSelector("[data-slot=sheet-handle]");
+    }],
     ["/components/dropdown-menu.html", "menu", async page => {
         await page.locator("figure.demo button").first().click();
         await page.waitForSelector("[role=menu]");

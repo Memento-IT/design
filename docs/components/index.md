@@ -29,6 +29,7 @@ Every part is drawn with the kit's tokens and works in the light and the dark th
 | [Checkbox](./checkbox.html) | A box to tick, for a choice that is on or off, or for picking several things from a list. |
 | [Switch](./switch.html) | Turns one setting on or off, at once, without a save button. |
 | [Label](./label.html) | The name of a field or a control. A click on it moves to the field or ticks the box. |
+| [File upload](./file-upload.html) | A button or a drop zone that takes a file from the reader's computer or phone, and checks its type and size before the app sends it. |
 
 ## Over the page
 
@@ -36,7 +37,8 @@ Every part is drawn with the kit's tokens and works in the light and the dark th
 | --- | --- |
 | [Dialog](./dialog.html) | A panel in front of the page for a short task (a small form, a detail) that the reader finishes or closes. |
 | [Alert dialog](./alert-dialog.html) | A question in front of the page before an action that cannot be undone. The reader answers it before going on. |
-| [Sheet](./sheet.html) | A panel that slides in from an edge of the screen over the page, for filters, a menu or a record's detail. |
+| [Confirm](./confirm.html) | The alert dialog asked from code, for the question an action asks before it goes on. One line of code, and the answer comes back. |
+| [Sheet](./sheet.html) | A panel that slides in from an edge of the screen over the page, for filters, a menu or a record's detail; from the bottom on a phone. |
 | [Popover](./popover.html) | A small panel that opens from a button, next to it, for a detail or a quick change, without leaving the page. |
 | [Tooltip](./tooltip.html) | A short label that appears when the pointer rests on a control, or the keyboard reaches it. |
 
