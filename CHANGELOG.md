@@ -7,7 +7,18 @@
 - `--destructive` is darker (0.58 in both themes): white on the destructive button was under AA.
 - `Command`: a row's accessible name has its label and shortcut as the row shows them (WCAG 2.5.3).
 
+## 0.1.2 (2026-12-11)
+
+- Fix: 0.1.0's lint auto-fix had moved some elements' text onto lines of its own, which Vue renders
+  as spaces (a breadcrumb read "Settings / Repositories"). The templates are back to Atlas' and
+  ESLint no longer reflows element content.
+
+## 0.1.1 (2026-12-11)
+
+- `@memento/ui/vite`: `mementoUiOptimizeDeps` for an app's `vite.config.ts` (its list is tested against the kit's imports).
+
 ## 0.1.0 (2026-12-11)
 
 - The kit extracted from Atlas' console (`Memento-IT/atlas#522`): every component on OpenVue
   unstyled, Memento IT's brand as the default theme (`--brand-hue: 256`).
+

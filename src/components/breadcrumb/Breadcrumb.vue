@@ -44,9 +44,7 @@ const LINK = "truncate text-muted-foreground no-underline transition-colors hove
       }),
     }"
   >
-    <template #separator>
-      /
-    </template>
+    <template #separator>/</template>
     <template #item="{ item }">
       <RouterLink
         v-if="item['link'] && item['crumb'].to"

@@ -8,6 +8,8 @@ import { fileURLToPath } from "node:url";
 import tailwindcss from "@tailwindcss/vite";
 import { defineConfig } from "vitepress";
 
+import { mementoUiOptimizeDeps } from "../../vite.js";
+
 const root = (path: string) => fileURLToPath(new URL(`../../${path}`, import.meta.url));
 
 /** A page's title and lead, from its frontmatter (the layout shows them; the markdown has no h1). */
@@ -88,9 +90,13 @@ export default defineConfig({
                 { find: /^@memento\/ui\/theme\.css$/, replacement: root("src/styles/theme.css") },
                 { find: /^@memento\/ui\/(utils|theme|floating|slot)$/, replacement: root("src/lib/$1.ts") },
                 { find: /^@memento\/ui\/(profil|logo|fonts)\/(.*)$/, replacement: root("$1/$2") },
+                { find: /^@memento\/ui\/vite$/, replacement: root("vite.js") },
                 { find: /^@memento\/ui\/([a-z-]+)$/, replacement: root("src/components/$1/index.ts") }
             ]
         },
+        // The kit is source (aliased above); what it imports is pre-bundled at start, so the dev
+        // server does not re-bundle and reload a page when a demo first loads one (@memento/ui/vite).
+        optimizeDeps: { include: mementoUiOptimizeDeps.include },
         ssr: {
             // Source packages and CSS-importing ones: let Vite transform them.
             noExternal: ["openvue", "@openvue/core", "vue-sonner"]

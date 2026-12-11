@@ -40,9 +40,7 @@ const panel = useId();
       <div
         v-if="$slots.lead"
         class="flex items-center pl-2"
-      >
-        <slot name="lead" />
-      </div>
+      ><slot name="lead" /></div>
       <h2 class="m-0 min-w-0 text-sm">
         <button
           :aria-controls="panel"
@@ -67,22 +65,16 @@ const panel = useId();
       <p
         v-if="why"
         class="m-0 basis-full px-1 text-xs text-muted-foreground md:basis-auto md:truncate"
-      >
-        {{ why }}
-      </p>
+      >{{ why }}</p>
       <div
         v-if="$slots.actions"
         class="ml-auto flex items-center gap-2"
-      >
-        <slot name="actions" />
-      </div>
+      ><slot name="actions" /></div>
     </div>
     <div
       v-if="isOpen"
       :id="panel"
       class="pt-1"
-    >
-      <slot />
-    </div>
+    ><slot /></div>
   </section>
 </template>

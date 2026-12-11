@@ -221,13 +221,9 @@ const passThrough = (withEmpty: boolean) => ({
         <slot
           name="option"
           :option="option"
-        >
-          {{ option.label }}
-        </slot>
+        >{{ option.label }}</slot>
         <!-- A space, so the row's text reads "Companies G C" as its name does (the row is a flex box: no gap drawn). -->
-        <template v-if="option.shortcut">
-          {{ " " }}
-        </template>
+        <template v-if="option.shortcut">{{ " " }}</template>
         <span
           v-if="option.shortcut"
           class="ml-auto flex shrink-0 items-center gap-1 text-xs text-muted-foreground"

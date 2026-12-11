@@ -13,9 +13,7 @@ defineProps<{ label: string; plain?: boolean; wrap?: boolean }>();
     class="min-w-0"
     data-slot="property"
   >
-    <dt class="mb-1 text-2xs text-muted-foreground">
-      {{ label }}
-    </dt>
+    <dt class="mb-1 text-2xs text-muted-foreground">{{ label }}</dt>
     <dd class="m-0 min-w-0">
       <span
         v-if="plain"
