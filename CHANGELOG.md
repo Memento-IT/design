@@ -1,6 +1,6 @@
 # Changelog
 
-## 0.2.2 (unreleased)
+## 0.2.2 (2026-12-12)
 
 - The 2026 logo pack: new drawings under the same file names (the white is the head alone, without
   its disc; the marks are taller than wide), the pack's framed versions (`*-on-white`, `*-on-blue`)

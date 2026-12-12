@@ -9,7 +9,7 @@ git dependency pinned to a release tag.
 ## 1. Add the packages
 
 ```sh
-pnpm add github:Memento-IT/design#v0.2.1
+pnpm add github:Memento-IT/design#v0.2.2
 pnpm add openvue tailwindcss tw-animate-css vue
 ```
 
