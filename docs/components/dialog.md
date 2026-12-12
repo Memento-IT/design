@@ -56,8 +56,8 @@ import {
 | --- | --- | --- |
 | `Dialog` | `v-model:open`, `default-open`, `modal` (default `true`) | The state; renders nothing itself. |
 | `DialogTrigger` | `as`, `as-child` | What opens it (`aria-haspopup`, `aria-expanded`). |
-| `DialogContent` | `class`, `show-close-button` (default `true`) | The centred panel, 32 rem wide from `sm`. |
-| `DialogScrollContent` | `class` | A panel the whole backdrop scrolls with, for very long content. |
+| `DialogContent` | `class`, `show-close-button` (default `true`), `dismissable` (default `true`), `close-label` | The centred panel, 32 rem wide from `sm`. Not `dismissable`, only the app closes it: no Escape, no press outside, no ✕. The ✕'s name is `close-label`, by default the app's OpenVue locale (`aria.close`), else «Close». |
+| `DialogScrollContent` | `class`, `close-label` | A panel the whole backdrop scrolls with, for very long content. |
 | `DialogHeader` / `DialogFooter` | `class`; the footer's `show-close-button` adds a «Close» button | Title and text; the buttons, stacked on a phone. |
 | `DialogTitle` / `DialogDescription` | `as`, `class` | Name and describe the panel. A dialog needs a title, even `sr-only`. |
 | `DialogClose` | `as`, `as-child` | Closes it. |

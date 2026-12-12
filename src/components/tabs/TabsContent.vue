@@ -22,6 +22,7 @@ onBeforeUnmount(() => tabs?.panels.delete(props.value));
         class: cn('flex-1 outline-none', props.class),
       }),
     }"
+    unstyled
     :value="value"
   >
     <slot />

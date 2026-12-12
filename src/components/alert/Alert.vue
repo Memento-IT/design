@@ -34,6 +34,7 @@ const attrs = useAttrs();
       },
       contentWrapper: { class: alertContentVariants({ variant }) },
     }"
+    unstyled
   >
     <template #container>
       <slot />

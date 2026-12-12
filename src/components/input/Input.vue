@@ -8,7 +8,10 @@ import { cn } from "../../lib/utils";
 
 const props = defineProps<{
     defaultValue?: string | number
-    modelValue?: string | number
+    /** `null` (a nullable field from an API) shows as empty, never as the text "null". */
+    modelValue?: string | number | null
+    /** Marks the value as wrong: `aria-invalid`, which draws the red edge. */
+    invalid?: boolean
     class?: HTMLAttributes["class"]
 }>();
 
@@ -36,11 +39,12 @@ function update (value: string | undefined) {
 
 // OpenVue's InputText, unstyled: the one `<input>`, its classes ours; `type`, `id`, `aria-*` fall through.
 /** OpenVue's fields take text; a number shows as its digits. */
-const text = computed(() => (modelValue.value === undefined ? undefined : String(modelValue.value)));
+const text = computed(() => (modelValue.value === undefined ? undefined : String(modelValue.value ?? "")));
 </script>
 
 <template>
   <OvInputText
+    :aria-invalid="invalid || undefined"
     data-slot="input"
     :model-value="text"
     :pt="{ root: { class: cn(
@@ -49,6 +53,7 @@ const text = computed(() => (modelValue.value === undefined ? undefined : String
       'aria-invalid:ring-destructive/20 dark:aria-invalid:ring-destructive/40 aria-invalid:border-destructive',
       props.class,
     ) } }"
+    unstyled
     @update:model-value="update"
   />
 </template>

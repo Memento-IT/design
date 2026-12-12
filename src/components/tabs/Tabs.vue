@@ -38,6 +38,7 @@ provide(TABS, { select, panels: reactive(new Set<TabValue>()) });
     :pt="{ root: { 'data-slot': 'tabs', class: cn('flex flex-col gap-2', props.class) } }"
     select-on-focus
     :show-navigators="false"
+    unstyled
     :value="(current as TabValue)"
     @update:value="select"
   >

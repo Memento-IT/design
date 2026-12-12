@@ -1,6 +1,7 @@
 <script setup lang="ts">
 import type { HTMLAttributes } from "vue";
 import { X } from "lucide-vue-next";
+import { useLocaleWord } from "../../lib/locale";
 import { cn } from "../../lib/utils";
 import DialogClose from "./DialogClose.vue";
 import DialogSurface from "./DialogSurface.vue";
@@ -9,13 +10,20 @@ defineOptions({
     inheritAttrs: false,
 });
 
-const props = defineProps<{ class?: HTMLAttributes["class"] }>();
+const props = defineProps<{
+    class?: HTMLAttributes["class"]
+    /** The ✕'s accessible name; by default the app's OpenVue locale (`aria.close`), else "Close". */
+    closeLabel?: string
+}>();
 const emit = defineEmits<{
     openAutoFocus: [event: Event]
+    closeAutoFocus: [event: Event]
     escapeKeyDown: [event: KeyboardEvent]
     pointerDownOutside: [event: CustomEvent<{ originalEvent: PointerEvent }>]
     interactOutside: [event: CustomEvent<{ originalEvent: PointerEvent }>]
 }>();
+
+const closeText = useLocaleWord(() => props.closeLabel, "aria.close", "Close");
 </script>
 
 <template>
@@ -30,6 +38,7 @@ const emit = defineEmits<{
     overlay-slot-name="dialog-overlay"
     scroll
     slot-name="dialog-content"
+    @close-auto-focus="emit('closeAutoFocus', $event)"
     @escape-key-down="emit('escapeKeyDown', $event)"
     @interact-outside="emit('interactOutside', $event)"
     @open-auto-focus="emit('openAutoFocus', $event)"
@@ -41,7 +50,7 @@ const emit = defineEmits<{
       class="absolute top-4 right-4 p-0.5 transition-colors rounded-md hover:bg-secondary"
     >
       <X class="w-4 h-4" />
-      <span class="sr-only">Close</span>
+      <span class="sr-only">{{ closeText }}</span>
     </DialogClose>
   </DialogSurface>
 </template>

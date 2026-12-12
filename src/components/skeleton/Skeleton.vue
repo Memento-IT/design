@@ -19,6 +19,7 @@ const props = defineProps<SkeletonProps>();
     data-slot="skeleton"
     :height="null as unknown as undefined"
     :pt="{ root: { class: cn('animate-pulse rounded-md bg-foreground/8', props.class), style: { position: '' } } }"
+    unstyled
     :width="null as unknown as undefined"
   />
 </template>

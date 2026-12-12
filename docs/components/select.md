@@ -42,7 +42,7 @@ The keyboard works as in a native list: arrows, Enter, and typing the first lett
   <SelectRich />
 </Demo>
 
-Each choice can carry a mark before its text. A small size sits in toolbars; disabled, it is greyed.
+Each choice can carry a mark before its text. An optional choice, such as a filter, can be emptied with a cross. A small size sits in toolbars; a wrong choice is red; disabled, it is greyed. On a phone every select is a field's height.
 
 ::: details For developers
 
@@ -53,10 +53,13 @@ import { Select, type SelectOption } from "@memento/ui/select";
 | Prop | Type | What it does |
 | --- | --- | --- |
 | `options` | `SelectOption<T>[]` | `{ value, label, disabled? }`, `T` a `string` or a `number`. |
-| `v-model` | `T` | The picked value. |
+| `v-model` | `T \| null` | The picked value; `null` once a clearable select is emptied. |
 | `default-value` | `T` | Where an unbound select starts. |
 | `placeholder` | `string` | Shown while nothing is picked. |
-| `size` | `sm` · `default` | 28 or 32 px tall. |
+| `size` | `sm` · `default` | 28 or 32 px tall; 44 px on a coarse pointer, with 16 px text on a phone, whatever the size. |
+| `clearable` | `boolean` | A ✕ while something is picked, which empties it. Delete or Backspace on the closed box does the same. |
+| `clear-label` | `string` | The ✕'s name. By default the app's OpenVue locale (`clear`), else «Clear». |
+| `invalid` | `boolean` | Sets `aria-invalid` on the combobox, which draws the error state. |
 | `disabled` / `required` / `name` | | As on a form control. |
 | `id` | `string` | On the combobox, so a `<Label for>` names it. |
 | `class` | | On the trigger (its width: `w-fit` by default). |

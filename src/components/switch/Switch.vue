@@ -79,6 +79,7 @@ const inputAttrs = computed(() => {
         class: 'bg-primary-foreground shadow-sm pointer-events-none block size-4 rounded-full ring-0 transition-transform data-[state=checked]:translate-x-[calc(100%-2px)] data-[state=unchecked]:translate-x-0',
       },
     }"
+    unstyled
     @value-change="changed($event === true)"
   >
     <template #handle>

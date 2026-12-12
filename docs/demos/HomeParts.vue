@@ -12,7 +12,7 @@ const PARTS = [
     {
         icon: Boxes,
         title: "The kit",
-        text: "@memento/ui: thirty Vue components and the tokens they are drawn with, the same ones Atlas' console runs on. For developers.",
+        text: "@memento/ui: the Vue components and the tokens they are drawn with, the same ones Atlas' console runs on. For developers.",
         links: [["Install", "/foundations/install.html"], ["Components", "/components/index.html"], ["Tokens", "/foundations/tokens.html"]]
     },
     {

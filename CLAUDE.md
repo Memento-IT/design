@@ -17,6 +17,7 @@ every push: **a push to `main` publishes the site**. Apps take the kit by tag, s
 | Consumer | Takes | Since |
 | --- | --- | --- |
 | Atlas (`Memento-IT/atlas`, `apps/console`) | the kit, `theme.css`, `useTheme` | 0.1.0 |
+| TIM (`Dr-Wade/tt-time-tracker`, `services/client`) | the kit and `theme.css` under its own tokens (its brand per organisation), inside an app that ran OpenVue styled while it moved | 0.2.0 |
 
 ## Rules
 

@@ -37,6 +37,7 @@ const attrs = useAttrs();
       },
       contentWrapper: { class: 'flex items-start gap-2.5' },
     }"
+    unstyled
   >
     <template #container>
       <StatusDot

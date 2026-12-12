@@ -30,6 +30,7 @@ const props = defineProps<{
     v-else
     data-slot="badge"
     :pt="{ root: { class: cn(badgeVariants({ variant }), props.class) } }"
+    unstyled
   >
     <slot />
   </OvTag>
