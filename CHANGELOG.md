@@ -1,6 +1,6 @@
 # Changelog
 
-## 0.2.0 (unreleased)
+## 0.2.0 (2026-12-12)
 
 - Every wrapper asks OpenVue for its unstyled mode itself, so the kit works in an app that still
   runs OpenVue styled (a preset) while it moves over; `src/styled-host.test.ts` fails on any
