@@ -16,7 +16,7 @@ What moving TIM onto 0.2 asked of the kit:
   `clear`. `useLocaleWord` (`src/lib/locale.ts`) is the one place that lookup lives.
 - `PasswordInput` has a `#leading` slot: a mark at the field's start (a lock).
 
-## 0.2.0 (unreleased)
+## 0.2.0 (2026-12-12)
 
 - Every wrapper asks OpenVue for its unstyled mode itself, so the kit works in an app that still
   runs OpenVue styled (a preset) while it moves over; `src/styled-host.test.ts` fails on any
