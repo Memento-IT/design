@@ -1,5 +1,13 @@
 # Changelog
 
+## 0.2.2 (unreleased)
+
+- The 2026 logo pack: new drawings under the same file names (the white is the head alone, without
+  its disc; the marks are taller than wide), the pack's framed versions (`*-on-white`, `*-on-blue`)
+  and its favicons on the site.
+- Clear space is 0.45 of the logo's height (half the mark's width), as the pack's framed files
+  have it, not a quarter.
+
 ## 0.2.1 (2026-12-12)
 
 What moving TIM onto 0.2 asked of the kit:

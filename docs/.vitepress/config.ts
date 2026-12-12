@@ -69,7 +69,9 @@ export default defineConfig({
     srcExclude: ["WRITING.md"],
     lastUpdated: false,
     head: [
+        ["link", { rel: "icon", href: "/favicon.ico", sizes: "48x48" }],
         ["link", { rel: "icon", type: "image/svg+xml", href: "/favicon.svg" }],
+        ["link", { rel: "apple-touch-icon", href: "/apple-touch-icon.png" }],
         ["meta", { name: "robots", content: "noindex, nofollow" }],
         // The stored theme before the first paint (the kit's `themeScript`, with the site's key).
         ["script", {}, `(()=>{let m;try{m=localStorage.getItem("memento-design-theme")}catch{}m=m===null||m===undefined?"system":(m==='light'||m==='dark'?m:'system');const d=m==='dark'||(m==='system'&&matchMedia('(prefers-color-scheme: dark)').matches);document.documentElement.classList.toggle('dark',d);document.documentElement.style.colorScheme=d?'dark':'light'})()`]
