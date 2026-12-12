@@ -66,6 +66,7 @@ function move (event: KeyboardEvent) {
             content: { class: 'contents' },
           }"
           :readonly="mode === o.value"
+          unstyled
           @update:model-value="(on: boolean) => on && set(o.value)"
         >
           <component

@@ -83,6 +83,7 @@ const inputAttrs = computed(() => {
       input: inputAttrs,
       box: { class: 'contents' },
     }"
+    unstyled
     @value-change="changed($event === true)"
   >
     <template #icon>

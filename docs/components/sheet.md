@@ -1,10 +1,11 @@
 ---
 title: Sheet
-description: A panel that slides in from an edge of the screen over the page, for filters, a menu or a record's detail.
+description: A panel that slides in from an edge of the screen over the page, for filters, a menu or a record's detail; from the bottom on a phone.
 ---
 
 <script setup>
 import SheetFilters from "./demos/SheetFilters.vue";
+import SheetPhone from "./demos/SheetPhone.vue";
 import SheetSides from "./demos/SheetSides.vue";
 </script>
 
@@ -44,6 +45,34 @@ the ✕ or a press outside closes it, and the focus goes back to the button that
 
 From the right by default. From the left for a menu; from the top or the bottom it spans the width.
 
+## On a phone
+
+<Demo center>
+  <SheetPhone />
+</Demo>
+
+From the bottom, it is a phone's sheet: rounded at the top, with a handle to drag it down and
+away. It is at most nine tenths of the screen high; its middle scrolls while its title and its
+button stay. A drag down past a third of its height, or a quick flick, closes it; a shorter drag
+puts it back.
+
+On a phone, a panel that would come from the side on a desktop comes from the bottom: the same
+content, closer to the thumb.
+
+<div class="tips">
+
+::: tip Do
+- The main action in the footer, where the thumb is.
+- On a desktop, the same panel from the right.
+:::
+
+::: danger Don't
+- Let it be dragged away while it holds unsaved changes: ask first.
+- A bottom sheet on a desktop.
+:::
+
+</div>
+
 ::: details For developers
 
 ```ts
@@ -58,18 +87,50 @@ import {
 | `Sheet` | `v-model:open` | `boolean` | The state; without it the sheet keeps its own. |
 | | `default-open` / `modal` | `boolean` | Start open; `modal` (default `true`) locks the page's scroll. |
 | `SheetTrigger` / `SheetClose` | `as` / `as-child` | | A `<button>` by default; `as-child` lends it to a `Button`. |
-| `SheetContent` | `side` | `top` · `right` · `bottom` · `left` | Default `right`. Left and right are ¾ of the width, at most 24 rem. |
+| `SheetContent` | `side` | `top` · `right` · `bottom` · `left` | Default `right`. Left and right are ¾ of the width, at most 24 rem. `bottom` is the phone sheet (below). |
 | | `hide-close` | `boolean` | Leaves out the corner ✕ when the content has its own. |
+| | `dismissable` | `boolean` | Default `true`. When `false` only the app closes it: no Escape, no press outside, no ✕, and a drag only gives. |
 | | `class` | | The panel. |
 | `SheetHeader` / `SheetFooter` | `class` | | Padded blocks; the footer sits at the bottom. |
+| `SheetBody` | `class` | | The middle, padded to line up with them; it scrolls while they stay. |
 | `SheetTitle` / `SheetDescription` | `as`, `class` | | Name and describe the panel (`aria-labelledby`, `aria-describedby`). |
 
 `SheetContent` emits `openAutoFocus`, `closeAutoFocus`, `escapeKeyDown`, `pointerDownOutside` and
 `interactOutside`, each cancelable. A sheet is a dialog drawn on an edge: it shares the dialog's
 parts and its `--z-modal` band. Always give it a `SheetTitle` (`sr-only` if it must not show).
 
+**The phone sheet** (`side="bottom"`): `rounded-t-xl`, a decorative grab handle
+(`aria-hidden`), `max-h-[92dvh]`, the safe-area inset at the bottom. Put the content in
+`SheetHeader`, `SheetBody` and `SheetFooter`, direct children of `SheetContent`: the body
+scrolls. A press on the handle or the header that travels 4 px becomes a drag (less stays a
+tap; the header's buttons and links keep their press). Let go past 30% of the height, or after
+a flick faster than 0.5 px/ms, and it closes through `update:open`; otherwise it springs back,
+without the spring under reduced motion. Upwards it gives at most 16 px. If the app keeps it
+open (it refuses `update:open` to ask about unsaved changes), it springs back.
+
+**Bottom on a phone, right on a desktop** is the app's choice, not the kit's: it knows its
+breakpoint (the shell's). Switch `side` on a media query:
+
+```vue
+<script setup lang="ts">
+import { useMediaQuery } from "@vueuse/core";
+
+const desktop = useMediaQuery("(min-width: 768px)");
+</script>
+
+<template>
+  <SheetContent :side="desktop ? 'right' : 'bottom'">
+    <SheetHeader>…</SheetHeader>
+    <SheetBody>…</SheetBody>
+    <SheetFooter>…</SheetFooter>
+  </SheetContent>
+</template>
+```
+
 <<< ./demos/SheetFilters.vue
 
 <<< ./demos/SheetSides.vue
+
+<<< ./demos/SheetPhone.vue
 
 :::

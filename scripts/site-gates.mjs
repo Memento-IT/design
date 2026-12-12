@@ -56,13 +56,30 @@ const STATES = [
         await page.getByRole("combobox").fill("colour");
         await page.waitForSelector("[data-slot=command-item]");
     }],
+    ["/components/date-picker.html", "calendar", async page => {
+        await page.locator("#date-period").click();
+        await page.waitForSelector("[data-slot=date-picker-content]");
+    }],
     ["/components/dialog.html", "dialog", async page => {
         await page.locator("figure.demo button").first().click();
         await page.waitForSelector("[data-slot=dialog-content]");
     }],
+    ["/components/confirm.html", "confirm", async page => {
+        await page.locator("figure.demo button").first().click();
+        await page.waitForSelector("[role=alertdialog]");
+    }],
+    ["/components/sheet.html", "bottom sheet", async page => {
+        await page.getByRole("button", { name: "Assign the ticket" }).click();
+        await page.waitForSelector("[data-slot=sheet-handle]");
+    }],
     ["/components/dropdown-menu.html", "menu", async page => {
         await page.locator("figure.demo button").first().click();
         await page.waitForSelector("[role=menu]");
+    }],
+    ["/components/combobox.html", "combobox", async page => {
+        await page.locator("figure.demo [role=combobox]").first().pressSequentially("berg");
+        await page.waitForSelector("[data-slot=combobox-item]");
+        await page.keyboard.press("ArrowDown");
     }]
 ];
 

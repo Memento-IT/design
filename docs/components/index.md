@@ -1,6 +1,6 @@
 ---
 title: Components
-description: "The kit's thirty parts, by what they are for. Each page shows it working, says when to use it, and gives the code."
+description: "The kit's parts, by what they are for. Each page shows it working, says when to use it, and gives the code."
 ---
 
 Every part is drawn with the kit's tokens and works in the light and the dark theme, with a keyboard and on a phone. Pick by what the screen has to do.
@@ -18,12 +18,18 @@ Every part is drawn with the kit's tokens and works in the light and the dark th
 | Part | What it is for |
 | --- | --- |
 | [Input](./input.html) | A one-line text field, with its label above it and a hint or an error under it. |
+| [Number input](./number-input.html) | A field for a number, an amount or a count, written the reader's way, with optional minus and plus buttons. |
+| [Password input](./password-input.html) | A field for a password or a secret, with a button to show what was typed and, for a new password, how strong it is. |
 | [Textarea](./textarea.html) | A box for text longer than a line, that grows as the reader writes. |
+| [Date picker](./date-picker.html) | A date field that opens a calendar, for a day, a month, a year, a period or a time. |
 | [Select](./select.html) | A choice of one from a list that opens under the field, drawn and worked like the rest of the kit. |
 | [Native select](./native-select.html) | The browser's own drop-down, drawn like the kit's fields, for plain lists of options. |
+| [Combobox](./combobox.html) | A field to type into to find one item in a long list, with a button that lists them all. |
+| [Segmented control](./segmented-control.html) | Two to five options side by side, one always picked: a period, a status filter, a way to sign in. |
 | [Checkbox](./checkbox.html) | A box to tick, for a choice that is on or off, or for picking several things from a list. |
 | [Switch](./switch.html) | Turns one setting on or off, at once, without a save button. |
 | [Label](./label.html) | The name of a field or a control. A click on it moves to the field or ticks the box. |
+| [File upload](./file-upload.html) | A button or a drop zone that takes a file from the reader's computer or phone, and checks its type and size before the app sends it. |
 
 ## Over the page
 
@@ -31,7 +37,8 @@ Every part is drawn with the kit's tokens and works in the light and the dark th
 | --- | --- |
 | [Dialog](./dialog.html) | A panel in front of the page for a short task (a small form, a detail) that the reader finishes or closes. |
 | [Alert dialog](./alert-dialog.html) | A question in front of the page before an action that cannot be undone. The reader answers it before going on. |
-| [Sheet](./sheet.html) | A panel that slides in from an edge of the screen over the page, for filters, a menu or a record's detail. |
+| [Confirm](./confirm.html) | The alert dialog asked from code, for the question an action asks before it goes on. One line of code, and the answer comes back. |
+| [Sheet](./sheet.html) | A panel that slides in from an edge of the screen over the page, for filters, a menu or a record's detail; from the bottom on a phone. |
 | [Popover](./popover.html) | A small panel that opens from a button, next to it, for a detail or a quick change, without leaving the page. |
 | [Tooltip](./tooltip.html) | A short label that appears when the pointer rests on a control, or the keyboard reaches it. |
 

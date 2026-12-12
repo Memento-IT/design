@@ -131,6 +131,7 @@ const pt = computed(() => ({
     :placeholder="placeholder"
     :pt="pt"
     scroll-height="none"
+    unstyled
     @before-hide="opened = false"
     @before-show="opened = true"
     @update:model-value="choose"

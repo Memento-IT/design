@@ -32,6 +32,7 @@ function press (event: MouseEvent) {
         ),
       }),
     }"
+    unstyled
     :value="value"
     @mousedown="press"
   >

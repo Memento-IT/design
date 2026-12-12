@@ -1,5 +1,43 @@
 # Changelog
 
+## 0.2.0 (2026-12-12)
+
+- Every wrapper asks OpenVue for its unstyled mode itself, so the kit works in an app that still
+  runs OpenVue styled (a preset) while it moves over; `src/styled-host.test.ts` fails on any
+  OpenVue class. `Button` no longer renders a second OpenVue Button inside itself (`as="button"`
+  resolved to the component).
+- `DatePicker` (`@memento/ui/date-picker`), on OpenVue's DatePicker: a date field drawn as `Input`
+  with a calendar button, and its calendar under it (`useFloating`); a day, a month (`view="month"`),
+  a year, a period (`selection-mode="range"`), a time (`time-only`) or the calendar alone (`inline`).
+  Escape closes it and nothing else; it opens on a press, not on focus.
+- `NumberInput` (`@memento/ui/number-input`), on OpenVue's InputNumber: a number field drawn like
+  `Input`, tabular figures, `align`, a currency or a suffix, optional minus/plus buttons (greyed at
+  `min`/`max`, a finger's press does not open the keyboard). `v-model` is a `number` or `null`; the
+  phone's pad is `decimal` unless `max-fraction-digits` is 0.
+- `PasswordInput` (`@memento/ui/password-input`), on OpenVue's Password: a show/hide toggle that
+  keeps the focus in the field, and with `feedback` an inline strength meter (weak red, medium
+  orange, strong grey) instead of OpenVue's floating panel. Words from the app's OpenVue locale or
+  props.
+- `SegmentedControl` (`@memento/ui/segmented-control`): two to five options side by side, one
+  picked, on OpenVue's SelectButton with the tabs' look. A radio group (one Tab stop, arrows move
+  and pick); `options`, `v-model`, `default-value`, `allow-empty` (off), `fluid`, `size`,
+  `disabled`, `#option`.
+- `Combobox` (`@memento/ui/combobox`): a field to type into to find one item in a long list, on
+  OpenVue's AutoComplete with `Select`'s list. `v-model` is the value (typed text is a search); it
+  filters `options` (or groups) itself, ignoring case and accents, or leaves it to `@search`;
+  leaving the field puts back the picked item over a text that names nothing; Escape leaves a
+  surrounding sheet open; `dropdown`, `clearable`, `empty-message`, `#leading` (a mark in the list
+  and the field), `#option`. The site's gates check it open.
+- `FileUpload` (`@memento/ui/file-upload`): a button or a drop zone that hands the app the picked
+  or dropped files (`@select`); it checks `accept`, `max-file-size` and one file against several,
+  and reports the refused ones with their reason (`@reject`). `loading` while the app sends.
+- `ConfirmHost` and `useConfirm()` (`@memento/ui/confirm`): the alert dialog asked from code,
+  `await confirm({ title, confirmLabel, destructive })` resolving `true` or `false`; questions
+  queue, the focus goes back to what had it.
+- `SheetContent side="bottom"` is a phone's sheet: rounded top, a grab handle, at most 92dvh, the
+  safe-area inset, and drag to dismiss from the handle or the header. New `SheetBody` (the
+  scrolling middle) and `dismissable` (`false`: only the app closes it).
+
 ## 0.1.3 (2026-12-11)
 
 - `.monogram` is the kit's: `ListRow`'s `hue` works without app CSS (an app that defined it, such

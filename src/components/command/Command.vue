@@ -210,6 +210,7 @@ const passThrough = (withEmpty: boolean) => ({
       :pt="passThrough(!!slots.empty)"
       scroll-height=""
       :tabindex="-1"
+      unstyled
       @change="onChange"
     >
       <template #option="{ option }: { option: T }">
