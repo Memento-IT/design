@@ -90,6 +90,7 @@ import {
 | `SheetContent` | `side` | `top` · `right` · `bottom` · `left` | Default `right`. Left and right are ¾ of the width, at most 24 rem. `bottom` is the phone sheet (below). |
 | | `hide-close` | `boolean` | Leaves out the corner ✕ when the content has its own. |
 | | `dismissable` | `boolean` | Default `true`. When `false` only the app closes it: no Escape, no press outside, no ✕, and a drag only gives. |
+| | `close-label` | `string` | The ✕'s name. By default the app's OpenVue locale (`aria.close`), else «Close». |
 | | `class` | | The panel. |
 | `SheetHeader` / `SheetFooter` | `class` | | Padded blocks; the footer sits at the bottom. |
 | `SheetBody` | `class` | | The middle, padded to line up with them; it scrolls while they stay. |

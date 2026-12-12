@@ -49,8 +49,9 @@ import { Textarea } from "@memento/ui/textarea";
 
 | Prop | Type | What it does |
 | --- | --- | --- |
-| `v-model` | `string \| number` | The text. |
+| `v-model` | `string \| number \| null` | The text; `null` shows as empty. |
 | `default-value` | `string \| number` | Where it starts when not bound. |
+| `invalid` | `boolean` | Sets `aria-invalid`, which draws the error state. |
 | `class` | | Merged last. |
 
 Emits `update:modelValue`. Every other attribute (`id`, `placeholder`, `rows`, `disabled`,

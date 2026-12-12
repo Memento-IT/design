@@ -3,7 +3,7 @@ import type { HTMLAttributes } from "vue";
 import { Eye, EyeOff } from "lucide-vue-next";
 import { usePrimeVue } from "openvue/config";
 import OvPassword from "openvue/password";
-import { computed, ref, useAttrs, useId } from "vue";
+import { computed, ref, useAttrs, useId, useSlots } from "vue";
 import { cn, touchTarget } from "../../lib/utils";
 import { MEDIUM_REGEX, STRONG_REGEX, passwordStrength } from "./strength";
 
@@ -67,6 +67,11 @@ const props = withDefaults(defineProps<{
 const emit = defineEmits<{ "update:modelValue": [value: string] }>();
 const attrs = useAttrs();
 const locale = usePrimeVue().config.locale;
+defineSlots<{
+    /** A mark at the field's start (a lock, a key), decorative: the label names the field. */
+    leading?: () => unknown
+}>();
+const slots = useSlots();
 
 // Unbound, it keeps the value itself (`default-value` is where it starts).
 const local = ref(props.defaultValue ?? "");
@@ -114,7 +119,7 @@ const pt = computed(() => ({
             "autocomplete": (attrs.autocomplete as string | undefined) ?? (props.feedback ? "new-password" : "current-password"),
             "aria-describedby": [attrs["aria-describedby"], props.feedback ? captionId : undefined].filter(Boolean).join(" ") || undefined,
             "data-slot": "password-input-input",
-            "class": INPUT,
+            "class": cn(INPUT, slots.leading && "pl-2"),
         },
     },
     // OpenVue's own live region repeats its prompt; the meter below has ours.
@@ -132,6 +137,12 @@ const pt = computed(() => ({
       :class="BOX"
       :data-size="size"
     >
+      <span
+        v-if="$slots.leading"
+        aria-hidden="true"
+        class="pointer-events-none ml-3 flex shrink-0 items-center text-muted-foreground [&_svg]:size-4"
+        data-slot="password-input-leading"
+      ><slot name="leading" /></span>
       <OvPassword
         :disabled="disabled"
         :feedback="false"

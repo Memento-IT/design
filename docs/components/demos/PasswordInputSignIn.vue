@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import { LockKeyhole } from "lucide-vue-next";
 import { ref } from "vue";
 
 import { Input } from "@memento/ui/input";
@@ -29,7 +30,11 @@ const password = ref("");
         id="signin-password"
         v-model="password"
         show-label="Show password"
-      />
+      >
+        <template #leading>
+          <LockKeyhole />
+        </template>
+      </PasswordInput>
     </div>
   </form>
 </template>

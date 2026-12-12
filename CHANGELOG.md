@@ -1,5 +1,21 @@
 # Changelog
 
+## 0.2.1 (unreleased)
+
+What moving TIM onto 0.2 asked of the kit:
+
+- `Input` and `Textarea` take `null` (a nullable field from an API) and show it empty, never as the
+  text "null"; both take `invalid`.
+- `Select`: `invalid` (on the combobox), `clearable` (a ✕ while something is picked, and Delete or
+  Backspace on the closed box, emptying it to `null`) with `clear-label`; on a touch screen the box
+  is a field's height (44 px) and 16 px text on a phone, at either size.
+- `DialogContent` takes `dismissable` (`false`: no Escape, no press outside, no ✕, as `SheetContent`)
+  and emits `closeAutoFocus`, as `DialogScrollContent` now does too.
+- The ✕ of `DialogContent`, `DialogScrollContent` and `SheetContent` is named by `close-label`, by
+  default the app's OpenVue locale (`aria.close`) instead of English "Close"; `Select`'s ✕ reads its
+  `clear`. `useLocaleWord` (`src/lib/locale.ts`) is the one place that lookup lives.
+- `PasswordInput` has a `#leading` slot: a mark at the field's start (a lock).
+
 ## 0.2.0 (unreleased)
 
 - Every wrapper asks OpenVue for its unstyled mode itself, so the kit works in an app that still
