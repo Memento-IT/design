@@ -12,6 +12,7 @@
 import type { HTMLAttributes } from "vue";
 import { X } from "lucide-vue-next";
 import { computed } from "vue";
+import { useLocaleWord } from "../../lib/locale";
 import { cn } from "../../lib/utils";
 import { overlayClass, useDialog } from "../dialog/context";
 import DialogClose from "../dialog/DialogClose.vue";
@@ -32,6 +33,8 @@ const props = withDefaults(defineProps<{
      * bottom, a drag down. When false only the app closes it (`v-model:open`), and a drag only gives.
      */
     dismissable?: boolean
+    /** The ✕'s accessible name; by default the app's OpenVue locale (`aria.close`), else "Close". */
+    closeLabel?: string
 }>(), {
     side: "right",
     dismissable: true,
@@ -43,6 +46,8 @@ const emit = defineEmits<{
     pointerDownOutside: [event: CustomEvent<{ originalEvent: PointerEvent }>]
     interactOutside: [event: CustomEvent<{ originalEvent: PointerEvent }>]
 }>();
+
+const closeText = useLocaleWord(() => props.closeLabel, "aria.close", "Close");
 
 const ctx = useDialog("SheetContent");
 const drag = useSheetDrag({
@@ -108,7 +113,7 @@ const panelClass = computed(() => cn(
       data-slot="sheet-close"
     >
       <X class="size-4" />
-      <span class="sr-only">Close</span>
+      <span class="sr-only">{{ closeText }}</span>
     </DialogClose>
   </DialogSurface>
 </template>

@@ -74,6 +74,10 @@ import { PasswordInput, passwordStrength, type PasswordStrength } from "@memento
 | `placeholder` / `disabled` / `required` | | As on a form control. |
 | `class` | | On the whole (the field and its meter; `w-full` by default). |
 
+| Slot | What it draws |
+| --- | --- |
+| `leading` | A mark at the field's start (a lock), decorative: the label names the field. |
+
 Every other attribute (`autocomplete`, `name`, `minlength`, `aria-*`, `data-*`, listeners) goes to
 the `<input>`. `autocomplete` is `new-password` with `feedback` and `current-password` without,
 unless given. Emits `update:modelValue`.

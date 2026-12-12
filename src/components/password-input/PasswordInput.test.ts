@@ -154,4 +154,11 @@ describe("PasswordInput", () => {
         expect([passwordStrength(""), passwordStrength("abc"), passwordStrength("abcdef1"), passwordStrength("Abcdefg1")]).toEqual([0, 1, 2, 3]);
         expect(passwordStrength("abcd", "^.{2,}", "^.{4,}")).toBe(3);
     });
+    it("draws a leading mark before the field, hidden from screen readers", () => {
+        mount(PasswordInput, { props: { modelValue: "" }, slots: { leading: () => h("svg", { "data-testid": "lock" }) }, attachTo: document.body });
+        const leading = document.querySelector("[data-slot=password-input-leading]")!;
+        expect(leading.getAttribute("aria-hidden")).toBe("true");
+        expect(leading.querySelector("[data-testid=lock]")).not.toBeNull();
+        expect(document.querySelector("input")!.className).toContain("pl-2");
+    });
 });
