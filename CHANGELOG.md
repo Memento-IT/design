@@ -1,6 +1,6 @@
 # Changelog
 
-## 0.2.1 (unreleased)
+## 0.2.1 (2026-12-12)
 
 What moving TIM onto 0.2 asked of the kit:
 
