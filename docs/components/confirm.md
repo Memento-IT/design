@@ -74,6 +74,11 @@ if (await confirm({ title: "Delete Ingrid Berg?", confirmLabel: "Delete the user
 | `cancelLabel` | `string` | The safe answer, when not the host's `cancel-label`. |
 | `destructive` | `boolean` | The confirm button is red. |
 | `data` | `unknown` | Anything the host's `#details` slot draws. |
+| `action` | `() => unknown` | The work, when the dialog should wait for it: while its promise is pending the confirm button is busy and the dialog stays open; resolved, `confirm()` answers `true`. Rejected, the dialog stays open for another try or a cancel; the app shows the error itself. |
+
+```ts
+await confirm({ title: "Restart srv-fjord-01?", confirmLabel: "Restart", action: () => servers.restart("srv-fjord-01") });
+```
 
 `confirm()` resolves `true` on the confirm button, `false` on the cancel or Escape (no press
 outside closes it). A question asked while one is open waits, and opens once the first has

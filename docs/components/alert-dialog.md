@@ -13,7 +13,9 @@ import AlertDialogPublish from "./demos/AlertDialogPublish.vue";
 </Demo>
 
 A dialog that asks. It does not close when the reader presses beside it: only its two buttons
-and the Escape key close it. The safe answer has the focus when it opens.
+and the Escape key close it. The safe answer has the focus when it opens. When the answer takes a
+moment (a server to restart), its button turns to a spinner and the dialog waits for it; if it
+fails, the dialog stays, so the reader sees why and can try again.
 
 **When to use**
 
@@ -58,8 +60,12 @@ import {
 | `AlertDialogContent` | `class` | The centred panel, `role="alertdialog"`. Emits `openAutoFocus`, `escapeKeyDown` (cancelable). |
 | `AlertDialogHeader` / `AlertDialogFooter` | `class` | Title and text; the buttons, stacked on a phone. |
 | `AlertDialogTitle` / `AlertDialogDescription` | `as`, `class` | Name and describe the panel (`aria-labelledby`, `aria-describedby`). |
-| `AlertDialogCancel` | `as`, `as-child`, `class` | An outline button that closes it; it takes the focus on open. |
-| `AlertDialogAction` | `as`, `as-child`, `class` | A blue button that closes it. Put the work in its `@click`; for a destructive one pass `buttonVariants({ variant: 'destructive' })` as its class (merged with `cn`, so it wins). |
+| `AlertDialogCancel` | `as`, `as-child`, `class` | An outline button that closes it; it takes the focus on open. Out of use (`aria-disabled`) while the action runs. |
+| `AlertDialogAction` | `as`, `as-child`, `variant`, `class` | A `Button` (blue, `variant="destructive"` red) that closes it after its `@click`. When `@click` returns a promise the dialog waits: the button is `loading` (one press, the focus kept), Escape and the cancel do nothing, and it closes once the promise resolves. Rejected, it stays open and pressable: show the error from your own `catch` (and rethrow, to keep it open); the kit does not report it. |
+
+```vue
+<AlertDialogAction variant="destructive" @click="() => servers.restart(id)">Restart</AlertDialogAction>
+```
 
 It shares the [Dialog](./dialog.html)'s state and surface: focus kept inside, focus back to the
 trigger on close, the page behind locked.
