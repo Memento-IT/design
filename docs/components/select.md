@@ -21,6 +21,7 @@ The keyboard works as in a native list: arrows, Enter, and typing the first lett
 - Choices that need a mark or an icon beside their text.
 - A plain filter, or a form where the phone's own picker matters more:
   [Native select](./native-select.html).
+- Several choices from the list: [Multi-select](./multi-select.html).
 
 <div class="tips">
 

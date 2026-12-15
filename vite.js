@@ -29,6 +29,7 @@ export const MEMENTO_UI_IMPORTS = [
     "openvue/menu",
     "openvue/menuitem",
     "openvue/message",
+    "openvue/multiselect",
     "openvue/password",
     "openvue/popover",
     "openvue/select",

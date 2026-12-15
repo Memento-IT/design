@@ -16,6 +16,7 @@ import { Dialog, DialogContent, DialogTitle } from "./components/dialog";
 import { DropdownMenu } from "./components/dropdown-menu";
 import { FileUpload } from "./components/file-upload";
 import { Input } from "./components/input";
+import { MultiSelect } from "./components/multi-select";
 import { NumberInput } from "./components/number-input";
 import { PasswordInput } from "./components/password-input";
 import { Popover, PopoverContent, PopoverTrigger } from "./components/popover";
@@ -86,6 +87,7 @@ describe("in an app that runs OpenVue styled", () => {
         FileUpload: () => h(FileUpload, { label: "Upload" }),
         FileUploadDropzone: () => h(FileUpload, { variant: "dropzone", loading: true, error: "Too big" }),
         Input: () => h(Input, { modelValue: "x" }),
+        MultiSelect: () => h(MultiSelect, { options: [{ value: "a", label: "srv-01" }, { value: "b", label: "srv-02" }], modelValue: ["a"], clearable: true, filter: true }),
         NumberInput: () => [h(NumberInput, { modelValue: 3, showButtons: true }), h(NumberInput, { modelValue: 3, showButtons: true, buttonLayout: "stacked" })],
         PasswordInput: () => h(PasswordInput, { modelValue: "x", feedback: true }),
         Popover: () => h(Popover, { open: true }, () => [h(PopoverTrigger, null, () => "Open"), h(PopoverContent, null, () => "Body")]),
