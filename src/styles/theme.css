@@ -293,10 +293,13 @@
   samp {
     font-variant-numeric: tabular-nums;
   }
+  /* Reduced motion stops every animation and transition, but not inside `data-keep-motion`: what
+     must move whatever the viewer's setting, because the motion is the content (a broadcast's
+     on-air graphics, a recording), not the interface's. `:where` keeps it at `*`'s weight. */
   @media (prefers-reduced-motion: reduce) {
-    *,
-    *::before,
-    *::after {
+    :where(*:not([data-keep-motion], [data-keep-motion] *)),
+    :where(*:not([data-keep-motion], [data-keep-motion] *))::before,
+    :where(*:not([data-keep-motion], [data-keep-motion] *))::after {
       animation-duration: 0.01ms !important;
       animation-iteration-count: 1 !important;
       transition-duration: 0.01ms !important;
