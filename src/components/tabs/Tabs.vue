@@ -9,14 +9,18 @@ import { TABS } from "./context";
 /*
  * OpenVue's Tabs: `TabsList` > `TabsTrigger`s, and a `TabsContent` per value, as reka's were. As reka
  * did, a tab is picked on press and as the arrow keys move focus to it (`select-on-focus`), and only
- * the open tab's content is mounted (`lazy`).
+ * the open tab's content is mounted (`lazy`). `:lazy="false"` keeps every panel mounted, hidden while
+ * closed: a panel that holds what a person typed (a form, a draft) keeps it when they look at
+ * another tab.
  */
 
 const props = withDefaults(defineProps<{
     modelValue?: TabValue
     defaultValue?: TabValue
+    /** Only the open tab's content is mounted; `false` mounts every panel and hides the closed ones. */
+    lazy?: boolean
     class?: HTMLAttributes["class"]
-}>(), { modelValue: undefined });
+}>(), { modelValue: undefined, lazy: true });
 
 const emit = defineEmits<{ "update:modelValue": [value: TabValue] }>();
 
@@ -34,7 +38,7 @@ provide(TABS, { select, panels: reactive(new Set<TabValue>()) });
 
 <template>
   <OvTabs
-    lazy
+    :lazy="props.lazy"
     :pt="{ root: { 'data-slot': 'tabs', class: cn('flex flex-col gap-2', props.class) } }"
     select-on-focus
     :show-navigators="false"
