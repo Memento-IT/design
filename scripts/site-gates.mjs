@@ -1,7 +1,8 @@
 // The design site's UI gate (the handbook's ci.md, «UI gates»): axe (WCAG 2.1 A + AA, contrast
 // included) on every built page, at desktop and phone width, in light and dark, with the
 // «For developers» folds open, plus the states a page alone does not show (the search with
-// results, an open dialog, an open menu); and no page wider than a 390 px phone.
+// results, an open dialog, an open menu, an open list); no page wider than a 390 px phone; and
+// what only a browser can tell of the kit (LOOKS).
 // Run after `pnpm docs:build`: `pnpm test:gates`. Exit 0 passed, 1 a gate failed, 3 the site did
 // not come up.
 import { spawn } from "node:child_process";
@@ -76,11 +77,53 @@ const STATES = [
         await page.locator("figure.demo button").first().click();
         await page.waitForSelector("[role=menu]");
     }],
+    ["/components/select.html", "select", async page => {
+        await page.locator("figure.demo [role=combobox]").first().click();
+        await page.waitForSelector("[data-slot=select-content]");
+    }],
+    ["/components/multi-select.html", "multi-select", async page => {
+        await page.locator("figure.demo [data-slot=multi-select-trigger]").first().click();
+        await page.waitForSelector("[data-slot=multi-select-item]");
+        await page.keyboard.press("ArrowDown");
+    }],
     ["/components/combobox.html", "combobox", async page => {
         await page.locator("figure.demo [role=combobox]").first().pressSequentially("berg");
         await page.waitForSelector("[data-slot=combobox-item]");
         await page.keyboard.press("ArrowDown");
     }]
+];
+
+/** What only a browser can tell, each on a page: [page, what, check → the failures], desktop, light. */
+const LOOKS = [
+    // A clear ✕ sits by the chevron (the box's last icon), however wide the box (`w-full`, `w-56`).
+    ...["select", "combobox", "multi-select"].map(name => [`/components/${name}.html`, "the ✕ by the chevron", page => page.evaluate(() => {
+        const clears = [...document.querySelectorAll("[data-slot=select-clear], [data-slot=combobox-clear], [data-slot=multi-select-clear]")];
+        if (!clears.length) return ["no clearable box on the page"];
+        return clears.flatMap(clear => {
+            const box = clear.closest("[data-slot=select-trigger], [data-slot=combobox], [data-slot=multi-select-trigger]");
+            const chevron = [...box.querySelectorAll("svg")].at(-1);
+            const gap = chevron.getBoundingClientRect().left - clear.getBoundingClientRect().right;
+            return gap > 16 ? [`a ✕ ${Math.round(gap)}px from its chevron`] : [];
+        });
+    })]),
+    // Reduced motion stops all motion but inside `data-keep-motion` (theme.css).
+    ["/index.html", "data-keep-motion under reduced motion", page => page.evaluate(() => {
+        const duration = keep => {
+            const host = document.createElement("div");
+            if (keep) host.setAttribute("data-keep-motion", "");
+            host.innerHTML = "<span style=\"display:block;animation:pulse 2s infinite;transition:opacity 300ms\"></span>";
+            document.body.append(host);
+            const style = getComputedStyle(host.firstElementChild);
+            const found = [style.animationDuration, style.transitionDuration];
+            host.remove();
+            return found;
+        };
+        const [outside, inside] = [duration(false), duration(true)];
+        return [
+            ...(outside[0] === "2s" || outside[1] === "0.3s" ? [`outside data-keep-motion it still moves (${outside})`] : []),
+            ...(inside[0] !== "2s" || inside[1] !== "0.3s" ? [`inside data-keep-motion it was stopped (${inside})`] : []),
+        ];
+    }), { reducedMotion: "reduce" }]
 ];
 
 const VIEWPORTS = { desktop: { width: 1440, height: 900 }, phone: { width: 390, height: 844 } };
@@ -118,10 +161,17 @@ for (const path of pages) {
 for (const [path, label, act] of STATES) {
     for (const theme of ["light", "dark"]) await check(path, theme, "desktop", act, label);
 }
+for (const [path, what, look, options = {}] of LOOKS) {
+    const context = await browser.newContext({ viewport: VIEWPORTS.desktop, ...options });
+    const page = await context.newPage();
+    await page.goto(`${base}${path}`, { waitUntil: "networkidle" });
+    for (const failure of await look(page)) failures.push(`${path} [${what}]: ${failure}`);
+    await context.close();
+}
 await browser.close();
 stop();
 
-console.log(`\n${pages.length} pages, ${STATES.length} states, light and dark, desktop and phone.`);
+console.log(`\n${pages.length} pages, ${STATES.length} states, light and dark, desktop and phone; ${LOOKS.length} looks.`);
 if (failures.length) {
     console.error(`${failures.length} failures:\n${failures.join("\n")}`);
     process.exit(1);
