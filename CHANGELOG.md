@@ -1,5 +1,14 @@
 # Changelog
 
+## 0.2.3 (unreleased)
+
+What moving FilmStudio onto the kit asked of it:
+
+- `Breadcrumb` is named in the app's language: `label`, else the app's OpenVue locale
+  (`aria.breadcrumb`), else «Breadcrumb» as before.
+- `Tabs` takes `lazy` (default `true`, as before); `:lazy="false"` keeps every panel mounted and
+  hides the closed ones, so a panel holding a draft keeps it while another tab is open.
+
 ## 0.2.2 (2026-12-12)
 
 - The 2026 logo pack: new drawings under the same file names (the white is the head alone, without

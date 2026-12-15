@@ -54,6 +54,7 @@ import { Breadcrumb, type BreadcrumbCrumb } from "@memento/ui/breadcrumb";
 | `items` | `BreadcrumbCrumb[]` | The trail, first step first. The last one is the current page. |
 | `list-class` | | Classes for the `<ol>` (`flex-nowrap` to keep it on one line). |
 | `separator-class` | | Classes for every separator (`max-md:hidden`). |
+| `label` | `string` | The `<nav>`'s accessible name. By default the app's OpenVue locale (`aria.breadcrumb`), else «Breadcrumb». |
 | `class` | | Classes for the `<nav>`. |
 
 | `BreadcrumbCrumb` | What it does |
@@ -63,7 +64,9 @@ import { Breadcrumb, type BreadcrumbCrumb } from "@memento/ui/breadcrumb";
 | `href` | A plain link, when the step is not a route. |
 | `class` | Classes for this step's `<li>` (hide it below a breakpoint, let it shrink with `min-w-0`). |
 
-The `<nav>` is labelled «Breadcrumb»; the last step has `aria-current="page"`. A step before the
+The `<nav>` is named in the app's language: set `aria.breadcrumb` once in the OpenVue locale
+(`app.use(OpenVue, { locale: { aria: { breadcrumb: "Brødsmulesti" } } })`), or pass `label`. The
+last step has `aria-current="page"`. A step before the
 last with neither `to` nor `href` is plain text.
 
 <<< ./demos/BreadcrumbTrail.vue

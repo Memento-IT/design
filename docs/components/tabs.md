@@ -53,13 +53,15 @@ import { Tabs, TabsList, TabsTrigger, TabsContent } from "@memento/ui/tabs";
 | --- | --- | --- | --- |
 | `Tabs` | `v-model` | `string \| number` | The open tab's value. |
 | | `default-value` | `string \| number` | Where it starts when not bound. |
+| | `lazy` | `boolean` | `true` (the default): only the open tab's content is mounted. `false`: every panel is mounted and the closed ones hidden, so a panel holding what someone typed keeps it while they look at another tab. |
 | `TabsList` | `aria-label` | `string` | Names the row of tabs; goes on the `role="tablist"`. |
 | `TabsTrigger` | `value` | `string \| number` | Its tab's value. Required. |
 | | `disabled` | `boolean` | Cannot be picked. |
 | `TabsContent` | `value` | `string \| number` | The tab it belongs to. Required. |
 
 Every part takes `class`. `Tabs` emits `update:modelValue`. OpenVue's Tabs, unstyled: a tab is
-picked on press and as the arrow keys reach it, and only the open tab's content is mounted. Tabs
+picked on press and as the arrow keys reach it, and only the open tab's content is mounted unless
+`lazy` is `false`. Tabs
 used as a filter need no `TabsContent`: a trigger with no panel does not point `aria-controls` at
 one.
 

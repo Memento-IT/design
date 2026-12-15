@@ -5,6 +5,7 @@ import type { BreadcrumbCrumb } from ".";
 import { computed } from "vue";
 import { RouterLink } from "vue-router";
 import OvBreadcrumb from "openvue/breadcrumb";
+import { useLocaleWord } from "../../lib/locale";
 import { cn } from "../../lib/utils";
 
 const props = defineProps<{
@@ -15,7 +16,11 @@ const props = defineProps<{
     listClass?: HTMLAttributes["class"]
     /** Classes for every separator's `<li>`. */
     separatorClass?: HTMLAttributes["class"]
+    /** The `<nav>`'s accessible name; by default the app's OpenVue locale (`aria.breadcrumb`), else "Breadcrumb". */
+    label?: string
 }>();
+
+const name = useLocaleWord(() => props.label, "aria.breadcrumb", "Breadcrumb");
 
 /**
  * OpenVue's model: the crumb rides along under its own key, so OpenVue does not put its `class` on
@@ -35,7 +40,7 @@ const LINK = "truncate text-muted-foreground no-underline transition-colors hove
   <OvBreadcrumb
     :model="model"
     :pt="{
-      root: { 'aria-label': 'Breadcrumb', 'data-slot': 'breadcrumb', class: props.class },
+      root: { 'aria-label': name, 'data-slot': 'breadcrumb', class: props.class },
       list: { 'data-slot': 'breadcrumb-list', class: cn('flex min-w-0 items-center gap-1.5 text-sm text-muted-foreground', listClass) },
       separator: { 'data-slot': 'breadcrumb-separator', role: 'presentation', 'aria-hidden': 'true', class: cn('text-muted-foreground/60', separatorClass) },
       item: ({ context }: { context: { item: MenuItem } }) => ({
