@@ -1,6 +1,6 @@
 # Changelog
 
-## 0.2.3 (unreleased)
+## 0.2.3 (2026-12-15)
 
 What moving FilmStudio onto the kit asked of it:
 
