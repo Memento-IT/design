@@ -66,7 +66,10 @@ import {
 `DialogContent` and `DialogScrollContent` emit `openAutoFocus`, `escapeKeyDown`,
 `pointerDownOutside` and `interactOutside`; each is cancelable (`event.preventDefault()` keeps it
 open or the focus where it is). Built on OpenVue's Dialog: focus trapped inside, back to the
-trigger on close, the page's scroll locked, Escape closing only the topmost dialog. It stacks on
+trigger on close, the page's scroll locked, Escape closing only the topmost dialog. An Escape that
+closes it is marked handled (`preventDefault`), so an app's own Escape on the window (one that stops
+something) can stand back by checking `defaultPrevented`; one a menu, a list or a calendar inside
+used first never reaches it. It stacks on
 the kit's `--z-modal`.
 
 <<< ./demos/DialogForm.vue

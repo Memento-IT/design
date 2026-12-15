@@ -98,7 +98,7 @@ import {
 
 `SheetContent` emits `openAutoFocus`, `closeAutoFocus`, `escapeKeyDown`, `pointerDownOutside` and
 `interactOutside`, each cancelable. A sheet is a dialog drawn on an edge: it shares the dialog's
-parts and its `--z-modal` band. Always give it a `SheetTitle` (`sr-only` if it must not show).
+parts and its `--z-modal` band, and marks the Escape that closes it handled, as the dialog does. Always give it a `SheetTitle` (`sr-only` if it must not show).
 
 **The phone sheet** (`side="bottom"`): `rounded-t-xl`, a decorative grab handle
 (`aria-hidden`), `max-h-[92dvh]`, the safe-area inset at the bottom. Put the content in

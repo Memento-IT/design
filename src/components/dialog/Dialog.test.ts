@@ -62,12 +62,17 @@ describe("DialogContent", () => {
         expect(document.querySelector("[role=dialog]")).toBeNull();
     });
 
-    it("still closes on Escape when dismissable", async () => {
+    it("closes on Escape and marks it handled, so an app's own Escape on the window stands back", async () => {
         const isOpen = open();
         await flushPromises();
+        const seen: boolean[] = [];
+        const onWindow = (event: KeyboardEvent) => seen.push(event.defaultPrevented);
+        window.addEventListener("keydown", onWindow);
         escape();
+        window.removeEventListener("keydown", onWindow);
         await nextTick();
         expect(isOpen.value).toBe(false);
+        expect(seen).toEqual([true]);
     });
 
     it("lets the caller place the focus on close (closeAutoFocus)", async () => {

@@ -39,7 +39,10 @@ const attrs = useAttrs();
 const ov = useTemplateRef<{ target?: Element | null }>("ov");
 const ctx = useDialog("DialogContent");
 
-// Escape closes only the innermost open dialog.
+// Escape closes only the innermost open dialog, and is then marked handled (`preventDefault`): the
+// app's own Escape on the window (a shortcut that stops something) checks `defaultPrevented` and
+// stands back. A layer inside it that used the key (a menu, a list, a calendar) marked it first, so
+// it is skipped here.
 const me = Symbol("dialog");
 let active = false;
 let returnTo: HTMLElement | null = null;
@@ -47,7 +50,9 @@ let returnTo: HTMLElement | null = null;
 function onKeydown (event: KeyboardEvent) {
     if (event.key !== "Escape" || event.isComposing || event.defaultPrevented || stack.at(-1) !== me) return;
     emit("escapeKeyDown", event);
-    if (!event.defaultPrevented) ctx.setOpen(false);
+    if (event.defaultPrevented) return;
+    event.preventDefault();
+    ctx.setOpen(false);
 }
 
 function activate () {

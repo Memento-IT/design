@@ -4,7 +4,7 @@ import { describe, expect, it } from "vitest";
 import { Sheet, SheetBody, SheetContent, SheetHeader, SheetTitle } from "../sheet";
 
 describe("Sheet", () => {
-    it("gives the focus back to what had it on close, unless closeAutoFocus is prevented", async () => {
+    it("closes on Escape, marked handled, and gives the focus back to what had it, unless closeAutoFocus is prevented", async () => {
         const open = ref(false);
         let prevent = false;
         mount(
@@ -26,9 +26,12 @@ describe("Sheet", () => {
             await nextTick();
             await nextTick();
             expect(document.querySelector('[role="dialog"]')?.contains(document.activeElement)).toBe(true);
-            document.activeElement!.dispatchEvent(new KeyboardEvent("keydown", { key: "Escape", bubbles: true, cancelable: true }));
+            const escape = new KeyboardEvent("keydown", { key: "Escape", bubbles: true, cancelable: true });
+            document.activeElement!.dispatchEvent(escape);
             await nextTick();
             expect(open.value).toBe(false);
+            // Marked handled: an app's own Escape on the window stands back.
+            expect(escape.defaultPrevented).toBe(true);
             expect(document.activeElement === opener).toBe(!prevented);
         }
     });
