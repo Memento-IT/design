@@ -69,7 +69,9 @@ import { Select, type SelectOption } from "@memento/ui/select";
 | `option` | `{ option, selected }` | An option's content in the list, instead of its label. |
 
 Emits `update:modelValue`. `aria-*` and `data-*` attributes go on the combobox, the rest on the
-trigger box. Built on OpenVue's Select, unstyled; the list is placed by `useFloating`, at least as
+trigger box. Escape with the list open closes it and is marked handled, so a dialog around stays
+open; on a closed select it is left to the dialog (which closes) or to the app's own Escape. In a
+box wider than its text (`class="w-full"`) the ✕ and the chevron sit together at the end. Built on OpenVue's Select, unstyled; the list is placed by `useFloating`, at least as
 wide as the trigger.
 
 <<< ./demos/SelectBasic.vue

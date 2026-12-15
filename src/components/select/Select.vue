@@ -83,8 +83,29 @@ onMounted(() => {
     labelledBy.value = label.id;
 });
 
+/** The part of OpenVue's Select instance this drives (its typings leave it out). */
+interface SelectApi {
+    $el: HTMLElement
+    overlayVisible: boolean
+    hide: (isFocus?: boolean) => void
+    onEscapeKey: (event: KeyboardEvent) => void
+}
+const ov = ref<SelectApi | null>(null);
+
+// Escape with the list open closes the list, marked handled, so the dialog or sheet around stays
+// open. With the list closed it is not the select's: it goes on to the dialog (which closes) or to
+// the app's own Escape on the window. OpenVue's stopped it either way.
+onMounted(() => {
+    const c = ov.value;
+    if (!c) return;
+    c.onEscapeKey = event => {
+        if (!c.overlayVisible) return;
+        event.preventDefault();
+        c.hide(true);
+    };
+});
+
 // Under the trigger, start-aligned, no gap but the `translate-y-1`, 10px from the viewport's edge: reka's popper.
-const ov = ref<{ $el: HTMLElement } | null>(null);
 const { place, release } = useFloating({ side: "bottom", align: "start", sideOffset: 0, collisionPadding: 10 });
 function enter (el: Element) {
     const panel = el as HTMLElement;
@@ -116,7 +137,9 @@ const pt = computed(() => ({
         "aria-required": props.required || undefined,
         "aria-invalid": props.invalid || onCombobox.value["aria-invalid"] || undefined,
         "onKeydown": onComboboxKeydown,
-        "class": "outline-none",
+        // It takes the room the box has, so the ✕ and the chevron stay together at the end of a
+        // box wider than its text (`w-full`), as in Combobox.
+        "class": "min-w-0 flex-1 outline-none",
     },
     dropdown: { class: "contents" },
     overlay: { "data-slot": "select-content", "data-state": "open", "class": CONTENT },
@@ -129,8 +152,11 @@ const pt = computed(() => ({
         "class": ITEM,
     }),
     emptyMessage: { class: "sr-only" },
-    hiddenFirstFocusableEl: { class: "sr-only" },
-    hiddenLastFocusableEl: { class: "sr-only" },
+    // OpenVue's focus-trap ends around the list are `aria-hidden` and in the Tab order, which axe
+    // calls serious (aria-hidden-focus). The list holds nothing focusable, so they never trap
+    // anything here: out of the Tab order.
+    hiddenFirstFocusableEl: { class: "sr-only", tabindex: -1 },
+    hiddenLastFocusableEl: { class: "sr-only", tabindex: -1 },
     hiddenSelectedMessage: { class: "sr-only" },
     hiddenEmptyMessage: { class: "sr-only" },
     hiddenFilterResult: { class: "sr-only" },

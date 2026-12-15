@@ -3,6 +3,7 @@ import OpenVue from "openvue/config";
 import { defineComponent, h, ref } from "vue";
 import { describe, expect, it } from "vitest";
 import { Select } from ".";
+import { Dialog, DialogContent, DialogTitle } from "../dialog";
 
 const OPTIONS = [{ value: "srv-01", label: "srv-01" }, { value: "srv-02", label: "srv-02" }];
 
@@ -66,5 +67,69 @@ describe("Select", () => {
         expect(clear()?.getAttribute("aria-label")).toBe("Effacer");
         await wrapper.setProps({ clearLabel: "Tout effacer" });
         expect(clear()?.getAttribute("aria-label")).toBe("Tout effacer");
+    });
+
+    describe("Escape", () => {
+        const escape = () => {
+            const event = new KeyboardEvent("keydown", { key: "Escape", code: "Escape", bubbles: true, cancelable: true });
+            combobox().dispatchEvent(event);
+            return event;
+        };
+        const isOpen = () => combobox().getAttribute("aria-expanded") === "true";
+        async function openList () {
+            combobox().dispatchEvent(new KeyboardEvent("keydown", { key: "ArrowDown", code: "ArrowDown", bubbles: true, cancelable: true }));
+            await flushPromises();
+        }
+        function inDialog () {
+            const dialogOpen = ref(true);
+            mount(defineComponent(() => () =>
+                h(Dialog, { "open": dialogOpen.value, "onUpdate:open": (v: boolean) => (dialogOpen.value = v) }, () =>
+                    h(DialogContent, null, () => [h(DialogTitle, null, () => "Move the server"), h(Select, { options: OPTIONS, modelValue: "srv-01" })]),
+                ),
+            ), { attachTo: document.body });
+            return dialogOpen;
+        }
+
+        it("closes the open list only, marked handled, and the dialog around stays open", async () => {
+            const dialogOpen = inDialog();
+            await flushPromises();
+            await openList();
+            expect(isOpen()).toBe(true);
+            expect(escape().defaultPrevented).toBe(true);
+            // OpenVue hides it a task later.
+            await new Promise(resolve => setTimeout(resolve, 0));
+            await flushPromises();
+            expect(isOpen()).toBe(false);
+            expect(dialogOpen.value).toBe(true);
+        });
+
+        it("on a closed select, closes the dialog around", async () => {
+            const dialogOpen = inDialog();
+            await flushPromises();
+            combobox().focus();
+            escape();
+            await flushPromises();
+            expect(dialogOpen.value).toBe(false);
+        });
+
+        it("on a closed select with no dialog, reaches the window unhandled", async () => {
+            bound();
+            const seen: boolean[] = [];
+            const onWindow = (event: KeyboardEvent) => seen.push(event.defaultPrevented);
+            window.addEventListener("keydown", onWindow);
+            escape();
+            window.removeEventListener("keydown", onWindow);
+            expect(seen).toEqual([false]);
+        });
+    });
+
+    it("hides nothing focusable from assistive tech while the list is open (axe's aria-hidden-focus)", async () => {
+        bound();
+        combobox().dispatchEvent(new KeyboardEvent("keydown", { key: "ArrowDown", code: "ArrowDown", bubbles: true, cancelable: true }));
+        await flushPromises();
+        expect(combobox().getAttribute("aria-expanded")).toBe("true");
+        const hidden = [...document.querySelectorAll<HTMLElement>("[aria-hidden=true]")];
+        const tabbable = hidden.flatMap(el => [el, ...el.querySelectorAll<HTMLElement>("*")]).filter(el => el.tabIndex >= 0 && !(el as HTMLButtonElement).disabled);
+        expect(tabbable.map(el => el.outerHTML)).toEqual([]);
     });
 });
