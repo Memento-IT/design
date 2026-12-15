@@ -46,12 +46,24 @@ See [Stacking](./stacking.html).
 One radius drives the rest: `rounded-lg` is a control's (buttons, fields, menus), `rounded-xl` a
 panel's (dialogs, sheets, cards).
 
+When the reader's device asks for reduced motion, every animation and transition stops at once,
+except in a part the app marks as keeping its motion: where the motion is the content (a
+broadcast's on-air graphics), not the interface.
+
 ::: details For developers
 
 The tokens are in `src/styles/theme.css`: the colours under `:root, .light` and `.dark`, mapped
 to Tailwind in `@theme inline` (`--color-card: var(--card)`), so a utility follows the theme
 class at run time. `.light` pins a subtree to the light theme inside a dark page; the `dark:`
 variant does not apply inside it.
+
+Reduced motion (`prefers-reduced-motion: reduce`) sets every element's animation and transition
+to 0.01 ms, `!important`, in the base layer: an app's own CSS cannot win it back, not even
+unlayered. An element with `data-keep-motion` and everything inside it are left out:
+
+```html
+<section data-keep-motion><!-- graphics that move whatever the setting --></section>
+```
 
 The `--chart-*` colours are for charts and were checked together (lightness, chroma, colour-blind
 separation of neighbours, contrast on both surfaces): change one and check them again.

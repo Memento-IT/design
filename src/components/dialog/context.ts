@@ -13,6 +13,11 @@ export interface DialogContext {
     contentId: string
     /** An alert dialog's cancel button: what takes the focus when it opens. */
     cancel: Ref<HTMLElement | undefined>
+    /**
+     * An alert dialog's action is in flight (it returned a promise): the dialog stays open, Escape
+     * and the cancel do nothing, until it settles.
+     */
+    busy: Ref<boolean>
 }
 
 /** The open dialogs, innermost last. */
@@ -41,6 +46,7 @@ export function provideDialog (props: DialogRootProps, emit: (e: "update:open", 
         descriptionId: `${id}-description`,
         contentId: `${id}-content`,
         cancel: ref(),
+        busy: ref(false),
     };
     provide(KEY, ctx);
     return ctx;

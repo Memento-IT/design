@@ -21,6 +21,7 @@ The keyboard works as in a native list: arrows, Enter, and typing the first lett
 - Choices that need a mark or an icon beside their text.
 - A plain filter, or a form where the phone's own picker matters more:
   [Native select](./native-select.html).
+- Several choices from the list: [Multi-select](./multi-select.html).
 
 <div class="tips">
 
@@ -69,7 +70,9 @@ import { Select, type SelectOption } from "@memento/ui/select";
 | `option` | `{ option, selected }` | An option's content in the list, instead of its label. |
 
 Emits `update:modelValue`. `aria-*` and `data-*` attributes go on the combobox, the rest on the
-trigger box. Built on OpenVue's Select, unstyled; the list is placed by `useFloating`, at least as
+trigger box. Escape with the list open closes it and is marked handled, so a dialog around stays
+open; on a closed select it is left to the dialog (which closes) or to the app's own Escape. In a
+box wider than its text (`class="w-full"`) the ✕ and the chevron sit together at the end. Built on OpenVue's Select, unstyled; the list is placed by `useFloating`, at least as
 wide as the trigger.
 
 <<< ./demos/SelectBasic.vue

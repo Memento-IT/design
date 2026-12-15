@@ -13,6 +13,7 @@ import type { ConfirmOptions, ConfirmRequest } from "./state";
 import { computed, markRaw, nextTick, onBeforeUnmount, onMounted, ref, watch } from "vue";
 import {
     AlertDialog,
+    AlertDialogAction,
     AlertDialogCancel,
     AlertDialogContent,
     AlertDialogDescription,
@@ -20,7 +21,6 @@ import {
     AlertDialogHeader,
     AlertDialogTitle
 } from "../alert-dialog";
-import { Button } from "../button";
 import { hosts, pending } from "./state";
 
 const props = defineProps<{
@@ -50,6 +50,16 @@ function answer (item: Shown, yes: boolean) {
     if (!item.open) return;
     item.open = false;
     item.request.resolve(yes);
+}
+
+/** Confirmed: the answer is `true` at once, or once the question's `action` has done its work. */
+function confirmed (item: Shown): unknown {
+    const work = item.request.options.action?.();
+    if (work && typeof (work as PromiseLike<unknown>).then === "function") {
+        return Promise.resolve(work).then(() => answer(item, true));
+    }
+    answer(item, true);
+    return undefined;
 }
 
 // The next question opens after this render's focus return (a post-flush watcher of the closing
@@ -97,13 +107,13 @@ onBeforeUnmount(() => {
         />
         <AlertDialogFooter>
           <AlertDialogCancel>{{ item.request.options.cancelLabel ?? cancelLabel }}</AlertDialogCancel>
-          <Button
+          <AlertDialogAction
             data-slot="confirm-action"
             :variant="item.request.options.destructive ? 'destructive' : 'default'"
-            @click="answer(item, true)"
+            @click="() => confirmed(item)"
           >
             {{ item.request.options.confirmLabel }}
-          </Button>
+          </AlertDialogAction>
         </AlertDialogFooter>
       </AlertDialogContent>
     </AlertDialog>

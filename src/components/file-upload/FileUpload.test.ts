@@ -82,8 +82,11 @@ describe("FileUpload", () => {
             const input = wrapper.find<HTMLInputElement>('input[type="file"]').element;
             const click = vi.spyOn(input, "click");
             const button = wrapper.find("button");
-            expect(button.attributes("disabled")).toBeDefined();
+            if (state === "disabled") expect(button.attributes("disabled")).toBeDefined();
             if (state === "loading") {
+                // Busy, not native `disabled`: the button keeps its focus while the files go.
+                expect(button.attributes("disabled")).toBeUndefined();
+                expect(button.attributes("aria-disabled")).toBe("true");
                 expect(button.attributes("aria-busy")).toBe("true");
                 expect(wrapper.find('[data-testid="button-spinner"]').exists()).toBe(true);
             }

@@ -1,7 +1,7 @@
 import { flushPromises, mount } from "@vue/test-utils";
 import { defineComponent, h, nextTick, ref } from "vue";
 import { describe, expect, it, vi } from "vitest";
-import { DatePicker, type DatePickerValue } from ".";
+import { calendarLocale, DatePicker, useCalendarLocale, type DatePickerValue } from ".";
 import { Dialog, DialogContent, DialogTitle } from "../dialog";
 import { Label } from "../label";
 
@@ -218,5 +218,55 @@ describe("DatePicker", () => {
         clear!.click();
         await flushPromises();
         expect(w.emitted("update:modelValue")!.at(-1)![0]).toBeNull();
+    });
+
+    it("keeps an impossible date typed, marks the field invalid and tells the app, until a date is typed", async () => {
+        const w = render({ modelValue: DAY });
+        const field = input();
+        const type = async (text: string) => {
+            field.value = text;
+            field.dispatchEvent(new Event("input", { bubbles: true }));
+            await flushPromises();
+        };
+        field.focus();
+        await type("31/02/2027");
+        field.blur();
+        await flushPromises();
+        expect(field.value).toBe("31/02/2027");
+        expect(field.getAttribute("aria-invalid")).toBe("true");
+        expect(w.emitted("update:invalid")).toEqual([[true]]);
+        expect(w.emitted("update:modelValue")).toBeUndefined();
+
+        // Drawn again (a prop changed), the field still shows what was typed.
+        await w.setProps({ placeholder: "dd/mm/yyyy" });
+        expect(field.value).toBe("31/02/2027");
+
+        // A date it can take clears it.
+        field.focus();
+        await type("28/02/2027");
+        expect(field.getAttribute("aria-invalid")).toBeNull();
+        expect(w.emitted("update:invalid")!.at(-1)).toEqual([false]);
+        const typed = w.emitted("update:modelValue")!.at(-1)![0] as Date;
+        expect([typed.getFullYear(), typed.getMonth(), typed.getDate()]).toEqual([2027, 1, 28]);
+    });
+
+    it("speaks the app's language: names, first day of the week and format from calendarLocale", async () => {
+        const nb = calendarLocale("nb");
+        expect(nb.firstDayOfWeek).toBe(1);
+        expect(nb.monthNames[11]).toBe("desember");
+        expect(nb.dayNames[0]).toBe("søndag");
+        expect(nb.dateFormat).toBe("dd.mm.yy");
+        expect(calendarLocale("en-US").firstDayOfWeek).toBe(0);
+
+        mount(defineComponent(() => {
+            useCalendarLocale("nb");
+            return () => h(DatePicker, { modelValue: DAY });
+        }), { attachTo: document.body, global: { stubs: { transition: false } } });
+        await flushPromises();
+        expect(input().value).toBe("09.12.2026");
+        await openPanel();
+        const headers = [...document.querySelectorAll('[data-pc-section="weekday"]')].map(th => th.textContent?.trim());
+        expect(headers).toEqual(["ma", "ti", "on", "to", "fr", "lø", "sø"]);
+        expect(panel()?.textContent).toContain("desember");
     });
 });

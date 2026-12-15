@@ -14,6 +14,12 @@ export interface ConfirmOptions {
     destructive?: boolean
     /** Anything the app's own `#details` slot on `ConfirmHost` draws (a record's recap). */
     data?: unknown
+    /**
+     * The work confirming does, when the dialog should wait for it. While its promise is pending
+     * the button is busy and the dialog stays open; resolved, the answer is `true`. Rejected, the
+     * dialog stays open for another try or a cancel (`false`): the app shows its error itself.
+     */
+    action?: () => unknown
 }
 
 export type Confirm = (options: ConfirmOptions) => Promise<boolean>;

@@ -24,7 +24,7 @@ onBeforeUnmount(() => (ctx.cancel.value = undefined));
     :as-child="asChild"
     :class="cn(
       buttonVariants({ variant: 'outline' }),
-      'mt-2 sm:mt-0',
+      'mt-2 sm:mt-0 aria-disabled:cursor-not-allowed aria-disabled:opacity-50',
       props.class,
     )"
     data-slot="alert-dialog-cancel"

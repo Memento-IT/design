@@ -23,6 +23,7 @@ Every part is drawn with the kit's tokens and works in the light and the dark th
 | [Textarea](./textarea.html) | A box for text longer than a line, that grows as the reader writes. |
 | [Date picker](./date-picker.html) | A date field that opens a calendar, for a day, a month, a year, a period or a time. |
 | [Select](./select.html) | A choice of one from a list that opens under the field, drawn and worked like the rest of the kit. |
+| [Multi-select](./multi-select.html) | Several choices from a list, ticked in the list and shown in the field as chips or a count. |
 | [Native select](./native-select.html) | The browser's own drop-down, drawn like the kit's fields, for plain lists of options. |
 | [Combobox](./combobox.html) | A field to type into to find one item in a long list, with a button that lists them all. |
 | [Segmented control](./segmented-control.html) | Two to five options side by side, one always picked: a period, a status filter, a way to sign in. |

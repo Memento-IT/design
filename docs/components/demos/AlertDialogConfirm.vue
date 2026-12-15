@@ -12,9 +12,14 @@ import {
     AlertDialogTitle,
     AlertDialogTrigger
 } from "@memento/ui/alert-dialog";
-import { Button, buttonVariants } from "@memento/ui/button";
+import { Button } from "@memento/ui/button";
 
 const deleted = ref(false);
+/** The app's work, which the dialog waits for: here a pause, as a request to the server takes. */
+const remove = () => new Promise<void>(resolve => setTimeout(() => {
+    deleted.value = true;
+    resolve();
+}, 1200));
 </script>
 
 <template>
@@ -35,8 +40,8 @@ const deleted = ref(false);
         <AlertDialogFooter>
           <AlertDialogCancel>Keep the user</AlertDialogCancel>
           <AlertDialogAction
-            :class="buttonVariants({ variant: 'destructive' })"
-            @click="deleted = true"
+            variant="destructive"
+            @click="remove"
           >
             Delete the user
           </AlertDialogAction>

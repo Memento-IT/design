@@ -12,6 +12,8 @@ async function send () {
         title: "Send the December report?",
         description: "Fjord Logistikk AS's three contacts get it by email now.",
         confirmLabel: "Send the report",
+        // The dialog waits for the sending: here a pause, as the server would take.
+        action: () => new Promise(resolve => setTimeout(resolve, 1200)),
     })) sent.value++;
 }
 </script>

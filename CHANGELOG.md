@@ -1,5 +1,36 @@
 # Changelog
 
+## 0.2.4 (unreleased)
+
+What porting Playout onto the kit found missing:
+
+- `MultiSelect` (`@memento/ui/multi-select`), on OpenVue's MultiSelect: `Select`'s box and list
+  with a box to tick on each row; `v-model` an array, the picks shown as chips (`max-chips`, then
+  «+N») or a count (`display="count"`, `selected-label`), `filter`, `clearable`, `invalid`, a field's
+  height and 16 px text on a touch screen.
+- An Escape that closes a `DialogContent`, `DialogScrollContent`, `SheetContent` or
+  `AlertDialogContent` is marked handled (`preventDefault`), so an app's own Escape on the window
+  can stand back (`defaultPrevented`). The popover, menu, tooltip, date picker and combobox already
+  did.
+- `Select` (and `MultiSelect`) leave Escape alone while closed: it reaches the dialog around (which
+  closes) or the app, instead of being swallowed. Open, it closes the list only, marked handled.
+- `Select`'s open list no longer has `aria-hidden` stops in the Tab order (axe's serious
+  aria-hidden-focus); the site's gates check it open. Its ✕ sits by the chevron in a box wider than
+  its text (`w-full`).
+- Reduced motion leaves `data-keep-motion` and everything inside it alone: where the motion is the
+  content (a broadcast's graphics), an app can keep it.
+- `DatePicker` keeps a typed text that is not a date it can take (31/02/2027) when the field is
+  left, marks it `aria-invalid` and emits `update:invalid` (`v-model:invalid`), instead of putting
+  the last date back without a word. `calendarLocale(tag)` and `useCalendarLocale(tag)` give
+  OpenVue's calendar its month and day names, first day of the week and date format in a language,
+  from `Intl` (`nb`: «desember», Monday first, `dd.mm.yy`).
+- `AlertDialogAction` waits for a `@click` that returns a promise: the button is busy, Escape and
+  the cancel do nothing, it closes once the promise resolves and stays open if it rejects. It takes
+  `variant`. `useConfirm()` takes an `action` that the dialog waits for the same way.
+- `Button`'s `loading` is `aria-disabled` and `aria-busy`, not native `disabled`: the focus stays on
+  the button, a press is swallowed (no `@click`, link or submit), and the spinner sits over the
+  hidden label, so the size holds.
+
 ## 0.2.3 (2026-12-15)
 
 What moving FilmStudio onto the kit asked of it:

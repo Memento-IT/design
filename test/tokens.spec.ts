@@ -29,3 +29,16 @@ describe("the brand profile", () => {
         expect(withoutDefaults).not.toMatch(/oklch\([0-9.]+ [0-9.]+ 2[2-8]\d[ )]/);
     });
 });
+
+describe("theme.css", () => {
+    // What the selectors match is checked in a browser by the site's gates (scripts/site-gates.mjs).
+    it("stops motion under reduced motion on every element but inside data-keep-motion, at *'s weight", () => {
+        const block = /@media \(prefers-reduced-motion: reduce\) \{([^{]*)\{/.exec(theme)?.[1] ?? "";
+        const selectors = block.split(/,\s*\n/).map(selector => selector.trim()).filter(Boolean);
+        expect(selectors).toEqual([
+            ":where(*:not([data-keep-motion], [data-keep-motion] *))",
+            ":where(*:not([data-keep-motion], [data-keep-motion] *))::before",
+            ":where(*:not([data-keep-motion], [data-keep-motion] *))::after",
+        ]);
+    });
+});

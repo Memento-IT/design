@@ -79,6 +79,22 @@ describe("ConfirmHost and useConfirm", () => {
         await blue;
     });
 
+    it("waits for the question's action: true once it resolves, still open when it fails", async () => {
+        mountHost();
+        let fail = true;
+        const action = vi.fn(() => (fail ? Promise.reject(new Error("offline")) : Promise.resolve()));
+        const answer = ask({ title: "Delete Ingrid Berg?", confirmLabel: "Delete the user", action });
+        await settle();
+        button("Delete the user").click();
+        await settle();
+        expect(action).toHaveBeenCalledOnce();
+        expect(dialog()).not.toBeNull();
+        fail = false;
+        button("Delete the user").click();
+        expect(await answer).toBe(true);
+        expect(action).toHaveBeenCalledTimes(2);
+    });
+
     it("queues a question asked while one is open, and opens it once the first is answered", async () => {
         mountHost();
         const first = ask({ title: "First?", confirmLabel: "Yes" });
