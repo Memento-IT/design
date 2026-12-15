@@ -4,7 +4,7 @@ import type { DatePickerValue } from ".";
 import { useEventListener } from "@vueuse/core";
 import { CalendarDays, ChevronDown, ChevronLeft, ChevronRight, ChevronUp, Clock } from "lucide-vue-next";
 import OvDatePicker from "openvue/datepicker";
-import { computed, onMounted, ref, useAttrs, useTemplateRef } from "vue";
+import { computed, nextTick, onMounted, ref, useAttrs, useTemplateRef, watch, type VNode } from "vue";
 import { useFloating } from "../../lib/floating";
 import { cn, touchTarget } from "../../lib/utils";
 import { buttonVariants } from "../button";
@@ -19,6 +19,14 @@ import { buttonVariants } from "../button";
  * It opens on a press (the field or its button) or ArrowDown, not when the field takes the focus
  * (OpenVue's `showOnFocus`): a dialog that focuses its first field would otherwise open with the
  * calendar over it.
+ *
+ * A typed text that is not a date it can take (31/02/2027, a day outside `minDate`/`maxDate`) is
+ * kept when the field is left, marked `aria-invalid` and reported (`update:invalid`), so a form can
+ * stop its submit; OpenVue would put the last date back without a word. The model keeps the last
+ * date it could take until a date is typed or picked.
+ *
+ * The month and day names, the first day of the week and the default format are OpenVue's locale,
+ * the app's: `useCalendarLocale` (src/lib/locale.ts) fills them for a language.
  */
 
 defineOptions({ inheritAttrs: false });
@@ -64,16 +72,12 @@ const props = withDefaults(defineProps<{
     stepMinute: 1,
 });
 
-const emit = defineEmits<{ "update:modelValue": [value: DatePickerValue] }>();
+const emit = defineEmits<{
+    "update:modelValue": [value: DatePickerValue]
+    /** `true` once the field is left holding a text that is not a date it can take; `false` once it holds one again (or nothing). */
+    "update:invalid": [invalid: boolean]
+}>();
 const attrs = useAttrs();
-
-// Unbound, it keeps the value itself (`default-value` is where it starts).
-const local = ref<DatePickerValue>(props.defaultValue ?? null);
-const current = computed(() => (props.modelValue === undefined ? local.value : props.modelValue));
-function update (value: DatePickerValue | undefined) {
-    local.value = value ?? null;
-    emit("update:modelValue", value ?? null);
-}
 
 /** The part of OpenVue's DatePicker instance this drives. */
 interface PickerInstance {
@@ -83,8 +87,81 @@ interface PickerInstance {
     alignOverlay: () => void
     bindScrollListener: () => void
     bindResizeListener: () => void
+    parseValue: (text: string) => unknown
+    isValidSelection: (value: unknown) => boolean
 }
 const picker = useTemplateRef<PickerInstance>("picker");
+
+// ── A text that is not a date ───────────────────────────────────────────────────────────────
+/** The field holds a text it cannot take (and shows it, marked invalid). */
+const badText = ref(false);
+/** That text: not reactive, so editing it does not render the field again under the caret. */
+let kept: string | null = null;
+/** What was typed since the field last showed a date; `null` while it does. */
+let draft: string | null = null;
+
+/** Whether OpenVue reads the text as a date it can take: nothing typed is fine too. */
+function takes (text: string): boolean {
+    const p = picker.value;
+    if (!p || !text.trim()) return true;
+    try {
+        return p.isValidSelection(p.parseValue(text));
+    } catch {
+        return false;
+    }
+}
+
+function markBad (text: string | null) {
+    kept = text;
+    if (badText.value === (text !== null)) return;
+    badText.value = text !== null;
+    emit("update:invalid", badText.value);
+}
+
+function onFieldInput (event: Event) {
+    draft = (event.target as HTMLInputElement).value;
+    if (!badText.value) return;
+    if (takes(draft)) markBad(null);
+    else kept = draft;
+}
+
+function onFieldBlur (event: Event) {
+    const field = event.target as HTMLInputElement;
+    const text = draft;
+    draft = null;
+    if (text === null) return;
+    if (takes(text)) return markBad(null);
+    markBad(text);
+    // OpenVue writes the last date back when the field is left (before or after this): the text stays.
+    field.value = text;
+    void nextTick(() => {
+        if (kept === text) field.value = text;
+    });
+}
+
+/** OpenVue's field is drawn again with the last date (a prop changed): the kept text goes back in. */
+function onFieldUpdated (vnode: VNode) {
+    const field = vnode.el as HTMLInputElement | null;
+    if (field && kept !== null && field.value !== kept) field.value = kept;
+}
+
+// Unbound, it keeps the value itself (`default-value` is where it starts).
+const local = ref<DatePickerValue>(props.defaultValue ?? null);
+const current = computed(() => (props.modelValue === undefined ? local.value : props.modelValue));
+function update (value: DatePickerValue | undefined) {
+    // A date typed, picked, today or cleared: the field shows it.
+    draft = null;
+    markBad(null);
+    local.value = value ?? null;
+    emit("update:modelValue", value ?? null);
+}
+// The app set another date: the field shows it. By its time, so a parent that hands a new `Date`
+// of the same day on every render does not wipe the kept text.
+const stamp = (value: DatePickerValue | undefined) => JSON.stringify(Array.isArray(value) ? value.map(d => d?.getTime() ?? null) : value?.getTime() ?? value);
+watch(() => stamp(props.modelValue), () => {
+    draft = null;
+    markBad(null);
+});
 
 onMounted(() => {
     const p = picker.value;
@@ -186,6 +263,9 @@ const pt = computed(() => ({
             ...onInput.value,
             "data-slot": "date-picker-input",
             "onClick": open,
+            "onInput": onFieldInput,
+            "onBlur": onFieldBlur,
+            "onVnodeUpdated": onFieldUpdated,
             "class": cn(FIELD, props.size === "sm" ? "h-7 pr-8" : "h-8 pr-9"),
         },
     },
@@ -291,7 +371,7 @@ const pt = computed(() => ({
     :hour-format="hourFormat"
     :inline="inline"
     :input-id="id"
-    :invalid="invalid"
+    :invalid="invalid || badText"
     :manual-input="manualInput"
     :max-date="maxDate"
     :min-date="minDate"
