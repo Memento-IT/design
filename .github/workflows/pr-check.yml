@@ -19,12 +19,39 @@ jobs:
     timeout-minutes: 10
     steps:
       - uses: actions/checkout@v7
-      - uses: pnpm/action-setup@v6
+        with:
+          fetch-depth: 2
+
+      # An unchanged lockfile passed pnpm's supply-chain check (minimumReleaseAge) on the base:
+      # the install trusts it.
+      - name: What changed
+        id: changed
+        run: |
+          if git diff --name-only HEAD^1 HEAD | grep -qE '^(pnpm-lock\.yaml|pnpm-workspace\.yaml|\.npmrc)$'; then
+            echo "lockfile=true"
+          else
+            echo "lockfile=false"
+          fi >> "$GITHUB_OUTPUT"
+
+      # pnpm at the version package.json pins, from its release: under a second, where
+      # pnpm/action-setup installs another one first (4–11 s).
+      - name: pnpm
+        run: |
+          version=$(jq -r '.packageManager | sub("^pnpm@"; "") | sub("\\+.*"; "")' package.json)
+          mkdir -p "$RUNNER_TEMP/pnpm"
+          curl -fsSL "https://github.com/pnpm/pnpm/releases/download/v$version/pnpm-linux-x64.tar.gz" \
+            | tar -xz -C "$RUNNER_TEMP/pnpm"
+          echo "$RUNNER_TEMP/pnpm" >> "$GITHUB_PATH"
       - uses: actions/setup-node@v7
         with:
           node-version-file: .nvmrc
           cache: pnpm
-      - run: pnpm install --frozen-lockfile
+      - name: Install
+        env:
+          LOCKFILE: ${{ steps.changed.outputs.lockfile }}
+        run: |
+          if [ "$LOCKFILE" = true ]; then pnpm install --frozen-lockfile
+          else pnpm install --frozen-lockfile --trust-lockfile; fi
       - run: pnpm lint
       - run: pnpm typecheck
       - run: pnpm test
