@@ -7,23 +7,33 @@ import { computed, toValue, watchEffect, type ComputedRef, type MaybeRefOrGetter
 type Locale = Record<string, unknown> & { aria?: Record<string, unknown> };
 
 /**
- * A word from the app's OpenVue locale, by its key there (`"aria.close"`, `"clear"`), unless the
- * caller gave one. Call it in `setup`.
+ * A word from the app's OpenVue locale, by its path there, unless the caller gave one. OpenVue's
+ * own keys (`"aria.close"`, `"clear"`, `"emptySearchMessage"`) where it has the word; the kit's
+ * other words under `memento` (`"memento.status.running"`, `"memento.theme.dark"`), which an app
+ * adds to the same locale object (docs: Foundations, Words). Call it in `setup`. It follows the
+ * locale when the app replaces it (a change of language).
  */
 export function useLocaleWord (given: () => string | undefined, key: string, fallback: string): ComputedRef<string> {
-    let locale: Locale | undefined;
+    let config: { locale?: Locale } | undefined;
     try {
-        locale = usePrimeVue().config.locale as Locale | undefined;
+        config = usePrimeVue().config as { locale?: Locale };
     } catch {
-        locale = undefined;
+        config = undefined;
     }
-    const [group, name] = key.includes(".") ? key.split(".") : [undefined, key];
+    const path = key.split(".");
     const fromLocale = () => {
-        const source = group ? locale?.[group] : locale;
-        const word = (source as Record<string, unknown> | undefined)?.[name!];
-        return typeof word === "string" && word ? word : undefined;
+        let at: unknown = config?.locale;
+        for (const part of path) at = (at as Record<string, unknown> | undefined)?.[part];
+        return typeof at === "string" && at ? at : undefined;
     };
     return computed(() => given() ?? fromLocale() ?? fallback);
+}
+
+/**
+ * A word with `{0}`, `{1}` … filled in (OpenVue's own placeholders: `"{0} selected"`).
+ */
+export function fillWord (word: string, ...values: (string | number)[]): string {
+    return word.replace(/\{(\d+)\}/g, (all, i: string) => String(values[Number(i)] ?? all));
 }
 
 /** The calendar's words and week, in OpenVue's locale shape (its arrays start on Sunday). */

@@ -68,10 +68,10 @@
 }
 
 /*
- * Stacking, one scale for the whole kit, lowest first. In-page layers (a panel over the 3D office,
- * a sticky header) stay under 30. Bars: the top bar, the phone's tab bar. Then what floats over the
+ * Stacking, one scale for the whole kit, lowest first. In-page layers (a panel over a canvas, a
+ * sticky header) stay under 30. Bars: the top bar, the phone's tab bar. Then what floats over the
  * page: dialogs and sheets, then menus, selects and popovers (above the dialog they open from), then
- * tooltips, then toasts. OpenVue's overlays take the same numbers (main.ts, `zIndex`) and add 2 per
+ * tooltips, then toasts. OpenVue's overlays take the same numbers (the app's main.ts, `zIndex`) and add 2 per
  * overlay of a kind open at once. Use `z-(--z-modal)` and friends; never a bare z-50 for an overlay.
  */
 :root {
@@ -105,6 +105,10 @@
   --accent-foreground: oklch(0.22 0.012 var(--brand-hue));
   --border: oklch(0.915 0.006 var(--brand-hue));
   --input: oklch(0.87 0.008 var(--brand-hue));
+  /* The edge of a control whose edge is all there is to see (a checkbox, a radio, a switch that is
+     off): 3:1 against the card and the frame (WCAG 1.4.11), where `--input` (a text field's, whose
+     box and text show it anyway) is the calm 1.5:1. */
+  --control-edge: oklch(0.64 0.012 var(--brand-hue));
   --ring: var(--brand-primary);
   /* Blue as text (links, Show all): the button's blue in light; lighter in dark, where white on the
      fill and the fill's blue as text on the grey panel cannot both be AA. */
@@ -130,19 +134,16 @@
   --sidebar-accent-foreground: oklch(0.22 0.012 var(--brand-hue));
   --sidebar-border: oklch(0.905 0.006 var(--brand-hue));
   --sidebar-ring: var(--brand-primary);
-  /* Charts (Usage). Outcomes in the stacked bar's order: done, failed, running, timed out, then
-     cancelled as the de-emphasis grey. Checked with the dataviz validator against both surfaces
-     (lightness band, chroma, CVD separation of neighbours, contrast); re-run it if one changes. */
+  /* Charts: the colour rule's outcomes as fills, in a stacked bar's order (done, failed, running,
+     timed out), then `rest`, the de-emphasis grey (cancelled, other), and the grid's lines. Checked
+     with the dataviz validator against both surfaces (lightness band, chroma, CVD separation of
+     neighbours, contrast); re-run it if one changes. */
   --chart-done: #009966;
   --chart-failed: #fb2c36;
   --chart-running: #2b7fff;
   --chart-timed-out: #e17100;
   --chart-rest: #b4b4bc;
   --chart-grid: oklch(0.92 0.004 var(--brand-hue));
-  /* The Atlas mark (components/shell/AtlasMark.vue, public/favicon.svg): the same in both themes. */
-  --logo-from: #346bf1;
-  --logo-to: #1b4ed8;
-  --logo-mark: #fff;
 }
 
 .dark {
@@ -163,6 +164,7 @@
   --accent-foreground: oklch(0.94 0.004 var(--brand-hue));
   --border: oklch(1 0 0 / 8%);
   --input: oklch(1 0 0 / 12%);
+  --control-edge: oklch(0.52 0.012 var(--brand-hue));
   --ring: oklch(0.68 calc(0.16 * var(--brand-chroma)) var(--brand-hue));
   --link: oklch(0.74 calc(0.13 * var(--brand-chroma)) var(--brand-hue));
   --destructive: oklch(0.58 0.2 25);
@@ -190,7 +192,7 @@
 }
 
 @theme inline {
-  --font-sans: -apple-system, BlinkMacSystemFont, 'Inter Variable', system-ui, sans-serif;
+  --font-sans: 'Inter Variable', -apple-system, BlinkMacSystemFont, system-ui, sans-serif;
   --font-mono: ui-monospace, 'SF Mono', Menlo, monospace;
 
   --color-background: var(--background);
@@ -209,6 +211,7 @@
   --color-accent-foreground: var(--accent-foreground);
   --color-border: var(--border);
   --color-input: var(--input);
+  --color-control-edge: var(--control-edge);
   --color-ring: var(--ring);
   --color-link: var(--link);
   --color-destructive: var(--destructive);
@@ -253,6 +256,18 @@
   --text-3xs--line-height: 0.875rem;
 
   --ease-drawer: cubic-bezier(0.32, 0.72, 0, 1);
+}
+
+/*
+ * Motion, one scale: `duration-(--motion-fast)` for a control's own feedback (a press, a hover, a
+ * chevron that turns), `--motion-base` for what opens in place (a menu, a popover, a dialog, a
+ * section that folds), and the drawer's pair for a sheet, which slides in slower than it leaves.
+ */
+:root {
+  --motion-fast: 150ms;
+  --motion-base: 200ms;
+  --motion-drawer-in: 400ms;
+  --motion-drawer-out: 300ms;
 }
 
 @layer base {
@@ -345,9 +360,10 @@
   color: oklch(0.82 0.085 var(--mono-h, var(--brand-hue)));
 }
 
-/* The phone's shape (#188). `viewport-fit=cover` draws under the notch and the home indicator, so
-   the shell pads by the safe areas (0 in a browser tab). `--kb` is the on-screen keyboard's height
-   (`lib/keyboard-inset.ts`): composers and sheets keep clear of it. */
+/* The phone's shape. `viewport-fit=cover` draws under the notch and the home indicator, so the
+   shell pads by the safe areas (0 in a browser tab). `--kb` is the on-screen keyboard's height, kept
+   by `installKeyboardInset()` (`@memento/ui`, lib/keyboard-inset.ts; 0 without it): composers and
+   sheets keep clear of it. */
 :root {
   --kb: 0px;
 }
