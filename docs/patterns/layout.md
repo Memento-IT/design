@@ -12,6 +12,17 @@ The pages sit in a frame: the menu on the frame's colour, the page an inset pane
 on this site. Inside, two kinds of page cover almost everything: a page about one thing, and a
 list of things.
 
+## The frame
+
+The menu is the [Sidebar](../components/sidebar.html): a column on the frame's colour on a
+desktop, a panel from the left on a phone, behind a menu button in the page's top bar. The page
+is set into the frame beside it, with a hairline and rounded corners; on a phone it fills the
+screen. Every page starts with the header below, inside that panel.
+
+A short task from a page (a note, a rename, a person to pick) opens in front of it, as a sheet
+from the bottom on a phone and a dialog on a desktop: the
+[Responsive dialog](../components/responsive-dialog.html).
+
 ## A page about one thing
 
 <Demo>
@@ -75,6 +86,9 @@ columns before it.
 ::: details For developers
 
 These conventions are the header comment of `src/styles/theme.css`. The parts:
+
+- The frame: `SidebarProvider`, `Sidebar` and its parts, `SidebarInset` around the top bar and
+  the `main`; `SidebarTrigger` in the top bar for a phone.
 
 - The header: `h1.text-xl` and a `text-muted-foreground` lead; Atlas' console has a
   `PageHeader` that draws it.
