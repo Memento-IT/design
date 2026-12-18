@@ -1,6 +1,6 @@
 # Changelog
 
-## Unreleased
+## 0.2.5 (2026-12-18)
 
 What telling Atlas's repos apart at a glance asked of the kit:
 
