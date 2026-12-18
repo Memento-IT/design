@@ -18,10 +18,16 @@ const LICENCES: { name: string; company: string; seats: number; used: number; st
       <TableRow>
         <TableHead>Licence</TableHead>
         <TableHead>Company</TableHead>
-        <TableHead class="w-20 text-right">
+        <TableHead
+          align="right"
+          class="w-20"
+        >
           Seats
         </TableHead>
-        <TableHead class="w-20 text-right">
+        <TableHead
+          align="right"
+          class="w-20"
+        >
           In use
         </TableHead>
         <TableHead class="w-40">
@@ -43,10 +49,16 @@ const LICENCES: { name: string; company: string; seats: number; used: number; st
         <TableCell class="text-muted-foreground">
           {{ l.company }}
         </TableCell>
-        <TableCell class="text-right font-mono tabular-nums">
+        <TableCell
+          align="right"
+          class="font-mono"
+        >
           {{ l.seats }}
         </TableCell>
-        <TableCell class="text-right font-mono tabular-nums">
+        <TableCell
+          align="right"
+          class="font-mono"
+        >
           {{ l.used }}
         </TableCell>
         <TableCell>
@@ -72,10 +84,16 @@ const LICENCES: { name: string; company: string; seats: number; used: number; st
         <TableCell colspan="2">
           Total
         </TableCell>
-        <TableCell class="text-right font-mono tabular-nums">
+        <TableCell
+          align="right"
+          class="font-mono"
+        >
           77
         </TableCell>
-        <TableCell class="text-right font-mono tabular-nums">
+        <TableCell
+          align="right"
+          class="font-mono"
+        >
           72
         </TableCell>
         <TableCell colspan="2" />
