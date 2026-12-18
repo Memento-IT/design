@@ -3,6 +3,9 @@ import { inject, type Component, type InjectionKey, type Ref } from "vue";
 /** What the open panel is drawn as: a phone's bottom sheet, a centred dialog, or a sheet from the side. */
 export type ResponsiveDialogVariant = "sheet" | "dialog" | "drawer";
 
+/** The desktop surface's width: 26, 32, 42 or 56 rem, up to the window's. */
+export type ResponsiveDialogSize = "sm" | "md" | "lg" | "xl";
+
 /** A panel pushed over the dialog's own content (a picker, a step): it slides in from the right. */
 export interface ResponsiveDialogFrame {
     id: string
@@ -53,7 +56,7 @@ export const backTargets: BackTarget[] = [];
 /**
  * A phone's back button (Android's, through Capacitor's `backButton` event or the app's own
  * wiring): the innermost open `ResponsiveDialog` takes the press. It steps out of a pushed panel
- * first, else closes, asking `beforeClose`. Returns false when none is open, so the app goes back
+ * first, else closes, asking `beforeClose` (one that may not be dismissed stays, the press taken). Returns false when none is open, so the app goes back
  * in its history instead.
  */
 export function handleBackButton (): boolean {

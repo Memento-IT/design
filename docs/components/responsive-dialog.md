@@ -6,6 +6,7 @@ description: One panel for a short task that is a sheet from the bottom on a pho
 <script setup>
 import ResponsiveDialogNote from "./demos/ResponsiveDialogNote.vue";
 import ResponsiveDialogSide from "./demos/ResponsiveDialogSide.vue";
+import ResponsiveDialogSizes from "./demos/ResponsiveDialogSizes.vue";
 import ResponsiveDialogStack from "./demos/ResponsiveDialogStack.vue";
 </script>
 
@@ -60,6 +61,28 @@ was left. On a phone the back button does the same before it closes anything.
 For a record read against the list it came from, the desktop's panel comes from the side and
 leaves the list in view; on a phone it is the same sheet from the bottom.
 
+## Sizes
+
+<Demo center>
+  <ResponsiveDialogSizes />
+</Demo>
+
+On a larger screen the panel takes one of four widths, by the kind of task; on a phone it is
+always the screen's width.
+
+- **Small**: a short form, filters, a confirmation, a picker.
+- **Medium**, the usual: a working panel, a ticket or a user.
+- **Large**: a form in columns, a long list to edit.
+- **Extra large**: a document read beside its form.
+
+Creating and editing the same thing use the same size: the panel does not change under the reader.
+
+## One that must be answered
+
+When the reader must choose before going on (a step that cannot be left half done), the panel
+has no ✕, and Escape, a press beside it and a drag down do nothing; on a phone the back button
+does not go back under it. Its own buttons close it.
+
 ::: details For developers
 
 ```ts
@@ -78,6 +101,9 @@ to dismiss and the stacking are theirs.
 | `desktop` | `"dialog"` · `"sheet"` | From the breakpoint up: a centred dialog (default) or a sheet from the side. |
 | `side` | `"right"` · `"left"` | The desktop sheet's side. Default `right`. |
 | `breakpoint` | `number` | The width in px from which it is the desktop's surface: `(min-width: …)`. Default `768` (`md`); give the app shell's if it switches elsewhere. |
+| `size` | `"sm"` · `"md"` · `"lg"` · `"xl"` | The desktop surface's width, the dialog's and the side sheet's: 26, 32 (default), 42 or 56 rem, never past the window. The phone's sheet is always the screen's width. Set as `data-size` on the panel. |
+| `dismissable` | `boolean` | Default `true`. `false`: no ✕; Escape, a press beside it and a drag down do nothing (the phone's grab handle is hidden); `handleBackButton()` takes the press (returns `true`) and keeps it open. The footer's `close` and `v-model:open` still close it. |
+| `return-focus` | `() => HTMLElement \| null \| undefined` | Where the focus goes when it closes, instead of what had it when it opened: the opener is gone (a row deleted from the panel) or is not known (a click does not focus a button in Safari). Only when the focus would be lost: from the panel, any dialog or nowhere, not from what the closing action focused itself. Nothing returned: the opener, as without. |
 | `before-close` | `() => boolean \| Promise<boolean>` | Asked before the reader closes it, whichever way: the ✕, Escape, a press beside it, a drag down, the phone's back button, the footer's `close`. `false` keeps it open (a drag springs back). A promise keeps it until it settles, one question at a time. Setting `open` to `false` yourself asks nothing. |
 | `close-label` | `string` | The ✕'s name. By default the app's OpenVue locale (`aria.close`), else «Close». |
 | `back-label` | `string` | The back arrow's name, over a pushed panel. By default `memento.back`, else «Back». |
@@ -115,8 +141,9 @@ The content stays mounted under a pushed panel, so what was typed survives. The 
 on the component's ref. Pass `component` through `markRaw`.
 
 **The phone's back button.** `handleBackButton()` lets the innermost open responsive dialog take
-the press: it steps out of a pushed panel first, else closes through `before-close`. It returns
-`false` when none is open, so the app goes back in its history instead:
+the press: it steps out of a pushed panel first, else closes through `before-close` (one that is
+not `dismissable` stays open, the press taken all the same). It returns `false` when none is open,
+so the app goes back in its history instead:
 
 ```ts
 import { App } from "@capacitor/app";
@@ -137,5 +164,7 @@ App.addListener("backButton", ({ canGoBack }) => {
 <<< ./demos/ResponsiveDialogCompanyPicker.vue
 
 <<< ./demos/ResponsiveDialogSide.vue
+
+<<< ./demos/ResponsiveDialogSizes.vue
 
 :::
