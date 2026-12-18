@@ -48,9 +48,10 @@ turns into the result.
 ::: details For developers
 
 ```ts
-import { Toaster } from "@memento/ui/sonner";
-import { toast } from "vue-sonner";
+import { Toaster, toast } from "@memento/ui/sonner";
 ```
+
+`toast` is vue-sonner's, re-exported, so the app needs no vue-sonner of its own.
 
 Mount one `<Toaster />` in the app's root (this site mounts it in its layout), then call `toast()`
 anywhere. `Toaster` takes vue-sonner's `ToasterProps`:

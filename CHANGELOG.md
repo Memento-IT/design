@@ -6,6 +6,8 @@ What moving TIM's sign-in fields, budget bars and dialogs onto the kit asked of 
 
 - `Input` `#leading`: a decorative mark at the field's start; the input sits in a box and keeps
   its attributes and `class`.
+- `@memento/ui/sonner` re-exports vue-sonner's `toast` (and `ExternalToast`): an app raises a
+  toast without depending on vue-sonner.
 - `Progress` `tone="success"` (green), for an app that tints its statuses (a budget within bounds).
 
 ## 0.3.1 (2026-12-18)
