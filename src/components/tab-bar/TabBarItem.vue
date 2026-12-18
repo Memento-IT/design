@@ -59,11 +59,11 @@ const shown = computed(() => props.count !== undefined && props.count !== null &
     <span class="max-w-full truncate px-1"><slot /></span>
     <span
       v-if="shown"
+      :aria-hidden="countLabel ? 'true' : undefined"
       :class="cn(
         'absolute top-1.5 left-[calc(50%+0.375rem)] min-w-4 rounded-full px-1 text-center font-mono text-2xs leading-4 font-semibold tabular-nums',
         countTone === 'warning' ? 'bg-warning text-on-warning' : 'bg-primary text-primary-foreground',
       )"
-      :aria-hidden="countLabel ? 'true' : undefined"
       data-slot="tab-bar-count"
     >{{ count }}</span>
     <span
