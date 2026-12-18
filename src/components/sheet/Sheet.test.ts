@@ -1,6 +1,6 @@
 import { mount } from "@vue/test-utils";
 import { defineComponent, h, nextTick, ref } from "vue";
-import { describe, expect, it } from "vitest";
+import { afterEach, describe, expect, it } from "vitest";
 import { Sheet, SheetBody, SheetContent, SheetHeader, SheetTitle } from "../sheet";
 
 describe("Sheet", () => {
@@ -34,6 +34,61 @@ describe("Sheet", () => {
             expect(escape.defaultPrevented).toBe(true);
             expect(document.activeElement === opener).toBe(!prevented);
         }
+    });
+});
+
+// What a sheet looks like as it comes and goes, and its ✕. The classes are what is checked here; the
+// site's gates see them drawn.
+describe("Sheet — its backdrop, its motion and its ✕", () => {
+    let wrapper: { unmount: () => void } | undefined;
+    afterEach(() => wrapper?.unmount());
+
+    async function openOn (side: "right" | "bottom") {
+        wrapper?.unmount();
+        wrapper = mount(
+            defineComponent(() => () =>
+                h(Sheet, { open: true }, () => h(SheetContent, { side }, () => h(SheetHeader, null, () => h(SheetTitle, null, () => "Item")))),
+            ),
+            { attachTo: document.body },
+        );
+        await nextTick();
+        await nextTick();
+        return {
+            mask: document.querySelector<HTMLElement>('[data-slot="sheet-overlay"]')!,
+            panel: document.querySelector<HTMLElement>('[data-slot="sheet-content"]')!,
+            close: document.querySelector<HTMLElement>('[data-slot="sheet-close"]')!,
+        };
+    }
+
+    it("dims the page less behind a sheet from the side, read against the page beside it", async () => {
+        expect((await openOn("right")).mask.className).toContain("bg-scrim-beside");
+        const bottom = (await openOn("bottom")).mask.className;
+        expect(bottom).toContain("bg-scrim");
+        expect(bottom).not.toContain("bg-scrim-beside");
+    });
+
+    it("slides 400 ms in and 300 ms out, its backdrop fading on the same curve and times", async () => {
+        const { mask, panel } = await openOn("right");
+        for (const el of [mask, panel]) {
+            expect(el.className).toContain("ease-drawer");
+            expect(el.className).toContain("duration-300");
+            expect(el.dataset.reducedMotion).toBe("fade");
+        }
+        expect(panel.className).toContain("data-[state=open]:duration-400");
+        expect(mask.className).toContain("duration-400");
+    });
+
+    it("draws its ✕ as an icon button, named, with a hit area under a mouse too", async () => {
+        const { close } = await openOn("right");
+        expect(close.tagName).toBe("BUTTON");
+        expect(close.className).toContain("size-8");
+        expect(close.className).toContain("pointer-fine:after:-inset-1.5");
+        expect(close.textContent).toContain("Close");
+    });
+
+    it("titles it at the dialog's size", async () => {
+        await openOn("right");
+        expect(document.querySelector('[data-slot="sheet-title"]')!.className).toContain("text-lg");
     });
 });
 

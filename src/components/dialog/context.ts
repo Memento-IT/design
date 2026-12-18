@@ -1,4 +1,6 @@
 import { computed, inject, provide, ref, useId, type ComputedRef, type InjectionKey, type Ref } from "vue";
+import { buttonVariants } from "../button";
+import { cn } from "../../lib/utils";
 
 /**
  * What a `Dialog` (or `AlertDialog`) root shares with its parts: the open state, and the ids the
@@ -61,11 +63,34 @@ export function useDialog (part: string): DialogContext {
 /**
  * The backdrop's look, on the open dialog's mask (and on a standalone `DialogOverlay`). The mask
  * holds the panel, so it fades its colour, not its opacity: an opacity fade would fade the panel
- * with it, on top of the panel's own. 150 ms, as the fade it replaces; `starting:` is the colour it
- * comes from when the mask is inserted, `data-[state=closed]` the one it leaves to.
+ * with it, on top of the panel's own. It fades with the panel, over the panel's 200 ms; `starting:`
+ * is the colour it comes from when the mask is inserted, `data-[state=closed]` the one it leaves
+ * to. Under reduced motion it fades with the panel too (theme.css, `data-reduced-motion`).
  */
 export const overlayClass =
-    "fixed inset-0 z-(--z-modal) bg-scrim transition-[background-color] duration-150 ease-[ease] starting:bg-transparent data-[state=closed]:bg-transparent motion-reduce:transition-none";
+    "fixed inset-0 z-(--z-modal) bg-scrim transition-[background-color] duration-200 ease-[ease] starting:bg-transparent data-[state=closed]:bg-transparent";
+
+/**
+ * A sheet's backdrop: on the sheet's own curve and times (`ease-drawer`, 400 ms in, 300 ms out),
+ * so it is not dark before the panel has arrived nor gone before it has left; lighter behind a
+ * sheet from the side (`--scrim-beside`), which is read against the page beside it.
+ */
+export const sheetOverlayClass = (side: "top" | "right" | "bottom" | "left"): string => cn(
+    overlayClass,
+    "ease-drawer duration-400 data-[state=closed]:duration-300",
+    (side === "left" || side === "right") && "bg-scrim-beside",
+);
+
+/**
+ * The ✕ of a dialog or a sheet: the ghost icon button (32 px, the drawing every icon button has)
+ * in the corner, with a 44 px hit area under a mouse too, which a touch screen gets from the
+ * button itself: alone in its corner, it cannot take another control's press.
+ */
+export const closeButtonClass = cn(
+    buttonVariants({ variant: "ghost", size: "icon" }),
+    "absolute text-muted-foreground hover:text-foreground",
+    "pointer-fine:after:absolute pointer-fine:after:-inset-1.5 pointer-fine:after:content-['']",
+);
 
 /** The centred panel's look, shared by `DialogContent` and `AlertDialogContent`. */
 export const contentClass =

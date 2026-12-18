@@ -3,6 +3,7 @@ import type { HTMLAttributes } from "vue";
 import { X } from "lucide-vue-next";
 import { useLocaleWord } from "../../lib/locale";
 import { cn } from "../../lib/utils";
+import { closeButtonClass } from "./context";
 import DialogClose from "./DialogClose.vue";
 import DialogSurface from "./DialogSurface.vue";
 
@@ -47,9 +48,9 @@ const closeText = useLocaleWord(() => props.closeLabel, "aria.close", "Close");
     <slot />
 
     <DialogClose
-      class="absolute top-4 right-4 p-0.5 transition-colors rounded-md hover:bg-secondary"
+      :class="cn(closeButtonClass, 'top-4 right-4')"
     >
-      <X class="w-4 h-4" />
+      <X />
       <span class="sr-only">{{ closeText }}</span>
     </DialogClose>
   </DialogSurface>

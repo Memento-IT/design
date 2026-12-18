@@ -32,13 +32,25 @@ describe("the brand profile", () => {
 
 describe("theme.css", () => {
     // What the selectors match is checked in a browser by the site's gates (scripts/site-gates.mjs).
-    it("stops motion under reduced motion on every element but inside data-keep-motion, at *'s weight", () => {
+    it("stops motion under reduced motion on every element but inside data-keep-motion and the faded surfaces, at *'s weight", () => {
         const block = /@media \(prefers-reduced-motion: reduce\) \{([^{]*)\{/.exec(theme)?.[1] ?? "";
         const selectors = block.split(/,\s*\n/).map(selector => selector.trim()).filter(Boolean);
         expect(selectors).toEqual([
-            ":where(*:not([data-keep-motion], [data-keep-motion] *))",
+            ":where(*:not([data-keep-motion], [data-keep-motion] *, [data-reduced-motion=\"fade\"]))",
             ":where(*:not([data-keep-motion], [data-keep-motion] *))::before",
             ":where(*:not([data-keep-motion], [data-keep-motion] *))::after",
         ]);
+    });
+
+    // A dialog or a sheet appearing in one frame is a jolt, not less motion: it fades in place.
+    it("fades dialogs, sheets and their backdrops in place under reduced motion, nothing moving", () => {
+        const media = theme.slice(theme.indexOf("@media (prefers-reduced-motion: reduce)"));
+        const fade = /:where\(\[data-reduced-motion="fade"\]\) \{([^}]*)\}/.exec(media)?.[1] ?? "";
+        for (const v of ["--tw-enter-translate-x", "--tw-enter-translate-y", "--tw-exit-translate-x", "--tw-exit-translate-y"]) {
+            expect(fade).toMatch(new RegExp(`${v}: 0 !important`));
+        }
+        expect(fade).toMatch(/--tw-enter-scale: 1 !important/);
+        expect(fade).toMatch(/--tw-enter-opacity: 0 !important/);
+        expect(fade).toMatch(/animation-duration: 200ms !important/);
     });
 });
