@@ -43,6 +43,12 @@ describe("TabBar", () => {
         expect(items[0]!.find("[aria-hidden=true] svg").exists()).toBe(true);
     });
 
+    it("reads a count's label in place of the bare number", () => {
+        const w = mount(TabBarItem, { props: { href: "/me", count: 3, countLabel: "3 unread" }, slots: { default: () => "Profile" } });
+        expect(w.find("[data-slot=tab-bar-count]").attributes("aria-hidden")).toBe("true");
+        expect(w.find(".sr-only").text()).toBe(", 3 unread");
+    });
+
     it("takes its name from the app's locale", () => {
         expect(bar({ memento: { tabBar: "Faner" } }).attributes("aria-label")).toBe("Faner");
     });

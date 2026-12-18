@@ -43,7 +43,7 @@ import { TabBar, TabBarItem } from "@memento/ui/tab-bar";
 | Part | Props | What it does |
 | --- | --- | --- |
 | `TabBar` | `label`, `class` | A `<nav>` fixed to the bottom on the `--z-tabbar` layer, clear of the home indicator, hidden from `md` up. Its name is `label`, else the locale's `memento.tabBar`, else «Tabs». |
-| `TabBarItem` | `as` (default `a`), `as-child`, `active`, `count`, `count-tone`, `class` | One tab, 56 px tall. `active` marks the page on screen (`aria-current="page"`). `count` is the small number at the icon (none for 0); `count-tone` `warning` (orange, waits on the reader) or `default` (blue). `as="button"` for «More». |
+| `TabBarItem` | `as` (default `a`), `as-child`, `active`, `count`, `count-tone`, `class` | One tab, 56 px tall. `active` marks the page on screen (`aria-current="page"`). `count` is the small number at the icon (none for 0); `count-tone` `warning` (orange, waits on the reader) or `default` (blue); `count-label` («3 unread») is read in place of the bare number. `as="button"` for «More». |
 
 Slots of `TabBarItem`: `icon` (hidden from screen readers) and the default, its word. Give a
 `RouterLink` with `:as="RouterLink" :to="…"`.

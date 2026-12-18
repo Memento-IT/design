@@ -8,7 +8,7 @@ import { cn } from "../../lib/utils";
  * One tab of a `TabBar`: an icon (the `icon` slot) over its word, 56px tall, the whole tab the
  * target. `active` is the page on screen (`aria-current="page"`, in the text colour; the others are
  * grey). `count` puts a small number at the icon's corner: `warning` (orange) for what waits on the
- * reader, `default` for a plain count. A link by default (`as="a"`, `:as="RouterLink"`, or
+ * reader, `default` for a plain count; `countLabel` says what it counts to a screen reader. A link by default (`as="a"`, `:as="RouterLink"`, or
  * `as-child`); `as="button"` for «More», which opens a sheet (give it `aria-expanded`).
  */
 const props = withDefaults(
@@ -18,6 +18,8 @@ const props = withDefaults(
         active?: boolean
         count?: number | string
         countTone?: "default" | "warning"
+        /** What the count is, for a screen reader («3 unread»): read in place of the bare number. */
+        countLabel?: string
         class?: HTMLAttributes["class"]
     }>(),
     { as: "a", countTone: "default" },
@@ -61,7 +63,12 @@ const shown = computed(() => props.count !== undefined && props.count !== null &
         'absolute top-1.5 left-[calc(50%+0.375rem)] min-w-4 rounded-full px-1 text-center font-mono text-2xs leading-4 font-semibold tabular-nums',
         countTone === 'warning' ? 'bg-warning text-on-warning' : 'bg-primary text-primary-foreground',
       )"
+      :aria-hidden="countLabel ? 'true' : undefined"
       data-slot="tab-bar-count"
     >{{ count }}</span>
+    <span
+      v-if="shown && countLabel"
+      class="sr-only"
+    >, {{ countLabel }}</span>
   </component>
 </template>
