@@ -57,7 +57,7 @@ describe("Command", () => {
         render();
         await flushPromises();
         expect(headings()).toEqual(["Pages", "Companies"]);
-        expect(labels()).toEqual(["Home", "Settings GS", "Fjord Logistikk", "Nordlys Energi", "Bergen Bygg"]);
+        expect(labels()).toEqual(["Home", "Settings G S", "Fjord Logistikk", "Nordlys Energi", "Bergen Bygg"]);
         // The shortcut's keys, each a Kbd.
         expect([...rows()[1]!.querySelectorAll("[data-slot=command-shortcut] kbd kbd")].map(k => k.textContent)).toEqual(["G", "S"]);
     });
@@ -79,7 +79,7 @@ describe("Command", () => {
         await flushPromises();
         expect(rows().map(r => r.getAttribute("aria-label"))).toEqual([
             "Home, Pages",
-            "Settings GS, Pages",
+            "Settings G S, Pages",
             "Fjord Logistikk, Companies",
             "Nordlys Energi, Companies",
             "Bergen Bygg, Companies",
@@ -98,7 +98,7 @@ describe("Command", () => {
         expect(headings()).toEqual(["Companies"]);
 
         await type("account");
-        expect(labels()).toEqual(["Settings GS"]);
+        expect(labels()).toEqual(["Settings G S"]);
 
         await type("fjord logistikk");
         expect(labels()).toEqual(["Fjord Logistikk"]);
@@ -130,7 +130,7 @@ describe("Command", () => {
         const { ran } = render();
         await flushPromises();
         expect((await press("ArrowDown")).defaultPrevented).toBe(true);
-        expect(highlighted()).toBe("Settings GS");
+        expect(highlighted()).toBe("Settings G S");
         await press("ArrowDown");
         expect(highlighted()).toBe("Fjord Logistikk");
         await press("ArrowDown");
