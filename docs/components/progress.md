@@ -73,7 +73,7 @@ import { Progress } from "@memento/ui/progress";
 | `value-text` | `string` | What a screen reader says for the value: «3 of 12 folders». |
 | `show-value` | `boolean` | The percentage beside the bar, mono. Not while indeterminate. |
 | `size` | `sm` · `default` | 4 or 8px high. |
-| `tone` | `default` · `warning` · `destructive` | The fill: blue, orange, red. |
+| `tone` | `default` · `success` · `warning` · `destructive` | The fill: blue, green, orange, red. `success` is for an app that tints its statuses (a budget within bounds), as a soft [Badge](./badge.html). |
 | `class` | | On the row around the bar and the percentage. |
 
 A native `role="progressbar"` with `aria-valuenow`, `-valuemin` and `-valuemax` (none while

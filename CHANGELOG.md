@@ -1,5 +1,13 @@
 # Changelog
 
+## 0.3.2 (unreleased)
+
+What moving TIM's sign-in fields, budget bars and dialogs onto the kit asked of it:
+
+- `Input` `#leading`: a decorative mark at the field's start; the input sits in a box and keeps
+  its attributes and `class`.
+- `Progress` `tone="success"` (green), for an app that tints its statuses (a budget within bounds).
+
 ## 0.3.1 (2026-12-18)
 
 What TIM's move onto the kit asked of it next:

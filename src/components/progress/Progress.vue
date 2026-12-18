@@ -26,15 +26,16 @@ const props = withDefaults(
         /**
          * The fill's colour: blue by default (under way); `warning` (orange) when the bar asks
          * something of the reader (a budget nearly spent), `destructive` (red) when it is over (a
-         * budget overrun). The words beside it say it too.
+         * budget overrun). The words beside it say it too. `success` (green) is for an app that tints
+         * its statuses (as Badge `soft`): a budget within bounds.
          */
-        tone?: "default" | "warning" | "destructive"
+        tone?: "default" | "success" | "warning" | "destructive"
         class?: HTMLAttributes["class"]
     }>(),
     { value: undefined, max: 100, label: undefined, valueText: undefined, showValue: false, size: "default", tone: "default", class: undefined },
 );
 
-const FILL = { default: "bg-primary", warning: "bg-warning", destructive: "bg-destructive" } as const;
+const FILL = { default: "bg-primary", success: "bg-success", warning: "bg-warning", destructive: "bg-destructive" } as const;
 const name = useLocaleWord(() => props.label, "memento.progress", "Progress");
 const determinate = computed(() => props.value !== undefined && props.value !== null);
 const clamped = computed(() => Math.min(Math.max(props.value ?? 0, 0), props.max));
