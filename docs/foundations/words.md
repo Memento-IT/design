@@ -60,5 +60,21 @@ fillWord('{0} selected', 3); // "3 selected"
 | `memento.theme.system` · `.light` · `.dark` | System theme, Light theme, Dark theme | Its three buttons |
 | `memento.fileUpload.choose` | Choose a file | The file upload's button |
 | `memento.fileUpload.drop` | Drop a file here, or choose one | The drop zone's first line |
+| `memento.required` | required | Beside a required field's label |
+| `memento.loading` | Loading | A spinner's name |
+| `memento.progress` | Progress | A progress bar's name, when it has no label |
+| `memento.retry` | Try again | An error state's button |
+| `memento.trend.up` · `.down` | Up, Down | A stat's change, for a screen reader |
+| `memento.table` | Table | A table that scrolls sideways (its region's name) |
+| `aria.previousPageLabel` · `aria.nextPageLabel` | Previous page, Next page | Pagination's buttons |
+| `aria.pageLabel` | Page {page} | Pagination's page buttons |
+| `memento.pagination` | Pagination | Pagination's name |
+| `memento.pageRange` | {0}–{1} of {2} | Pagination's range |
+| `memento.pageOf` | Page {0} of {1} | Pagination on a phone |
+| `memento.avatarMore` | {0} more | An avatar group's «+N» |
+| `memento.back` | Back | A responsive dialog's back button (a pushed panel) |
+| `memento.menu` | Menu | The sidebar's name and its phone panel's title |
+| `memento.openMenu` | Open menu | The sidebar's phone button |
+| `memento.tabBar` | Tabs | The tab bar's name |
 
 :::

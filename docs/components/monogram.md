@@ -62,7 +62,7 @@ import { Monogram } from "@memento/ui/monogram";
 | Prop | Type | What it does |
 | --- | --- | --- |
 | `text` | `string` | The initials, or a name to take them from: its first two letters, upper case. Required. |
-| `hue` | `number` | The tint, 0–360 (`.monogram` in theme.css). Derive it from the name (a hash, modulo 360) so a thing keeps its colour. Without it the square is grey. |
+| `hue` | `number` | The tint, 0–360 (`.monogram` in theme.css). Derive it from the name with `hueOf(name)` (`@memento/ui/avatar`), so a thing keeps its colour everywhere, and a person (an [Avatar](./avatar.html)) and a thing get theirs the same way. Without it the square is grey. |
 | `src` | `string` | An image URL, the thing's logo: `object-contain` on a neutral grey, so a transparent logo keeps its colours. If it fails to load (`error`), the tinted initials; a new `src` gets its own try. |
 | `size` | `default` · `sm` | 28 px, a list's row (the default), or 20 px, a dense line. |
 | `label` | `string` | Its accessible name (`role="img"`). Without it the square is `aria-hidden`, since the row's text names the thing. |
