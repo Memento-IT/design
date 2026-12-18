@@ -15,13 +15,14 @@ Move the hue: the blue becomes the other company's colour, in buttons, links, fo
 "at work" mark, and the greys lean slightly towards it. Orange and red stay: they mean the same
 thing in every company's app.
 
-## The three variables
+## The variables
 
 | Variable | What it sets | Memento IT |
 | --- | --- | --- |
 | `--brand-hue` | The hue the blues sit on and the neutrals lean to (0–360) | `256` |
 | `--brand-chroma` | How saturated the blues are, against the kit's tuned values (1 = as tuned) | `0.76` |
 | `--brand-primary` | The exact primary of the light theme | `oklch(0.485 0.164 256)` |
+| `--neutral-hue` | Optional: the hue the greys lean to, when it should not be the brand's (a warm brand whose greys would read as a faded orange) | the brand's |
 
 Memento IT's are the defaults, from `profil/tokens.json` (`brand`). A test keeps
 `theme.css`, `tokens.json` and `profil/tokens.css` in step.

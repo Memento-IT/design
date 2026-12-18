@@ -3,7 +3,7 @@ import { Empty, EmptyDescription, EmptyHeader, EmptyTitle } from "@memento/ui/em
 </script>
 
 <template>
-  <Empty class="p-6 md:p-6">
+  <Empty size="sm">
     <EmptyHeader>
       <EmptyTitle class="text-sm">
         No laptop matches «LT-09»

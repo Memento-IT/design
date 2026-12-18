@@ -12,7 +12,7 @@ const props = withDefaults(defineProps<{
 <template>
   <component
     :is="as"
-    :class="cn('m-0 text-lg font-medium tracking-tight', props.class)"
+    :class="cn('m-0 text-lg font-medium tracking-tight [[data-slot=empty][data-size=sm]_&]:text-base', props.class)"
     data-slot="empty-title"
   >
     <slot />

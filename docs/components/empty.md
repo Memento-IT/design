@@ -36,6 +36,8 @@ the space the list would take.
 
 ## Nothing matches
 
+The compact form: in a card, a panel, a picker's list, or for a search that finds nothing.
+
 <Demo>
   <EmptySearch />
 </Demo>
@@ -48,7 +50,7 @@ import { Empty, EmptyContent, EmptyDescription, EmptyHeader, EmptyMedia, EmptyTi
 
 | Part | Props | What it is |
 | --- | --- | --- |
-| `Empty` | `class` | The centred column. Dashed edge only with `border`; less padding with `p-6 md:p-6`. |
+| `Empty` | `size`: `default` · `sm`, `class` | The centred column. `sm` is the compact form, for a search that finds nothing, a card, a panel or a picker's list. Dashed edge only with `border`. |
 | `EmptyHeader` | `class` | Holds the media, the title and the description. |
 | `EmptyMedia` | `variant`: `default` · `icon` | An image, or an icon on a grey tile (`icon`). |
 | `EmptyTitle` | `as`, `class` | The title, 18 px: an `h2` by default, as it stands in for the content; `as="h3"` inside a section. |
