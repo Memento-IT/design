@@ -118,8 +118,9 @@ a flick faster than 0.5 px/ms, and it closes through `update:open`; otherwise it
 without the spring under reduced motion. Upwards it gives at most 16 px. If the app keeps it
 open (it refuses `update:open` to ask about unsaved changes), it springs back.
 
-**Bottom on a phone, right on a desktop** is the app's choice, not the kit's: it knows its
-breakpoint (the shell's). Switch `side` on a media query:
+**Bottom on a phone, right on a desktop** is what [Responsive dialog](./responsive-dialog.html)
+does, with a header, a scrolling body and a footer already laid out. By hand, switch `side` on a
+media query at the shell's breakpoint:
 
 ```vue
 <script setup lang="ts">
