@@ -2,6 +2,23 @@
 
 ## 0.2.4 (unreleased)
 
+What TIM's drawers found:
+
+- The backdrop sets the page back instead of putting it out: `--scrim` is 40% black (was 80%), and
+  behind a sheet from the side `--scrim-beside`, 20% (`bg-scrim-beside`): that sheet is read against
+  the page beside it.
+- A sheet slides 400 ms in and 300 ms out (was 300 / 200): `ease-drawer` does most of its travel
+  in its first fifth, so it landed in four frames and crept, and left too fast to be seen leaving.
+  Its backdrop fades on the same curve and times, where a 150 ms `ease` had it dark before the panel
+  arrived and gone before it left; a dialog's backdrop fades over the dialog's 200 ms.
+- Under reduced motion a dialog, a sheet and their backdrops fade in place over 200 ms
+  (`data-reduced-motion="fade"`), instead of appearing and vanishing in one frame.
+- The ✕ of `DialogContent`, `DialogScrollContent` and `SheetContent` is the ghost icon button
+  (32 px, was a bare 16 px glyph) with a 44 px hit area under a mouse too.
+- `SheetTitle` is `text-lg`, the dialog title's size (it was the body's).
+- `--muted` is deeper (9%, was 4%; 8% in dark, was 5%): the segmented control's and the tabs'
+  track, whose white pill is the only sign of the option picked, stood 1.07:1 off a white card.
+
 What porting Playout onto the kit found missing:
 
 - `MultiSelect` (`@memento/ui/multi-select`), on OpenVue's MultiSelect: `Select`'s box and list

@@ -4,6 +4,10 @@
 // OpenVue's Drawer is the same Dialog with a header, a close button and a mask placed by inline
 // flex styles: nothing the sheet keeps, so it is not used.
 //
+// It slides on `ease-drawer`, 400 ms in and 300 ms out, and its backdrop fades on the same curve and
+// times (`sheetOverlayClass`): at 300 / 200 ms the curve, which does most of its travel in its first
+// fifth, landed the panel in four frames and then crept, and took it away too fast to see it go.
+//
 // From the bottom it is a phone's sheet: rounded top corners, a grab handle, at most 92% of the
 // screen's height with `SheetBody` scrolling between a header and a footer that stay, clear of the
 // home indicator, and dragging its handle or header down dismisses it (./drag.ts). It is a phone's
@@ -14,7 +18,7 @@ import { X } from "lucide-vue-next";
 import { computed } from "vue";
 import { useLocaleWord } from "../../lib/locale";
 import { cn } from "../../lib/utils";
-import { overlayClass, useDialog } from "../dialog/context";
+import { closeButtonClass, sheetOverlayClass, useDialog } from "../dialog/context";
 import DialogClose from "../dialog/DialogClose.vue";
 import DialogSurface from "../dialog/DialogSurface.vue";
 import { useSheetDrag } from "./drag";
@@ -63,7 +67,7 @@ function onEscape (event: KeyboardEvent) {
 }
 
 const panelClass = computed(() => cn(
-    "bg-card data-[state=open]:animate-in data-[state=closed]:animate-out fixed z-(--z-modal) flex flex-col gap-4 shadow-lg ease-drawer data-[state=closed]:duration-200 data-[state=open]:duration-300",
+    "bg-card data-[state=open]:animate-in data-[state=closed]:animate-out fixed z-(--z-modal) flex flex-col gap-4 shadow-lg ease-drawer data-[state=closed]:duration-300 data-[state=open]:duration-400",
     props.side === "right"
     && "data-[state=closed]:slide-out-to-right data-[state=open]:slide-in-from-right inset-y-0 right-0 h-full w-3/4 border-l sm:max-w-sm",
     props.side === "left"
@@ -83,7 +87,7 @@ const panelClass = computed(() => cn(
     :content-class="panelClass"
     :data-side="side"
     :dismissable="dismissable"
-    :overlay-class="overlayClass"
+    :overlay-class="sheetOverlayClass(side)"
     overlay-slot-name="sheet-overlay"
     slot-name="sheet-content"
     @close-auto-focus="emit('closeAutoFocus', $event)"
@@ -109,10 +113,10 @@ const panelClass = computed(() => cn(
 
     <DialogClose
       v-if="!hideClose && dismissable"
-      class="ring-offset-background focus:ring-ring data-[state=open]:bg-secondary absolute top-4 right-4 rounded-sm pointer-coarse:after:absolute pointer-coarse:after:-inset-3.5 pointer-coarse:after:content-[''] opacity-70 transition-opacity hover:opacity-100 focus:ring-2 focus:ring-offset-2 focus:outline-hidden disabled:pointer-events-none"
+      :class="cn(closeButtonClass, side === 'bottom' ? 'top-6 right-3' : 'top-3 right-3')"
       data-slot="sheet-close"
     >
-      <X class="size-4" />
+      <X />
       <span class="sr-only">{{ closeText }}</span>
     </DialogClose>
   </DialogSurface>

@@ -13,8 +13,10 @@ import SheetSides from "./demos/SheetSides.vue";
   <SheetFilters />
 </Demo>
 
-A panel that slides over the page from one side. The page behind it is dimmed and waits; Escape,
-the ✕ or a press outside closes it, and the focus goes back to the button that opened it.
+A panel that slides over the page from one side. The page behind it waits, set back rather than
+put out: from the side lightly, so the list it came from stays legible beside it; from the bottom
+on a phone a little more. Escape, the ✕ or a press outside closes it, and the focus goes back to
+the button that opened it.
 
 **When to use**
 
@@ -95,6 +97,13 @@ import {
 | `SheetHeader` / `SheetFooter` | `class` | | Padded blocks; the footer sits at the bottom. |
 | `SheetBody` | `class` | | The middle, padded to line up with them; it scrolls while they stay. |
 | `SheetTitle` / `SheetDescription` | `as`, `class` | | Name and describe the panel (`aria-labelledby`, `aria-describedby`). |
+
+**Motion and backdrop.** The panel slides on `ease-drawer`, 400 ms in and 300 ms out (that curve
+does most of its travel in its first fifth, so shorter times landed it in four frames and then
+crept); the backdrop fades on the same curve and times, `--scrim` (40%) from the bottom and the top,
+`--scrim-beside` (20%) from the side. Under reduced motion both fade in place over 200 ms. The ✕
+is the ghost icon button (32 px) with a 44 px hit area under a mouse as on a touch screen;
+`SheetTitle` is the dialog title's size (`text-lg`).
 
 `SheetContent` emits `openAutoFocus`, `closeAutoFocus`, `escapeKeyDown`, `pointerDownOutside` and
 `interactOutside`, each cancelable. A sheet is a dialog drawn on an edge: it shares the dialog's

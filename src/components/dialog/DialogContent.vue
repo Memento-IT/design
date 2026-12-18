@@ -3,7 +3,7 @@ import type { HTMLAttributes } from "vue";
 import { X } from "lucide-vue-next";
 import { useLocaleWord } from "../../lib/locale";
 import { cn } from "../../lib/utils";
-import { contentClass, overlayClass } from "./context";
+import { closeButtonClass, contentClass, overlayClass } from "./context";
 import DialogClose from "./DialogClose.vue";
 import DialogSurface from "./DialogSurface.vue";
 
@@ -59,7 +59,7 @@ function onEscape (event: KeyboardEvent) {
 
     <DialogClose
       v-if="showCloseButton && dismissable"
-      class="ring-offset-background focus:ring-ring data-[state=open]:bg-accent data-[state=open]:text-muted-foreground absolute top-4 right-4 rounded-sm pointer-coarse:after:absolute pointer-coarse:after:-inset-3.5 pointer-coarse:after:content-[''] opacity-70 transition-opacity hover:opacity-100 focus:ring-2 focus:ring-offset-2 focus:outline-hidden disabled:pointer-events-none [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-4"
+      :class="cn(closeButtonClass, 'top-4 right-4')"
     >
       <X />
       <span class="sr-only">{{ closeText }}</span>

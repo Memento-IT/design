@@ -12,7 +12,7 @@ import DialogScroll from "./demos/DialogScroll.vue";
   <DialogForm />
 </Demo>
 
-The page behind darkens and waits. The dialog closes with its buttons, its corner cross, the Escape
+The page behind is dimmed and waits. The dialog closes with its buttons, its corner cross, the Escape
 key or a press beside it, and the focus goes back to what opened it.
 
 **When to use**
@@ -62,6 +62,10 @@ import {
 | `DialogTitle` / `DialogDescription` | `as`, `class` | Name and describe the panel. A dialog needs a title, even `sr-only`. |
 | `DialogClose` | `as`, `as-child` | Closes it. |
 | `DialogOverlay` | `class` | The backdrop alone, for a custom surface. |
+
+The corner ✕ is the ghost icon button (32 px) with a 44 px hit area, under a mouse as on a touch
+screen. The panel grows in over 200 ms and the backdrop (`--scrim`, 40% black) fades with it; under
+reduced motion both fade in place.
 
 `DialogContent` and `DialogScrollContent` emit `openAutoFocus`, `escapeKeyDown`,
 `pointerDownOutside` and `interactOutside`; each is cancelable (`event.preventDefault()` keeps it

@@ -200,6 +200,8 @@ const pt = computed(() => {
             "class": ctx.modal.value ? cn(props.overlayClass, "data-[state=closed]:fill-mode-forwards") : undefined,
             "data-slot": props.overlaySlotName,
             "data-state": ctx.open.value ? "open" : "closed",
+            // Under reduced motion it fades with the panel, in place (theme.css).
+            "data-reduced-motion": "fade",
             "style": unsetMask,
             "onPointerdown": onMaskPointerDown,
         },
@@ -212,6 +214,7 @@ const pt = computed(() => {
             "tabindex": -1,
             "data-slot": props.slotName,
             "data-state": "open",
+            "data-reduced-motion": "fade",
             // The focus trap's two sentinels are not grid items (OpenVue's `p-hidden-accessible` CSS is styled-mode only).
             "class": cn(props.contentClass, "[&>[data-p-hidden-focusable]]:sr-only"),
             "style": [unsetRoot, style as StyleValue],

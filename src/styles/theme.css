@@ -60,8 +60,11 @@
   --brand-hue: 256;
   --brand-chroma: 0.76;
   --brand-primary: oklch(0.485 0.164 256);
-  /* Behind a dialog or a sheet, the same in both themes. */
-  --scrim: oklch(0 0 0 / 80%);
+  /* Behind a dialog or a sheet, the same in both themes: it sets the page back, it does not put
+     it out (80% did). Behind a sheet from the side, lighter again: that sheet is read against the
+     page beside it, a record next to its list. */
+  --scrim: oklch(0 0 0 / 40%);
+  --scrim-beside: oklch(0 0 0 / 20%);
 }
 
 /*
@@ -93,7 +96,9 @@
   --primary-foreground: oklch(1 0 0);
   --secondary: oklch(0.3 0.02 var(--brand-hue) / 5%);
   --secondary-foreground: oklch(0.22 0.012 var(--brand-hue));
-  --muted: oklch(0.3 0.02 var(--brand-hue) / 4%);
+  /* The track of the segmented control and the tabs, whose white pill is the only sign of the
+     option picked: at 4% it stood 1.07:1 off a white card, now 1.18:1. */
+  --muted: oklch(0.3 0.02 var(--brand-hue) / 9%);
   --muted-foreground: oklch(0.5 0.016 var(--brand-hue));
   /* Hover and selection: a cool tint of the brand hue, not plain black alpha. */
   --accent: oklch(0.45 0.05 var(--brand-hue) / 7%);
@@ -152,7 +157,7 @@
   --primary-foreground: oklch(1 0 0);
   --secondary: oklch(1 0 0 / 6%);
   --secondary-foreground: oklch(0.94 0.004 var(--brand-hue));
-  --muted: oklch(1 0 0 / 5%);
+  --muted: oklch(1 0 0 / 8%);
   --muted-foreground: oklch(0.7 0.012 var(--brand-hue));
   --accent: oklch(0.8 0.05 var(--brand-hue) / 9%);
   --accent-foreground: oklch(0.94 0.004 var(--brand-hue));
@@ -214,6 +219,7 @@
   --color-warning-foreground: var(--warning-foreground);
   --color-on-destructive: var(--on-destructive);
   --color-scrim: var(--scrim);
+  --color-scrim-beside: var(--scrim-beside);
   --color-on-warning: var(--on-warning);
   --color-info: var(--info);
   --color-info-foreground: var(--info-foreground);
@@ -295,14 +301,30 @@
   }
   /* Reduced motion stops every animation and transition, but not inside `data-keep-motion`: what
      must move whatever the viewer's setting, because the motion is the content (a broadcast's
-     on-air graphics, a recording), not the interface's. `:where` keeps it at `*`'s weight. */
+     on-air graphics, a recording), not the interface's. `:where` keeps it at `*`'s weight.
+
+     A dialog, a sheet and their backdrops (`data-reduced-motion="fade"`, DialogSurface) fade in
+     place instead: in one frame a panel over the whole page is a jolt, not less motion. No slide,
+     no zoom; the `!important` beats the panel's own classes from this layer. */
   @media (prefers-reduced-motion: reduce) {
-    :where(*:not([data-keep-motion], [data-keep-motion] *)),
+    :where(*:not([data-keep-motion], [data-keep-motion] *, [data-reduced-motion="fade"])),
     :where(*:not([data-keep-motion], [data-keep-motion] *))::before,
     :where(*:not([data-keep-motion], [data-keep-motion] *))::after {
       animation-duration: 0.01ms !important;
       animation-iteration-count: 1 !important;
       transition-duration: 0.01ms !important;
+    }
+    :where([data-reduced-motion="fade"]) {
+      --tw-enter-translate-x: 0 !important;
+      --tw-enter-translate-y: 0 !important;
+      --tw-exit-translate-x: 0 !important;
+      --tw-exit-translate-y: 0 !important;
+      --tw-enter-scale: 1 !important;
+      --tw-exit-scale: 1 !important;
+      --tw-enter-opacity: 0 !important;
+      --tw-exit-opacity: 0 !important;
+      animation-duration: 200ms !important;
+      transition-duration: 200ms !important;
     }
   }
 }

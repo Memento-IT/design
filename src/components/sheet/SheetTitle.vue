@@ -12,7 +12,7 @@ const ctx = useDialog("SheetTitle");
   <component
     :is="as"
     :id="ctx.titleId"
-    :class="cn('text-foreground font-semibold', props.class)"
+    :class="cn('text-foreground text-lg leading-tight font-semibold', props.class)"
     data-slot="sheet-title"
   >
     <slot />
