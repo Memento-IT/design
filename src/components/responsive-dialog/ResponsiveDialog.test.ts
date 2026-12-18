@@ -144,6 +144,115 @@ describe("ResponsiveDialog", () => {
         expect(updates).toEqual([false]);
     });
 
+    it("takes its desktop width from the size, the dialog's and the side sheet's, not the phone's", async () => {
+        const first = open();
+        await settle();
+        expect(panel()?.dataset.size).toBe("md");
+        expect(panel()?.classList).toContain("w-128");
+
+        first.unmount();
+        const second = open({ size: "xl", desktop: "sheet" });
+        await settle();
+        expect(panel()?.dataset.size).toBe("xl");
+        expect(panel()?.classList).toContain("w-224");
+        expect(panel()?.classList).toContain("sm:max-w-[calc(100%-2rem)]");
+        expect(panel()?.classList).not.toContain("w-3/4");
+
+        second.unmount();
+        setViewport("phone");
+        open({ size: "sm" });
+        await settle();
+        expect(panel()?.dataset.size).toBe("sm");
+        expect(panel()?.classList).not.toContain("w-104");
+    });
+
+    it("when not dismissable, has no ✕ and stays open on Escape, a press beside it and the back button", async () => {
+        let asked = 0;
+        const { isOpen, updates } = open({ dismissable: false, beforeClose: () => { asked++; return true; } }, {
+            footer: (({ close }: { close: () => void }) => h("button", { id: "done", onClick: close }, "Done")) as () => unknown,
+        });
+        await settle();
+        expect(byslot("responsive-dialog-close")).toBeNull();
+        panel()!.dispatchEvent(new KeyboardEvent("keydown", { key: "Escape", bubbles: true, cancelable: true }));
+        await settle();
+        const mask = byslot("dialog-overlay")!;
+        mask.dispatchEvent(new PointerEvent("pointerdown", { bubbles: true, cancelable: true }));
+        await settle();
+        expect(handleBackButton()).toBe(true);
+        await settle();
+        expect(updates).toEqual([]);
+        expect(isOpen.value).toBe(true);
+        expect(panel()).not.toBeNull();
+
+        document.getElementById("done")!.click();
+        await settle();
+        expect(asked).toBe(1);
+        expect(updates).toEqual([false]);
+        expect(handleBackButton()).toBe(false);
+    });
+
+    it("when not dismissable, hides the phone sheet's handle and a drag down only gives", async () => {
+        setViewport("phone");
+        const { updates } = open({ dismissable: false });
+        await settle();
+        const p = panel()!;
+        expect(p.classList).toContain("[&>[data-slot=sheet-handle]]:hidden");
+        Object.defineProperty(p, "offsetHeight", { configurable: true, value: 600 });
+        const header = byslot("sheet-header")!;
+        const fire = (type: string, y: number, t: number) => {
+            const e = new PointerEvent(type, { bubbles: true, cancelable: true, clientY: y, pointerId: 1, pointerType: "touch", isPrimary: true });
+            Object.defineProperty(e, "timeStamp", { value: t });
+            header.dispatchEvent(e);
+        };
+        fire("pointerdown", 100, 0);
+        for (let i = 1; i <= 10; i++) fire("pointermove", 100 + 30 * i, 100 * i);
+        fire("pointerup", 400, 1000);
+        await settle();
+        expect(updates).toEqual([]);
+        expect(p.isConnected).toBe(true);
+    });
+
+    it("gives the focus to returnFocus's element on closing, not to the opener", async () => {
+        const opener = document.createElement("button");
+        const row = document.createElement("button");
+        document.body.append(opener, row);
+        opener.focus();
+        let asked = 0;
+        const { isOpen } = open({ returnFocus: () => { asked++; return row; } });
+        await settle();
+        expect(panel()?.contains(document.activeElement)).toBe(true);
+        byslot("responsive-dialog-close")!.click();
+        await settle();
+        expect(isOpen.value).toBe(false);
+        expect(asked).toBe(1);
+        expect(document.activeElement).toBe(row);
+        opener.remove();
+        row.remove();
+    });
+
+    it("gives the focus back to the opener when returnFocus has nothing, and leaves a focus placed on purpose", async () => {
+        const opener = document.createElement("button");
+        const elsewhere = document.createElement("input");
+        document.body.append(opener, elsewhere);
+        opener.focus();
+        const first = open({ returnFocus: () => null });
+        await settle();
+        byslot("responsive-dialog-close")!.click();
+        await settle();
+        expect(document.activeElement).toBe(opener);
+        first.unmount();
+
+        const row = document.createElement("button");
+        document.body.append(row);
+        const { isOpen } = open({ returnFocus: () => row });
+        await settle();
+        elsewhere.focus();
+        isOpen.value = false;
+        await settle();
+        expect(document.activeElement).toBe(elsewhere);
+        for (const el of [opener, elsewhere, row]) el.remove();
+    });
+
     it("gives the first focus to a field that asks for it", async () => {
         open({}, { default: () => [h("button", { id: "first" }, "First"), h("input", { id: "wanted", autofocus: true })] });
         await settle();
