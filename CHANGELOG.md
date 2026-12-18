@@ -8,6 +8,12 @@ What moving TIM's sign-in fields, budget bars and dialogs onto the kit asked of 
   its attributes and `class`.
 - `@memento/ui/sonner` re-exports vue-sonner's `toast` (and `ExternalToast`): an app raises a
   toast without depending on vue-sonner.
+- `ResponsiveDialog` `size` (`sm` · `md` · `lg` · `xl`, 26/32/42/56rem up to the window): the
+  desktop dialog's and side sheet's width (the side sheet's default is now 32rem); the phone's
+  sheet stays full width; `data-size` on the panel. `dismissable: false`: no ✕ and no grab handle,
+  Escape, the backdrop and a drag do nothing, `handleBackButton()` takes the press without
+  closing; only the footer's `close` or `v-model:open` end it. `returnFocus`: where the focus goes
+  on close instead of the opener (one deleted from the panel), only when it would be lost.
 - `TabBarItem` `countLabel`: what the count is, read in place of the bare number.
 - `Progress` `tone="success"` (green), for an app that tints its statuses (a budget within bounds).
 
