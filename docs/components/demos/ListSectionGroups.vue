@@ -9,7 +9,7 @@ const doneOpen = ref(false);
 </script>
 
 <template>
-  <div>
+  <div class="flex flex-col gap-6">
     <ListSection
       :count="2"
       title="Waiting on you"
