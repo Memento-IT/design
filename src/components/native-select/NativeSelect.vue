@@ -10,7 +10,13 @@ import { cn } from "../../lib/utils";
  */
 defineOptions({ inheritAttrs: false });
 const model = defineModel<string | number | null>();
-const props = defineProps<{ class?: HTMLAttributes["class"] }>();
+const props = withDefaults(defineProps<{
+    /** Marks the value as wrong: `aria-invalid`, which draws the red edge. */
+    invalid?: boolean
+    /** `sm` is 28px (a toolbar's filter), `default` 32px; 44px on a touch screen either way. */
+    size?: "sm" | "default"
+    class?: HTMLAttributes["class"]
+}>(), { size: "default" });
 </script>
 
 <template>
@@ -20,9 +26,12 @@ const props = defineProps<{ class?: HTMLAttributes["class"] }>();
   >
     <select
       v-model="model"
-      class="h-8 w-full min-w-0 cursor-pointer appearance-none rounded-lg border border-input bg-card py-1 pr-8 pl-3 text-base text-foreground shadow-xs transition-[color,box-shadow] outline-none focus-visible:border-ring focus-visible:ring-3 focus-visible:ring-ring/50 disabled:cursor-not-allowed aria-invalid:border-destructive aria-invalid:ring-destructive/20 pointer-coarse:min-h-11 md:text-sm dark:bg-input/30 dark:aria-invalid:ring-destructive/40 [&>option]:bg-popover [&>option]:text-popover-foreground"
-      data-slot="native-select"
       v-bind="$attrs"
+      :aria-invalid="invalid || undefined"
+      class="w-full min-w-0 cursor-pointer appearance-none rounded-lg border border-input bg-card py-1 pr-8 pl-3 text-base text-foreground shadow-xs transition-[color,box-shadow] outline-none focus-visible:border-ring focus-visible:ring-3 focus-visible:ring-ring/50 disabled:cursor-not-allowed aria-invalid:border-destructive aria-invalid:ring-destructive/20 pointer-coarse:min-h-11 md:text-sm dark:bg-input/30 dark:aria-invalid:ring-destructive/40 [&>option]:bg-popover [&>option]:text-popover-foreground"
+      :class="size === 'sm' ? 'h-7' : 'h-8'"
+      :data-size="size"
+      data-slot="native-select"
     >
       <slot />
     </select>

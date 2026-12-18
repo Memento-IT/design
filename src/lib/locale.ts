@@ -11,22 +11,22 @@ type Locale = Record<string, unknown> & { aria?: Record<string, unknown> };
  * own keys (`"aria.close"`, `"clear"`, `"emptySearchMessage"`) where it has the word; the kit's
  * other words under `memento` (`"memento.status.running"`, `"memento.theme.dark"`), which an app
  * adds to the same locale object (docs: Foundations, Words). Call it in `setup`. It follows the
- * locale when the app replaces it (a change of language).
+ * locale when the app replaces it (a change of language); `key` and `fallback` may be getters (a
+ * status dot's word follows its status).
  */
-export function useLocaleWord (given: () => string | undefined, key: string, fallback: string): ComputedRef<string> {
+export function useLocaleWord (given: () => string | undefined, key: MaybeRefOrGetter<string>, fallback: MaybeRefOrGetter<string>): ComputedRef<string> {
     let config: { locale?: Locale } | undefined;
     try {
         config = usePrimeVue().config as { locale?: Locale };
     } catch {
         config = undefined;
     }
-    const path = key.split(".");
     const fromLocale = () => {
         let at: unknown = config?.locale;
-        for (const part of path) at = (at as Record<string, unknown> | undefined)?.[part];
+        for (const part of toValue(key).split(".")) at = (at as Record<string, unknown> | undefined)?.[part];
         return typeof at === "string" && at ? at : undefined;
     };
-    return computed(() => given() ?? fromLocale() ?? fallback);
+    return computed(() => given() ?? fromLocale() ?? toValue(fallback));
 }
 
 /**

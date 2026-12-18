@@ -12,6 +12,8 @@ const props = withDefaults(defineProps<{
     defaultValue?: boolean
     disabled?: boolean
     required?: boolean
+    /** Marks the choice as wrong: `aria-invalid` on the input, which draws the red edge. */
+    invalid?: boolean
     name?: string
     /** The value a form submits when it is on (`on` by default, as a native checkbox). */
     value?: string
@@ -45,6 +47,7 @@ const inputAttrs = computed(() => {
     return {
         ...rest,
         "aria-checked": String(on.value),
+        "aria-invalid": props.invalid || undefined,
         "aria-required": props.required || undefined,
         "required": props.required || undefined,
         "name": props.name,
@@ -67,7 +70,7 @@ const inputAttrs = computed(() => {
         'data-state': state,
         'data-disabled': disabled ? '' : undefined,
         class: cn(
-          'peer relative data-[state=checked]:bg-primary data-[state=unchecked]:bg-input has-[input:focus-visible]:border-ring has-[input:focus-visible]:ring-ring/50 dark:data-[state=unchecked]:bg-input/80 inline-flex h-[1.15rem] w-8 shrink-0 items-center rounded-full border border-transparent shadow-xs transition-all outline-none has-[input:focus-visible]:ring-3 data-[disabled]:cursor-not-allowed data-[disabled]:opacity-50',
+          'peer relative data-[state=checked]:bg-primary data-[state=unchecked]:bg-control-edge has-[input:focus-visible]:border-ring has-[input:focus-visible]:ring-ring/50 has-[input[aria-invalid=true]]:border-destructive has-[input[aria-invalid=true]]:ring-3 has-[input[aria-invalid=true]]:ring-destructive/20 dark:has-[input[aria-invalid=true]]:ring-destructive/40 inline-flex h-[1.15rem] w-8 shrink-0 items-center rounded-full border border-transparent shadow-xs transition-all outline-none has-[input:focus-visible]:ring-3 data-[disabled]:cursor-not-allowed data-[disabled]:opacity-50',
           props.class,
         ),
       },
@@ -76,7 +79,7 @@ const inputAttrs = computed(() => {
       handle: {
         'data-slot': 'switch-thumb',
         'data-state': state,
-        class: 'bg-primary-foreground shadow-sm pointer-events-none block size-4 rounded-full ring-0 transition-transform data-[state=checked]:translate-x-[calc(100%-2px)] data-[state=unchecked]:translate-x-0',
+        class: 'bg-primary-foreground shadow-sm pointer-events-none block size-4 rounded-full ring-0 transition-transform duration-(--motion-fast) data-[state=checked]:translate-x-[calc(100%-2px)] data-[state=unchecked]:translate-x-0',
       },
     }"
     unstyled

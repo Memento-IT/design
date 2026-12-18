@@ -68,7 +68,7 @@ export function useDialog (part: string): DialogContext {
  * to. Under reduced motion it fades with the panel too (theme.css, `data-reduced-motion`).
  */
 export const overlayClass =
-    "fixed inset-0 z-(--z-modal) bg-scrim transition-[background-color] duration-200 ease-[ease] starting:bg-transparent data-[state=closed]:bg-transparent";
+    "fixed inset-0 z-(--z-modal) bg-scrim transition-[background-color] duration-(--motion-base) ease-[ease] starting:bg-transparent data-[state=closed]:bg-transparent";
 
 /**
  * A sheet's backdrop: on the sheet's own curve and times (`ease-drawer`, 400 ms in, 300 ms out),
@@ -77,7 +77,7 @@ export const overlayClass =
  */
 export const sheetOverlayClass = (side: "top" | "right" | "bottom" | "left"): string => cn(
     overlayClass,
-    "ease-drawer duration-400 data-[state=closed]:duration-300",
+    "ease-drawer duration-(--motion-drawer-in) data-[state=closed]:duration-(--motion-drawer-out)",
     (side === "left" || side === "right") && "bg-scrim-beside",
 );
 
@@ -94,4 +94,4 @@ export const closeButtonClass = cn(
 
 /** The centred panel's look, shared by `DialogContent` and `AlertDialogContent`. */
 export const contentClass =
-    "bg-popover data-[state=open]:animate-in data-[state=closed]:animate-out data-[state=closed]:fade-out-0 data-[state=open]:fade-in-0 data-[state=closed]:zoom-out-95 data-[state=open]:zoom-in-95 fixed top-[50%] left-[50%] z-(--z-modal) grid w-full max-w-[calc(100%-2rem)] translate-x-[-50%] translate-y-[-50%] gap-4 rounded-xl border p-6 shadow-lg duration-200 sm:max-w-lg";
+    "bg-popover data-[state=open]:animate-in data-[state=closed]:animate-out data-[state=closed]:fade-out-0 data-[state=open]:fade-in-0 data-[state=closed]:zoom-out-95 data-[state=open]:zoom-in-95 fixed top-[50%] left-[50%] z-(--z-modal) grid w-full max-w-[calc(100%-2rem)] translate-x-[-50%] translate-y-[-50%] gap-4 rounded-xl border p-6 shadow-lg duration-(--motion-base) sm:max-w-lg";

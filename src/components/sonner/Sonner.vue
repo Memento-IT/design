@@ -97,6 +97,14 @@ useMutationObserver(document.documentElement, () => (dark.value = isDark()), { a
   background: transparent;
   color: var(--muted-foreground);
 }
+/* A finger's 44px around the 24px button. */
+@media (pointer: coarse) {
+  [data-sonner-toaster][data-sonner-theme] [data-sonner-toast][data-styled="true"] [data-close-button]::after {
+    content: "";
+    position: absolute;
+    inset: -0.625rem;
+  }
+}
 [data-sonner-toaster][data-sonner-theme] [data-sonner-toast][data-styled="true"] [data-close-button]:hover {
   background: var(--accent);
   color: var(--accent-foreground);

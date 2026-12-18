@@ -5,6 +5,7 @@ import { Check, ChevronDown, X } from "lucide-vue-next";
 import OvAutoComplete from "openvue/autocomplete";
 import { computed, onMounted, ref, shallowRef, useAttrs, useSlots, watch } from "vue";
 import { useFloating } from "../../lib/floating";
+import { useLocaleWord } from "../../lib/locale";
 import { cn, touchTarget } from "../../lib/utils";
 
 /*
@@ -44,11 +45,11 @@ const props = withDefaults(defineProps<{
     /** A button that clears the picked item. */
     clearable?: boolean
     placeholder?: string
-    /** Shown in the list when nothing matches. */
+    /** Shown in the list when nothing matches; by default the app's OpenVue locale (`emptySearchMessage`), else "No results". */
     emptyMessage?: string
-    /** The dropdown button's accessible name. */
+    /** The dropdown button's accessible name; by default the locale's `memento.showAll`, else "Show all". */
     toggleLabel?: string
-    /** The clear button's accessible name. */
+    /** The clear button's accessible name; by default the locale's `clear`, else "Clear". */
     clearLabel?: string
     size?: "sm" | "default"
     invalid?: boolean
@@ -62,12 +63,13 @@ const props = withDefaults(defineProps<{
     filter: true,
     dropdown: true,
     placeholder: undefined,
-    emptyMessage: "No results",
-    toggleLabel: "Show all",
-    clearLabel: "Clear",
     size: "default",
     id: undefined,
 });
+
+const emptyText = useLocaleWord(() => props.emptyMessage, "emptySearchMessage", "No results");
+const toggleText = useLocaleWord(() => props.toggleLabel, "memento.showAll", "Show all");
+const clearText = useLocaleWord(() => props.clearLabel, "clear", "Clear");
 
 const emit = defineEmits<{
     "update:modelValue": [value: V | null]
@@ -229,7 +231,7 @@ const pt = computed(() => ({
     },
     dropdown: {
         "tabindex": -1,
-        "aria-label": props.toggleLabel,
+        "aria-label": toggleText.value,
         "aria-controls": listId.value,
         "data-slot": "combobox-toggle",
         "onMousedown": keepFocus,
@@ -286,7 +288,7 @@ const pt = computed(() => ({
       :disabled="disabled"
       :dropdown="dropdown"
       dropdown-mode="blank"
-      :empty-search-message="emptyMessage"
+      :empty-search-message="emptyText"
       :input-id="id"
       :invalid="invalid"
       :model-value="ovValue"
@@ -314,7 +316,7 @@ const pt = computed(() => ({
       </template>
       <template #clearicon="{ clearCallback }">
         <button
-          :aria-label="clearLabel"
+          :aria-label="clearText"
           :class="cn(BUTTON, touchTarget, !dropdown && 'pe-2.5')"
           data-slot="combobox-clear"
           tabindex="-1"

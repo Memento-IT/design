@@ -71,11 +71,11 @@ describe("Sheet — its backdrop, its motion and its ✕", () => {
         const { mask, panel } = await openOn("right");
         for (const el of [mask, panel]) {
             expect(el.className).toContain("ease-drawer");
-            expect(el.className).toContain("duration-300");
+            expect(el.className).toContain("duration-(--motion-drawer-out)");
             expect(el.dataset.reducedMotion).toBe("fade");
         }
-        expect(panel.className).toContain("data-[state=open]:duration-400");
-        expect(mask.className).toContain("duration-400");
+        expect(panel.className).toContain("data-[state=open]:duration-(--motion-drawer-in)");
+        expect(mask.className).toContain("duration-(--motion-drawer-in)");
     });
 
     it("draws its ✕ as an icon button, named, with a hit area under a mouse too", async () => {

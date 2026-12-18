@@ -10,7 +10,7 @@ export { default as Button } from "./Button.vue";
  * hit area grows to 44px without changing the drawing (`touchTarget`).
  */
 export const buttonVariants = cva(
-    `${touchTarget} inline-flex shrink-0 cursor-pointer items-center justify-center gap-1.5 whitespace-nowrap rounded-lg border border-transparent text-sm font-medium outline-none transition-[background-color,border-color,color,box-shadow,transform] duration-150 active:scale-[0.97] motion-reduce:active:scale-100 disabled:pointer-events-none disabled:opacity-50 focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-1 focus-visible:ring-offset-background aria-invalid:border-destructive [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-4`,
+    `${touchTarget} inline-flex shrink-0 cursor-pointer items-center justify-center gap-1.5 whitespace-nowrap rounded-lg border border-transparent text-sm font-medium outline-none transition-[background-color,border-color,color,box-shadow,transform] duration-(--motion-fast) active:scale-[0.97] motion-reduce:active:scale-100 disabled:pointer-events-none disabled:opacity-50 focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-1 focus-visible:ring-offset-background aria-invalid:border-destructive [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-4`,
     {
         variants: {
             variant: {
@@ -26,8 +26,10 @@ export const buttonVariants = cva(
                 "xs": "h-6 gap-1 rounded-md px-2 text-xs [&_svg:not([class*='size-'])]:size-3.5",
                 "sm": "h-7 px-2.5 text-xs",
                 "default": "h-8 px-3",
+                "lg": "h-10 px-4 text-sm",
                 "icon": "size-8",
                 "icon-sm": "size-7 [&_svg:not([class*='size-'])]:size-3.5",
+                "icon-lg": "size-10",
             },
         },
         defaultVariants: {

@@ -6,12 +6,16 @@ export { default as AlertDescription } from "./AlertDescription.vue";
 export { default as AlertTitle } from "./AlertTitle.vue";
 
 /**
+ * A titled message with an icon (`AlertTitle`, `AlertDescription`), for a section or a page; a
+ * one-line note with a status mark is a `Callout`. Same box as the callout: the control radius,
+ * neutral, the icon carries the colour.
+ *
  * The box: OpenVue Message's root. Its content sits one element down, in Message's content wrapper,
  * so the grid and the icon's place and colour (`alertContentVariants`) go there: the icon must be
  * the grid's direct child for `[&>svg]` and `has-[>svg]` to find it.
  */
 export const alertVariants = cva(
-    "relative w-full rounded-xl border px-4 py-3 text-sm",
+    "relative w-full rounded-lg border px-4 py-3 text-sm",
     {
         variants: {
             variant: {
