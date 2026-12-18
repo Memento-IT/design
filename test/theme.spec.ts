@@ -21,4 +21,46 @@ describe("theme.css", () => {
         expect(css).toMatch(/--text-2xs:\s*0\.6875rem;/);
         expect(css).toMatch(/--text-3xs:\s*0\.625rem;/);
     });
+
+    // An app derives the hue from a name, so it can be any: the letters must be AA (4.5:1) on
+    // their tile at every hue, and both colours inside sRGB, where a browser would clip an
+    // out-of-gamut one to another colour (and another contrast).
+    it.each([["light", ".monogram"], ["dark", ".dark .monogram"]])("keeps a monogram's letters AA on its tile at every hue, in sRGB (%s)", (_, selector) => {
+        const block = new RegExp(`\\n${selector.replace(/\./g, "\\.")} \\{([^}]*)\\}`).exec(css)?.[1] ?? "";
+        const tint = (property: string) => {
+            const [, l, c] = new RegExp(`${property}: oklch\\(([\\d.]+) ([\\d.]+) `).exec(block) ?? [];
+            return [Number(l), Number(c)] as const;
+        };
+        const [background, text] = [tint("background"), tint("color")];
+        expect(background[1]).toBeGreaterThan(0);
+        const outside: number[] = [];
+        let lowest = Infinity;
+        for (let hue = 0; hue < 360; hue++) {
+            const [bg, fg] = [linearSrgb(...background, hue), linearSrgb(...text, hue)];
+            if ([...bg, ...fg].some(channel => channel < -1e-4 || channel > 1 + 1e-4)) outside.push(hue);
+            const [hi, lo] = [luminance(bg), luminance(fg)].sort((x, y) => y - x) as [number, number];
+            lowest = Math.min(lowest, (hi + 0.05) / (lo + 0.05));
+        }
+        expect(outside).toEqual([]);
+        expect(lowest).toBeGreaterThanOrEqual(4.5);
+    });
 });
+
+/** OKLCH to linear-light sRGB (Björn Ottosson's OKLab matrices). */
+function linearSrgb (l: number, c: number, hue: number): [number, number, number] {
+    const a = c * Math.cos(hue * Math.PI / 180);
+    const b = c * Math.sin(hue * Math.PI / 180);
+    const L = (l + 0.3963377774 * a + 0.2158037573 * b) ** 3;
+    const M = (l - 0.1055613458 * a - 0.0638541728 * b) ** 3;
+    const S = (l - 0.0894841775 * a - 1.291485548 * b) ** 3;
+    return [
+        4.0767416621 * L - 3.3077115913 * M + 0.2309699292 * S,
+        -1.2684380046 * L + 2.6097574011 * M - 0.3413193965 * S,
+        -0.0041960863 * L - 0.7034186147 * M + 1.707614701 * S
+    ];
+}
+
+/** WCAG's relative luminance, from linear-light sRGB. */
+function luminance ([r, g, b]: [number, number, number]): number {
+    return 0.2126 * r + 0.7152 * g + 0.0722 * b;
+}

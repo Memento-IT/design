@@ -36,6 +36,7 @@ export const COMPONENTS: NavLink[] = [
     ["Label", "label"],
     ["List row", "list-row"],
     ["List section", "list-section"],
+    ["Monogram", "monogram"],
     ["Multi-select", "multi-select"],
     ["Native select", "native-select"],
     ["Number input", "number-input"],

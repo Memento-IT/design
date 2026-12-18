@@ -60,6 +60,7 @@ Every part is drawn with the kit's tokens and works in the light and the dark th
 | Part | What it is for |
 | --- | --- |
 | [List row](./list-row.html) | One thing in a list, on one line: its mark, its name, one line of detail, and on the right its time and status. |
+| [Monogram](./monogram.html) | The small square at the start of a row that stands for a thing: its own logo, or its initials on a colour of its own. |
 | [List section](./list-section.html) | A titled group of rows that folds: a quiet header with the group's name and count, the rows under it. |
 | [Table](./table.html) | Rows and columns, for values the reader compares down a column. |
 | [Property list](./property-list.html) | The state of one thing at a glance, under its title: small grey labels over quiet values. |

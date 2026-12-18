@@ -1,5 +1,21 @@
 # Changelog
 
+## Unreleased
+
+What telling Atlas's repos apart at a glance asked of the kit:
+
+- `.monogram`'s tint is a clear, soft colour of each hue (Linear's project colours), no longer a
+  grey that barely leans to it: chroma 0.032 / 0.07 (tile / letters) in light, 0.045 / 0.085 in
+  dark, at the same lightnesses. Under half the status colours' chroma, so no tile reads as a
+  status; the letters stay AA on their tile at every hue, inside sRGB (`test/theme.spec.ts`).
+- `Monogram` (`@memento/ui/monogram`): the square at the start of a row, on its own. `text` (the
+  initials, or a name to take its first two letters from), `hue`, `src` (the thing's logo,
+  `object-contain` on a neutral grey; the tinted initials if it fails to load), `size` (`default`
+  28 px, `sm` 20 px), `label` (otherwise `aria-hidden`), `class`; the default slot replaces the
+  initials.
+- `ListRow` draws its monogram with `Monogram` and takes `monogramSrc`, an image in the square
+  instead of the initials. Without it a row renders as before.
+
 ## 0.2.4 (2026-12-18)
 
 What TIM's drawers found:

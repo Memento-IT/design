@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import logo from "@memento/ui/logo/mementoit-mark-white-on-blue.svg";
 import { ListRow } from "@memento/ui/list-row";
 </script>
 
@@ -43,6 +44,17 @@ import { ListRow } from "@memento/ui/list-row";
       status="done"
       time="Mon"
       title="Printer on the second floor"
+    />
+    <ListRow
+      as="a"
+      href="#ticket-4010"
+      :hue="256"
+      meta="Memento IT · mementoit.no"
+      monogram="MI"
+      :monogram-src="logo"
+      status="done"
+      time="Fri"
+      title="Renew the website's certificate"
     />
   </div>
 </template>
