@@ -1,6 +1,9 @@
 <script setup lang="ts">
+import { Plus } from "lucide-vue-next";
+
 import { Button } from "@memento/ui/button";
 import { ListSection } from "@memento/ui/list-section";
+import { PageHeader } from "@memento/ui/page-header";
 import { StatusDot, type Status } from "@memento/ui/status-dot";
 
 /** Rows with hairlines, fixed right-hand columns, and one action in the last column. */
@@ -25,7 +28,15 @@ const GROUPS: { title: string; rows: Row[] }[] = [
 </script>
 
 <template>
-  <div>
+  <div class="flex flex-col gap-5">
+    <PageHeader
+      lead="Every server's nightly backup, across the companies."
+      title="Backups"
+    >
+      <Button>
+        <Plus aria-hidden="true" /> Add a server
+      </Button>
+    </PageHeader>
     <ListSection
       v-for="group in GROUPS"
       :key="group.title"
