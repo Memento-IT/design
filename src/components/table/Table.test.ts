@@ -1,7 +1,7 @@
 import { mount } from "@vue/test-utils";
-import { defineComponent, h, ref } from "vue";
+import { defineComponent, h, nextTick, ref } from "vue";
 import { describe, expect, it } from "vitest";
-import { TableCell, TableHead, TableRow, type TableSort } from ".";
+import { Table, TableCell, TableHead, TableRow, type TableSort } from ".";
 
 describe("TableHead", () => {
     it("is a column header by default, and a plain one has no sort state or button", () => {
@@ -67,5 +67,22 @@ describe("TableRow", () => {
         const acted = mount(TableRow, { props: { interactive: true } });
         expect(acted.classes()).toEqual(expect.arrayContaining(["hover:bg-accent", "cursor-pointer"]));
         expect(acted.attributes("data-interactive")).toBe("true");
+    });
+});
+
+describe("Table's scrolling box", () => {
+    it("is a named, focusable region only when its columns are wider than it", async () => {
+        const w = mount(Table, { props: { label: "Backups" }, slots: { default: () => h("tbody") } });
+        const box = w.find("[data-slot=table-container]");
+        expect(box.attributes("role")).toBeUndefined();
+        expect(box.attributes("tabindex")).toBeUndefined();
+        Object.defineProperty(box.element, "scrollWidth", { configurable: true, value: 900 });
+        Object.defineProperty(box.element, "clientWidth", { configurable: true, value: 390 });
+        // The test setup's ResizeObserver is a stub: measure as the observer would.
+        (w.vm as unknown as { $: { setupState: { measure?: () => void } } }).$.setupState.measure?.();
+        await nextTick();
+        expect(box.attributes("role")).toBe("region");
+        expect(box.attributes("tabindex")).toBe("0");
+        expect(box.attributes("aria-label")).toBe("Backups");
     });
 });

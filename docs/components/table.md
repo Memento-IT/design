@@ -72,6 +72,7 @@ takes `class`, merged last; other attributes (`colspan`, `@click`) fall through.
 
 | Part | Prop | What it does |
 | --- | --- | --- |
+| `Table` | `label` | The table's name when its columns are wider than the page and it scrolls sideways: only then is its box a focusable region, so a keyboard can scroll it. Else the locale's `memento.table`, else «Table». |
 | `TableHead` | `scope` | `col` by default; `row` for a row's own label. |
 | `TableHead` | `sortable` | The label becomes a button the size of the cell, with the sort's arrow, and the `<th>` gets `aria-sort` (`ascending`, `descending`, `none`). |
 | `TableHead` | `sort` | `"asc"`, `"desc"` or `null` (not the sorted column). The app keeps it. |
