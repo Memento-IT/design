@@ -32,6 +32,8 @@ export const MEMENTO_UI_IMPORTS = [
     "openvue/multiselect",
     "openvue/password",
     "openvue/popover",
+    "openvue/radiobutton",
+    "openvue/radiobuttongroup",
     "openvue/select",
     "openvue/selectbutton",
     "openvue/skeleton",
