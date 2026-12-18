@@ -1,6 +1,6 @@
 # Changelog
 
-## 0.3.2 (unreleased)
+## 0.3.2 (2026-12-18)
 
 What moving TIM's sign-in fields, budget bars and dialogs onto the kit asked of it:
 
