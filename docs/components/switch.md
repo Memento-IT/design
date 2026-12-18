@@ -52,6 +52,7 @@ import { Switch } from "@memento/ui/switch";
 | `v-model` | `boolean` | On or off. |
 | `default-value` | `boolean` | Where it starts when not bound. |
 | `disabled` | `boolean` | Greyed, cannot be flipped. |
+| `invalid` | `boolean` | Sets `aria-invalid` on the input, which draws the red edge. |
 | `id` | `string` | On the native input, so `<Label for>` names and flips it. |
 | `name` · `value` · `required` | | For a form: submits `value` (default `on`) when on. |
 | `class` | | Merged last, on the track. |

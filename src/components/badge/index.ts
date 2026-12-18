@@ -13,6 +13,7 @@ export const badgeVariants = cva(
                 // fine or done is grey, Atlas at work blue, waiting on you orange, broken red.
                 secondary: "border-transparent px-0 text-muted-foreground",
                 outline: "border-border text-foreground",
+                // Kept for the call sites that name it: done and fine are grey, so it is `secondary`.
                 success: "border-transparent px-0 text-muted-foreground",
                 warning: "border-transparent px-0 text-warning-foreground",
                 info: "border-transparent px-0 text-info-foreground",

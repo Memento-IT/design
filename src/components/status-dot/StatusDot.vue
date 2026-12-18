@@ -2,6 +2,7 @@
 import { Ban, Check, LoaderCircle, X } from "lucide-vue-next";
 import type { HTMLAttributes } from "vue";
 import { computed } from "vue";
+import { useLocaleWord } from "../../lib/locale";
 import { cn } from "../../lib/utils";
 import type { Status } from ".";
 
@@ -9,13 +10,14 @@ import type { Status } from ".";
  * A 16px status mark: `running` spins, `waiting` (on a person) is a filled ring with a bang, `done` a
  * check, `queued` (in line for Atlas) a grey dashed ring, `failed` a cross, `blocked` a ban, `idle` a hollow dot. Colour is the signal's (blue Atlas
  * at work, orange you, red broken, grey done or idle), the shape says it too, and
- * the word is there for screen readers (`label` overrides it). `still` draws `running` as a
+ * the word is there for screen readers (`label` overrides it; else the app's locale, `memento.status.<status>`,
+ * else English). `still` draws `running` as a
  * half-filled ring instead: a list of many moving items (the Roadmap's Now) is not a wall of spinners.
  * `decorative` is for a mark beside the word it stands for ("CI failing", "Merged"): hidden from
  * screen readers, which would otherwise hear the state twice, or an English default beside it.
  */
 const props = defineProps<{ status: Status; label?: string; still?: boolean; decorative?: boolean; class?: HTMLAttributes["class"] }>();
-const LABELS: Record<Status, string> = {
+const ENGLISH: Record<Status, string> = {
     running: "Running",
     waiting: "Waiting",
     queued: "Queued",
@@ -24,6 +26,7 @@ const LABELS: Record<Status, string> = {
     blocked: "Blocked",
     idle: "Idle",
 };
+const name = useLocaleWord(() => props.label, () => `memento.status.${props.status}`, () => ENGLISH[props.status]);
 const tone = computed(
     () =>
         ({
@@ -41,7 +44,7 @@ const tone = computed(
 <template>
   <span
     :aria-hidden="decorative ? 'true' : undefined"
-    :aria-label="decorative ? undefined : (label ?? LABELS[status])"
+    :aria-label="decorative ? undefined : name"
     :class="cn('inline-flex size-4 shrink-0 items-center justify-center', tone, props.class)"
     data-slot="status-dot"
     :data-status="status"

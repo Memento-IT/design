@@ -51,7 +51,20 @@ import { Dialog, DialogContent, DialogTitle, DialogTrigger } from '@memento/ui/d
 
 One subpath per component folder (`@memento/ui/button`, `@memento/ui/dropdown-menu`, …), so an
 app loads only what it uses. `@memento/ui` itself has the helpers: `cn`, `useTheme`,
-`configureTheme`, `themeScript`, `useFloating`, `Slot`.
+`configureTheme`, `themeScript`, `useFloating`, `Slot`, `useLocaleWord`, `installKeyboardInset`.
+
+## 5. On a phone: the keyboard
+
+```ts
+// main.ts: the on-screen keyboard's height as --kb, so sheets and composers stay above it.
+import { installKeyboardInset } from '@memento/ui';
+installKeyboardInset();
+```
+
+## 6. The kit's words
+
+The few words the kit shows by itself (a ✕'s name, «Try again», a status's name) come from the
+app's OpenVue locale, so they are in the app's language: [Words](./words.html).
 
 Then set the theme up: [Light and dark](./light-and-dark.html). To use the kit under another
 company's colours: [Theme](./theme.html).

@@ -65,7 +65,7 @@ import { Button, buttonVariants } from "@memento/ui/button";
 | Prop | Type | What it does |
 | --- | --- | --- |
 | `variant` | `default` · `outline` · `secondary` · `ghost` · `destructive` · `destructive-outline` · `link` | The look. `default` is the filled blue. |
-| `size` | `xs` · `sm` · `default` · `icon` · `icon-sm` | 24, 28, 32 px tall; `icon` is a 32 px square. |
+| `size` | `xs` · `sm` · `default` · `lg` · `icon` · `icon-sm` · `icon-lg` | 24, 28, 32, 40 px tall; `icon` is a 32 px square, `icon-sm` 28, `icon-lg` 40. `lg` is for a page with one action (a sign-in), never in a row or a toolbar. |
 | `loading` | `boolean` | A spinner over the label (kept, hidden, so the size holds), `aria-busy` and `aria-disabled`; a press does nothing until it is `false` (the click is swallowed, so neither `@click`, a link nor a form's submit runs). Not native `disabled`: the focus stays on the button. |
 | `disabled` | `boolean` | Greyed, not pressable. |
 | `as` | `string \| Component` | The element to draw (`a` for a link that looks like a button). |

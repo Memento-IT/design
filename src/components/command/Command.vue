@@ -82,12 +82,11 @@ const visible = computed(() =>
         .filter(g => g.options.length > 0),
 );
 /** Each row's accessible name: its own (`ariaLabel`, else the label and the shortcut as the row shows them, so the visible text is in the name), then its group's heading. */
-/** Each row's accessible name: its own (`ariaLabel`, else the label and the shortcut), then its group's heading. */
 const names = computed(() => {
     const map = new WeakMap<CommandOption, string>();
     for (const g of visible.value) {
         for (const o of g.options) {
-            const shortcut = typeof o.shortcut === "string" ? o.shortcut : o.shortcut?.join("");
+            const shortcut = typeof o.shortcut === "string" ? o.shortcut : o.shortcut?.join(" ");
             map.set(o, `${o.ariaLabel ?? [o.label, shortcut].filter(Boolean).join(" ")}, ${g.heading}`);
         }
     }
@@ -231,10 +230,10 @@ const passThrough = (withEmpty: boolean) => ({
           data-slot="command-shortcut"
         >
           <template v-if="typeof option.shortcut === 'string'">{{ option.shortcut }}</template>
-          <KbdGroup v-else><Kbd
-            v-for="k in option.shortcut"
+          <KbdGroup v-else><template
+            v-for="(k, i) in option.shortcut"
             :key="k"
-          >{{ k }}</Kbd></KbdGroup>
+          >{{ i ? " " : "" }}<Kbd>{{ k }}</Kbd></template></KbdGroup>
         </span>
       </template>
       <template #empty>

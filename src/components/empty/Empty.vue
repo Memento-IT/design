@@ -2,17 +2,21 @@
 import type { HTMLAttributes } from "vue";
 import { cn } from "../../lib/utils";
 
-const props = defineProps<{
+/** `sm`: a compact empty state, for a card, a panel or a picker's list rather than a page. */
+const props = withDefaults(defineProps<{
+    size?: "default" | "sm"
     class?: HTMLAttributes["class"]
-}>();
+}>(), { size: "default" });
 </script>
 
 <template>
   <div
     :class="cn(
-      'flex min-w-0 flex-1 flex-col items-center justify-center gap-6 text-balance rounded-lg border-dashed p-6 text-center md:p-12',
+      'flex min-w-0 flex-1 flex-col items-center justify-center text-balance rounded-lg border-dashed text-center',
+      size === 'sm' ? 'gap-3 p-4' : 'gap-6 p-6 md:p-12',
       props.class,
     )"
+    :data-size="size"
     data-slot="empty"
   >
     <slot />

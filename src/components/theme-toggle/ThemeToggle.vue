@@ -1,8 +1,9 @@
 <script setup lang="ts">
 import { Monitor, Moon, Sun } from "lucide-vue-next";
 import OvToggleButton from "openvue/togglebutton";
-import type { HTMLAttributes } from "vue";
+import { computed, type HTMLAttributes } from "vue";
 import { Tooltip, TooltipContent, TooltipTrigger } from "../tooltip";
+import { useLocaleWord } from "../../lib/locale";
 import { type ThemeMode, useTheme } from "../../lib/theme";
 import { cn, touchTarget } from "../../lib/utils";
 
@@ -10,15 +11,30 @@ import { cn, touchTarget } from "../../lib/utils";
  * Light / Dark / System as three icon buttons with tooltips; the choice is stored per browser.
  * Three OpenVue ToggleButtons (each needs its own label and tooltip, which SelectButton cannot give),
  * one of them pressed. One tab stop, on the pressed one; the arrow keys move between them, as reka's
- * toggle group did.
+ * toggle group did. Its words come from the props, else the app's locale (`memento.theme.label`,
+ * `memento.theme.system`, `.light`, `.dark`), else English.
  */
-const props = defineProps<{ class?: HTMLAttributes["class"] }>();
+const props = defineProps<{
+    /** The group's name. */
+    label?: string
+    /** Each button's name and tooltip. */
+    systemLabel?: string
+    lightLabel?: string
+    darkLabel?: string
+    class?: HTMLAttributes["class"]
+}>();
 const { mode } = useTheme();
-const options: { value: ThemeMode; label: string; icon: typeof Sun }[] = [
-    { value: "system", label: "System theme", icon: Monitor },
-    { value: "light", label: "Light theme", icon: Sun },
-    { value: "dark", label: "Dark theme", icon: Moon },
-];
+const groupName = useLocaleWord(() => props.label, "memento.theme.label", "Theme");
+const words = {
+    system: useLocaleWord(() => props.systemLabel, "memento.theme.system", "System theme"),
+    light: useLocaleWord(() => props.lightLabel, "memento.theme.light", "Light theme"),
+    dark: useLocaleWord(() => props.darkLabel, "memento.theme.dark", "Dark theme"),
+};
+const options = computed<{ value: ThemeMode; label: string; icon: typeof Sun }[]>(() => [
+    { value: "system", label: words.system.value, icon: Monitor },
+    { value: "light", label: words.light.value, icon: Sun },
+    { value: "dark", label: words.dark.value, icon: Moon },
+]);
 
 // The pressed one is read-only: pressing it again keeps it on, as in a single-choice group.
 function set (value: ThemeMode) {
@@ -40,7 +56,7 @@ function move (event: KeyboardEvent) {
 
 <template>
   <div
-    aria-label="Theme"
+    :aria-label="groupName"
     :class="cn('inline-flex items-center gap-0.5 rounded-lg border border-border p-0.5', props.class)"
     data-slot="theme-toggle"
     role="group"

@@ -49,6 +49,8 @@ import { useTheme } from "@memento/ui";
 
 | Prop | Type | What it does |
 | --- | --- | --- |
+| `label` | `string` | The group's name; by default the locale's `memento.theme.label`, else «Theme». |
+| `system-label` · `light-label` · `dark-label` | `string` | Each button's name and tooltip; by default `memento.theme.system` / `.light` / `.dark`, else «System theme», «Light theme», «Dark theme». |
 | `class` | | Merged last, on the group. |
 
 It reads and sets `useTheme().mode` (`system` · `light` · `dark`), which stores the choice and puts

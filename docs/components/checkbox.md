@@ -56,6 +56,7 @@ import { Label } from "@memento/ui/label";
 | `default-value` | `boolean \| "indeterminate"` | Where it starts when not bound. |
 | `disabled` | `boolean` | Greyed, not pressable. |
 | `required` | `boolean` | Required in a form. |
+| `invalid` | `boolean` | Sets `aria-invalid` on the input, which draws the red edge. |
 | `name`, `value` | `string` | What a form submits when ticked (`value` defaults to `on`). |
 | `id` | `string` | On the native input, so `<Label for>` ticks it. |
 | `class` | | Merged last. |

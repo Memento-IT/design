@@ -3,6 +3,7 @@ import type { HTMLAttributes } from "vue";
 import type { FileUploadRejection } from "./validate";
 import { LoaderCircle, Upload } from "lucide-vue-next";
 import { computed, ref, useAttrs, useId, useSlots, useTemplateRef } from "vue";
+import { useLocaleWord } from "../../lib/locale";
 import { cn } from "../../lib/utils";
 import { Button } from "../button";
 import { sortFiles } from "./validate";
@@ -28,9 +29,9 @@ const props = withDefaults(defineProps<{
     disabled?: boolean
     /** The app is uploading what was picked: a spinner, and no second pick. */
     loading?: boolean
-    /** The button's words (`variant="button"`). */
+    /** The button's words (`variant="button"`); by default the locale's `memento.fileUpload.choose`, else "Choose a file". */
     label?: string
-    /** The drop zone's first line. */
+    /** The drop zone's first line; by default the locale's `memento.fileUpload.drop`, else "Drop a file here, or choose one". */
     title?: string
     /** The drop zone's second line: what it takes. */
     hint?: string
@@ -43,10 +44,11 @@ const props = withDefaults(defineProps<{
     class?: HTMLAttributes["class"]
 }>(), {
     variant: "button",
-    label: "Choose a file",
-    title: "Drop a file here, or choose one",
     size: "default",
 });
+
+const labelText = useLocaleWord(() => props.label, "memento.fileUpload.choose", "Choose a file");
+const titleText = useLocaleWord(() => props.title, "memento.fileUpload.drop", "Drop a file here, or choose one");
 
 const emit = defineEmits<{
     /** The files taken, never empty. */
@@ -159,7 +161,7 @@ const ZONE = "relative flex w-full cursor-pointer flex-col items-center justify-
         v-if="!loading"
         aria-hidden="true"
       />
-      {{ label }}
+      {{ labelText }}
     </Button>
 
     <button
@@ -202,7 +204,7 @@ const ZONE = "relative flex w-full cursor-pointer flex-col items-center justify-
         class="text-sm font-medium text-foreground"
         :class="disabled && 'opacity-50'"
       >
-        <slot name="title">{{ title }}</slot>
+        <slot name="title">{{ titleText }}</slot>
       </span>
       <span
         v-if="hint || $slots.hint"

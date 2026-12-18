@@ -4,5 +4,6 @@
 export { cn, touchTarget } from "./lib/utils";
 export { configureTheme, parseMode, resolveTheme, storedMode, themeOptions, themeScript, THEME_MODES, useTheme, type ThemeMode, type ThemeOptions } from "./lib/theme";
 export { useFloating, type Align, type FloatingOptions, type Side } from "./lib/floating";
-export { calendarLocale, useCalendarLocale, type CalendarLocale } from "./lib/locale";
+export { calendarLocale, fillWord, useCalendarLocale, useLocaleWord, type CalendarLocale } from "./lib/locale";
+export { installKeyboardInset, keyboardInset } from "./lib/keyboard-inset";
 export { Slot } from "./lib/slot";

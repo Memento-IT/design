@@ -1,5 +1,85 @@
 # Changelog
 
+## 0.3.0 (unreleased)
+
+What a full design audit found missing, and what TIM's move onto the kit needs.
+
+**Breaking**
+
+- `ListSection` and the new `PageHeader` set no outer margin: the page's column spaces them
+  (`flex flex-col gap-5`). `ListSection` had `mb-6`.
+- `TableRow` tints on hover only when `interactive` (or `data-state="selected"`): plain rows stay
+  still. Rows that open something add `interactive`.
+- The Atlas mark's `--logo-from`, `--logo-to`, `--logo-mark` leave `theme.css`: the app defines them.
+- Inter leads `--font-sans`, so Apple devices show the brand's face too (it was the system's).
+
+**New parts**
+
+- `Field`: a label, a hint and an error tied to one control by id; the slot hands `{ id, labelId,
+  describedBy, invalid, required }`. `orientation="horizontal"` is a settings row (a container
+  query stacks it when narrow). `required` shows a quiet «required».
+- `SearchInput`: a magnifier, a named ✕ that empties the field and returns the focus, Escape
+  empties a field with text and passes through on an empty one; `size`, `loading`, `invalid`.
+- `RadioGroup`: one choice out of a few, on OpenVue's RadioButtonGroup; native radios over drawn
+  circles (3:1 edge), `:options` with descriptions, `orientation`, `invalid`, `required`.
+- `Collapsible` (`Collapsible`, `CollapsibleTrigger`, `CollapsibleContent`) and `Accordion`
+  (`Accordion`, `AccordionItem`, `AccordionTrigger`, `AccordionContent`, on OpenVue's Accordion):
+  folds that move over `--motion-base`, `inert` while closed. `ListSection` folds the same way.
+- `Spinner` (`role="status"`, `size`, `tone`, `decorative`; keeps turning, slower, under reduced
+  motion) and `Progress` (`value` or indeterminate, `max`, `show-value`, `size`).
+- `PageHeader`: the page's `h1`, a one-line `lead`, its actions on the right, `back` for phones,
+  `below` for a `PropertyList`. The Page layout pattern uses it.
+- `ErrorState`: what a list or a page shows when it failed to load, `block` or `inline`, with a
+  retry button (`retrying`) when a `retry` listener is bound.
+- `Card` (`CardHeader`, `CardTitle`, `CardDescription`, `CardAction`, `CardContent`,
+  `CardFooter`) and `Stat` (a figure with its label, `delta` and `trend` read in words, grey by
+  default, `tone` for a change that is a problem, `emphasis`).
+- `ResponsiveDialog`: a bottom sheet on a phone, a dialog (or a side sheet) from `breakpoint` up,
+  one API. `before-close` is asked by every way out; `useResponsiveDialog()` pushes panels with a
+  back button; `handleBackButton()` for Android's back.
+- `Sidebar`: `SidebarProvider`, `Sidebar` (a column from `md` up, the kit's sheet below),
+  `SidebarHeader`, `SidebarContent`, `SidebarGroup`, `SidebarGroupLabel`, `SidebarMenu`,
+  `SidebarMenuItem`, `SidebarMenuButton` (`active`, `count`), `SidebarFooter`, `SidebarTrigger`,
+  `SidebarInset`, `useSidebar()`.
+- `TabBar` and `TabBarItem`: a phone's tab bar (fixed, `--z-tabbar`, the safe area, hidden from
+  `md` up), a count in orange for what waits on the reader; `pb-tabbar` keeps a page clear of it.
+- `Pagination`: `v-model:page`, `total`, `page-size`, first and last always, gaps, `show-range`;
+  previous, «Page 3 of 11» and next on a phone. `paginationItems()` is exported.
+- `Avatar` and `AvatarGroup`: a person's round picture or initials on the `.monogram` tint (AA at
+  every hue); `hueOf(text)` gives a name its stable hue, for avatars and monograms alike.
+
+**Changed parts**
+
+- `TableHead`: `scope="col"`, `sortable` and `sort` (a button the size of the cell, `aria-sort`,
+  emits `sort`), `align`; `TableCell` `align`. A `Table` that scrolls sideways is a named,
+  focusable region (`label`).
+- `ListRow`: a focus ring, not only the hover tint.
+- `Checkbox`: a dash on a filled box when indeterminate; `--control-edge`; `invalid`.
+- `Switch`: `--control-edge` when off; `invalid`. `NativeSelect`: `invalid`, `size`.
+  `Input`: `size`. `Button`: `lg` and `icon-lg`.
+- `Empty`: `size="sm"`, the compact form. `EmptyTitle` is a heading (`as`, default `h2`).
+- `Alert`: the control radius, as `Callout`.
+- `Command`: a shortcut's keys read apart («G S»), in the row and its name.
+- The toast's ✕ has a 44px touch area.
+
+**Tokens and helpers**
+
+- `--control-edge`: the 3:1 edge of a checkbox, a radio, a switch that is off (WCAG 1.4.11);
+  `--input` stays the calm edge of a text field.
+- `--neutral-hue`: the hue the greys lean to, the brand's by default; a warm brand may set it apart.
+- `--motion-fast` (150ms), `--motion-base` (200ms), `--motion-drawer-in` / `-out` (400 / 300ms).
+- The kit's own words come from the app's OpenVue locale: OpenVue's keys where it has the word,
+  `memento.*` for the rest (StatusDot, ThemeToggle, Combobox, FileUpload and every new part), else
+  English. `useLocaleWord` takes a dotted path of any depth and follows a replaced locale;
+  `fillWord` fills `{0}`. Foundations → Words lists every key.
+- `installKeyboardInset()` (`@memento/ui`) keeps `--kb`, the on-screen keyboard's height.
+- Tests for the 16 parts that had none.
+
+**Site**
+
+- Patterns: A settings form, Loading and errors. Foundations: Words. Components: a Page structure
+  section.
+
 ## 0.2.5 (2026-12-18)
 
 What telling Atlas's repos apart at a glance asked of the kit:

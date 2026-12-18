@@ -29,12 +29,14 @@ the space the list would take.
 
 ::: danger Don't
 - A blank space or a lone «No data».
-- An empty state for an error. Say what failed, in an [Alert](./alert.html).
+- An empty state for an error. A list that failed to load is an [Error state](./error-state.html).
 :::
 
 </div>
 
 ## Nothing matches
+
+The compact form: in a card, a panel, a picker's list, or for a search that finds nothing.
 
 <Demo>
   <EmptySearch />
@@ -48,10 +50,10 @@ import { Empty, EmptyContent, EmptyDescription, EmptyHeader, EmptyMedia, EmptyTi
 
 | Part | Props | What it is |
 | --- | --- | --- |
-| `Empty` | `class` | The centred column. Dashed edge only with `border`; less padding with `p-6 md:p-6`. |
+| `Empty` | `size`: `default` · `sm`, `class` | The centred column. `sm` is the compact form, for a search that finds nothing, a card, a panel or a picker's list. Dashed edge only with `border`. |
 | `EmptyHeader` | `class` | Holds the media, the title and the description. |
 | `EmptyMedia` | `variant`: `default` · `icon` | An image, or an icon on a grey tile (`icon`). |
-| `EmptyTitle` | `class` | The title (a `<div>`, 18 px). |
+| `EmptyTitle` | `as`, `class` | The title, 18 px: an `h2` by default, as it stands in for the content; `as="h3"` inside a section. |
 | `EmptyDescription` | `class` | The sentence; links in it are underlined. |
 | `EmptyContent` | `class` | The action under it. |
 

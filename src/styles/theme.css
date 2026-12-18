@@ -19,8 +19,9 @@
  * A company's brand is three variables (profil/tokens.css sets Memento IT's; another company's
  * design repo sets its own after this file): `--brand-hue` (the neutrals lean to it, the blues sit
  * on it), `--brand-chroma` (how saturated the blues are, 1 = the tuned values below) and
- * `--brand-primary` (the exact primary of the light theme). Every lightness here is tuned for WCAG
- * AA: change the hue and the chroma, not the lightness.
+ * `--brand-primary` (the exact primary of the light theme), and optionally `--neutral-hue` (the hue
+ * the greys lean to; the brand's by default). Every lightness here is tuned for WCAG AA: change
+ * the hue and the chroma, not the lightness.
  *
  * Layout conventions, so every page reads alike:
  * (after Linear's: attention is earned, structure is felt rather than drawn)
@@ -60,6 +61,9 @@
   --brand-hue: 256;
   --brand-chroma: 0.76;
   --brand-primary: oklch(0.485 0.164 256);
+  /* The hue the greys lean to: the brand's by default. A theme whose brand is warm (an orange, a
+     red) may set it apart, so its greys do not read as a faded status colour. */
+  --neutral-hue: var(--brand-hue);
   /* Behind a dialog or a sheet, the same in both themes: it sets the page back, it does not put
      it out (80% did). Behind a sheet from the side, lighter again: that sheet is read against the
      page beside it, a record next to its list. */
@@ -68,10 +72,10 @@
 }
 
 /*
- * Stacking, one scale for the whole kit, lowest first. In-page layers (a panel over the 3D office,
- * a sticky header) stay under 30. Bars: the top bar, the phone's tab bar. Then what floats over the
+ * Stacking, one scale for the whole kit, lowest first. In-page layers (a panel over a canvas, a
+ * sticky header) stay under 30. Bars: the top bar, the phone's tab bar. Then what floats over the
  * page: dialogs and sheets, then menus, selects and popovers (above the dialog they open from), then
- * tooltips, then toasts. OpenVue's overlays take the same numbers (main.ts, `zIndex`) and add 2 per
+ * tooltips, then toasts. OpenVue's overlays take the same numbers (the app's main.ts, `zIndex`) and add 2 per
  * overlay of a kind open at once. Use `z-(--z-modal)` and friends; never a bare z-50 for an overlay.
  */
 :root {
@@ -86,25 +90,29 @@
 :root,
 .light {
   color-scheme: light;
-  --background: oklch(0.997 0.001 var(--brand-hue));
-  --foreground: oklch(0.22 0.012 var(--brand-hue));
+  --background: oklch(0.997 0.001 var(--neutral-hue));
+  --foreground: oklch(0.22 0.012 var(--neutral-hue));
   --card: oklch(1 0 0);
-  --card-foreground: oklch(0.22 0.012 var(--brand-hue));
+  --card-foreground: oklch(0.22 0.012 var(--neutral-hue));
   --popover: oklch(1 0 0);
-  --popover-foreground: oklch(0.22 0.012 var(--brand-hue));
+  --popover-foreground: oklch(0.22 0.012 var(--neutral-hue));
   --primary: var(--brand-primary);
   --primary-foreground: oklch(1 0 0);
-  --secondary: oklch(0.3 0.02 var(--brand-hue) / 5%);
-  --secondary-foreground: oklch(0.22 0.012 var(--brand-hue));
+  --secondary: oklch(0.3 0.02 var(--neutral-hue) / 5%);
+  --secondary-foreground: oklch(0.22 0.012 var(--neutral-hue));
   /* The track of the segmented control and the tabs, whose white pill is the only sign of the
      option picked: at 4% it stood 1.07:1 off a white card, now 1.18:1. */
-  --muted: oklch(0.3 0.02 var(--brand-hue) / 9%);
-  --muted-foreground: oklch(0.5 0.016 var(--brand-hue));
+  --muted: oklch(0.3 0.02 var(--neutral-hue) / 9%);
+  --muted-foreground: oklch(0.5 0.016 var(--neutral-hue));
   /* Hover and selection: a cool tint of the brand hue, not plain black alpha. */
   --accent: oklch(0.45 0.05 var(--brand-hue) / 7%);
-  --accent-foreground: oklch(0.22 0.012 var(--brand-hue));
-  --border: oklch(0.915 0.006 var(--brand-hue));
-  --input: oklch(0.87 0.008 var(--brand-hue));
+  --accent-foreground: oklch(0.22 0.012 var(--neutral-hue));
+  --border: oklch(0.915 0.006 var(--neutral-hue));
+  --input: oklch(0.87 0.008 var(--neutral-hue));
+  /* The edge of a control whose edge is all there is to see (a checkbox, a radio, a switch that is
+     off): 3:1 against the card and the frame (WCAG 1.4.11), where `--input` (a text field's, whose
+     box and text show it anyway) is the calm 1.5:1. */
+  --control-edge: oklch(0.64 0.012 var(--neutral-hue));
   --ring: var(--brand-primary);
   /* Blue as text (links, Show all): the button's blue in light; lighter in dark, where white on the
      fill and the fill's blue as text on the grey panel cannot both be AA. */
@@ -122,47 +130,45 @@
   --on-warning: oklch(0.145 0 0);
   --info: oklch(0.58 calc(0.2 * var(--brand-chroma)) var(--brand-hue));
   --info-foreground: oklch(0.48 calc(0.2 * var(--brand-chroma)) var(--brand-hue));
-  --sidebar: oklch(0.967 0.004 var(--brand-hue));
-  --sidebar-foreground: oklch(0.22 0.012 var(--brand-hue));
+  --sidebar: oklch(0.967 0.004 var(--neutral-hue));
+  --sidebar-foreground: oklch(0.22 0.012 var(--neutral-hue));
   --sidebar-primary: var(--brand-primary);
   --sidebar-primary-foreground: oklch(1 0 0);
   --sidebar-accent: oklch(0.45 0.05 var(--brand-hue) / 8%);
-  --sidebar-accent-foreground: oklch(0.22 0.012 var(--brand-hue));
-  --sidebar-border: oklch(0.905 0.006 var(--brand-hue));
+  --sidebar-accent-foreground: oklch(0.22 0.012 var(--neutral-hue));
+  --sidebar-border: oklch(0.905 0.006 var(--neutral-hue));
   --sidebar-ring: var(--brand-primary);
-  /* Charts (Usage). Outcomes in the stacked bar's order: done, failed, running, timed out, then
-     cancelled as the de-emphasis grey. Checked with the dataviz validator against both surfaces
-     (lightness band, chroma, CVD separation of neighbours, contrast); re-run it if one changes. */
+  /* Charts: the colour rule's outcomes as fills, in a stacked bar's order (done, failed, running,
+     timed out), then `rest`, the de-emphasis grey (cancelled, other), and the grid's lines. Checked
+     with the dataviz validator against both surfaces (lightness band, chroma, CVD separation of
+     neighbours, contrast); re-run it if one changes. */
   --chart-done: #009966;
   --chart-failed: #fb2c36;
   --chart-running: #2b7fff;
   --chart-timed-out: #e17100;
   --chart-rest: #b4b4bc;
-  --chart-grid: oklch(0.92 0.004 var(--brand-hue));
-  /* The Atlas mark (components/shell/AtlasMark.vue, public/favicon.svg): the same in both themes. */
-  --logo-from: #346bf1;
-  --logo-to: #1b4ed8;
-  --logo-mark: #fff;
+  --chart-grid: oklch(0.92 0.004 var(--neutral-hue));
 }
 
 .dark {
   color-scheme: dark;
-  --background: oklch(0.185 0.006 var(--brand-hue));
-  --foreground: oklch(0.94 0.004 var(--brand-hue));
-  --card: oklch(0.21 0.007 var(--brand-hue));
-  --card-foreground: oklch(0.94 0.004 var(--brand-hue));
-  --popover: oklch(0.225 0.008 var(--brand-hue));
-  --popover-foreground: oklch(0.94 0.004 var(--brand-hue));
+  --background: oklch(0.185 0.006 var(--neutral-hue));
+  --foreground: oklch(0.94 0.004 var(--neutral-hue));
+  --card: oklch(0.21 0.007 var(--neutral-hue));
+  --card-foreground: oklch(0.94 0.004 var(--neutral-hue));
+  --popover: oklch(0.225 0.008 var(--neutral-hue));
+  --popover-foreground: oklch(0.94 0.004 var(--neutral-hue));
   --primary: oklch(0.56 calc(0.21 * var(--brand-chroma)) var(--brand-hue));
   --primary-foreground: oklch(1 0 0);
   --secondary: oklch(1 0 0 / 6%);
-  --secondary-foreground: oklch(0.94 0.004 var(--brand-hue));
+  --secondary-foreground: oklch(0.94 0.004 var(--neutral-hue));
   --muted: oklch(1 0 0 / 8%);
-  --muted-foreground: oklch(0.7 0.012 var(--brand-hue));
+  --muted-foreground: oklch(0.7 0.012 var(--neutral-hue));
   --accent: oklch(0.8 0.05 var(--brand-hue) / 9%);
-  --accent-foreground: oklch(0.94 0.004 var(--brand-hue));
+  --accent-foreground: oklch(0.94 0.004 var(--neutral-hue));
   --border: oklch(1 0 0 / 8%);
   --input: oklch(1 0 0 / 12%);
+  --control-edge: oklch(0.52 0.012 var(--neutral-hue));
   --ring: oklch(0.68 calc(0.16 * var(--brand-chroma)) var(--brand-hue));
   --link: oklch(0.74 calc(0.13 * var(--brand-chroma)) var(--brand-hue));
   --destructive: oklch(0.58 0.2 25);
@@ -173,12 +179,12 @@
   --warning-foreground: oklch(0.8 0.13 58);
   --info: oklch(0.66 calc(0.17 * var(--brand-chroma)) var(--brand-hue));
   --info-foreground: oklch(0.76 calc(0.12 * var(--brand-chroma)) var(--brand-hue));
-  --sidebar: oklch(0.155 0.005 var(--brand-hue));
-  --sidebar-foreground: oklch(0.94 0.004 var(--brand-hue));
+  --sidebar: oklch(0.155 0.005 var(--neutral-hue));
+  --sidebar-foreground: oklch(0.94 0.004 var(--neutral-hue));
   --sidebar-primary: oklch(0.56 calc(0.21 * var(--brand-chroma)) var(--brand-hue));
   --sidebar-primary-foreground: oklch(1 0 0);
   --sidebar-accent: oklch(1 0 0 / 6%);
-  --sidebar-accent-foreground: oklch(0.94 0.004 var(--brand-hue));
+  --sidebar-accent-foreground: oklch(0.94 0.004 var(--neutral-hue));
   --sidebar-border: oklch(1 0 0 / 7%);
   --sidebar-ring: oklch(0.68 calc(0.16 * var(--brand-chroma)) var(--brand-hue));
   --chart-done: #009966;
@@ -190,7 +196,7 @@
 }
 
 @theme inline {
-  --font-sans: -apple-system, BlinkMacSystemFont, 'Inter Variable', system-ui, sans-serif;
+  --font-sans: 'Inter Variable', -apple-system, BlinkMacSystemFont, system-ui, sans-serif;
   --font-mono: ui-monospace, 'SF Mono', Menlo, monospace;
 
   --color-background: var(--background);
@@ -209,6 +215,7 @@
   --color-accent-foreground: var(--accent-foreground);
   --color-border: var(--border);
   --color-input: var(--input);
+  --color-control-edge: var(--control-edge);
   --color-ring: var(--ring);
   --color-link: var(--link);
   --color-destructive: var(--destructive);
@@ -253,6 +260,18 @@
   --text-3xs--line-height: 0.875rem;
 
   --ease-drawer: cubic-bezier(0.32, 0.72, 0, 1);
+}
+
+/*
+ * Motion, one scale: `duration-(--motion-fast)` for a control's own feedback (a press, a hover, a
+ * chevron that turns), `--motion-base` for what opens in place (a menu, a popover, a dialog, a
+ * section that folds), and the drawer's pair for a sheet, which slides in slower than it leaves.
+ */
+:root {
+  --motion-fast: 150ms;
+  --motion-base: 200ms;
+  --motion-drawer-in: 400ms;
+  --motion-drawer-out: 300ms;
 }
 
 @layer base {
@@ -345,9 +364,10 @@
   color: oklch(0.82 0.085 var(--mono-h, var(--brand-hue)));
 }
 
-/* The phone's shape (#188). `viewport-fit=cover` draws under the notch and the home indicator, so
-   the shell pads by the safe areas (0 in a browser tab). `--kb` is the on-screen keyboard's height
-   (`lib/keyboard-inset.ts`): composers and sheets keep clear of it. */
+/* The phone's shape. `viewport-fit=cover` draws under the notch and the home indicator, so the
+   shell pads by the safe areas (0 in a browser tab). `--kb` is the on-screen keyboard's height, kept
+   by `installKeyboardInset()` (`@memento/ui`, lib/keyboard-inset.ts; 0 without it): composers and
+   sheets keep clear of it. */
 :root {
   --kb: 0px;
 }
@@ -362,6 +382,13 @@
 }
 @utility pr-safe {
   padding-right: env(safe-area-inset-right);
+}
+/* Clear of a phone's TabBar (56px and the home indicator); nothing from `md` up, where there is none. */
+@utility pb-tabbar {
+  padding-bottom: calc(3.5rem + env(safe-area-inset-bottom));
+  @media (min-width: 48rem) {
+    padding-bottom: 0;
+  }
 }
 /* Under the keyboard and the home indicator: the bottom of a scrolling sheet. */
 @utility pb-keyboard {

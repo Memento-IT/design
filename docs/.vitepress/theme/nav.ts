@@ -16,13 +16,17 @@ export interface NavSection {
 
 /** Every component folder in src/components/, in the order of the menu. */
 export const COMPONENTS: NavLink[] = [
+    ["Accordion", "accordion"],
     ["Alert", "alert"],
     ["Alert dialog", "alert-dialog"],
+    ["Avatar", "avatar"],
     ["Badge", "badge"],
     ["Breadcrumb", "breadcrumb"],
     ["Button", "button"],
     ["Callout", "callout"],
+    ["Card", "card"],
     ["Checkbox", "checkbox"],
+    ["Collapsible", "collapsible"],
     ["Combobox", "combobox"],
     ["Command", "command"],
     ["Confirm", "confirm"],
@@ -30,6 +34,8 @@ export const COMPONENTS: NavLink[] = [
     ["Dialog", "dialog"],
     ["Dropdown menu", "dropdown-menu"],
     ["Empty", "empty"],
+    ["Error state", "error-state"],
+    ["Field", "field"],
     ["File upload", "file-upload"],
     ["Input", "input"],
     ["Kbd", "kbd"],
@@ -40,16 +46,26 @@ export const COMPONENTS: NavLink[] = [
     ["Multi-select", "multi-select"],
     ["Native select", "native-select"],
     ["Number input", "number-input"],
+    ["Page header", "page-header"],
+    ["Pagination", "pagination"],
     ["Password input", "password-input"],
     ["Popover", "popover"],
+    ["Progress", "progress"],
     ["Property list", "property-list"],
+    ["Radio group", "radio-group"],
+    ["Responsive dialog", "responsive-dialog"],
+    ["Search input", "search-input"],
     ["Segmented control", "segmented-control"],
     ["Select", "select"],
     ["Sheet", "sheet"],
+    ["Sidebar", "sidebar"],
     ["Skeleton", "skeleton"],
     ["Sonner (toasts)", "sonner"],
+    ["Spinner", "spinner"],
+    ["Stat", "stat"],
     ["Status dot", "status-dot"],
     ["Switch", "switch"],
+    ["Tab bar", "tab-bar"],
     ["Table", "table"],
     ["Tabs", "tabs"],
     ["Textarea", "textarea"],
@@ -79,13 +95,18 @@ export const NAV: NavSection[] = [
             { label: "Theme", link: "/foundations/theme.html" },
             { label: "Tokens", link: "/foundations/tokens.html" },
             { label: "Stacking", link: "/foundations/stacking.html" },
-            { label: "Light and dark", link: "/foundations/light-and-dark.html" }
+            { label: "Light and dark", link: "/foundations/light-and-dark.html" },
+            { label: "Words", link: "/foundations/words.html" }
         ]
     },
     {
         label: "Patterns",
         icon: LayoutTemplate,
-        items: [{ label: "Page layout", link: "/patterns/layout.html" }]
+        items: [
+            { label: "Page layout", link: "/patterns/layout.html" },
+            { label: "A settings form", link: "/patterns/settings-form.html" },
+            { label: "Loading and errors", link: "/patterns/loading-and-errors.html" }
+        ]
     },
     { label: "Components", icon: Boxes, items: [{ label: "Overview", link: "/components/index.html" }, ...COMPONENTS] }
 ];

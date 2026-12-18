@@ -31,6 +31,8 @@ useMutationObserver(document.documentElement, read, { attributes: true, attribut
 // The light primary at the kit's tuned lightness (0.485), its chroma scaled as the others are.
 const vars = computed(() => ({
     "--brand-hue": String(hue.value),
+    // Set here too: on :root it follows --brand-hue, but a subtree inherits the root's value.
+    "--neutral-hue": String(hue.value),
     "--brand-chroma": String(chroma.value),
     "--brand-primary": `oklch(0.485 ${(0.164 * chroma.value / 0.76).toFixed(3)} ${hue.value})`
 }));
