@@ -51,7 +51,7 @@ import { Empty, EmptyContent, EmptyDescription, EmptyHeader, EmptyMedia, EmptyTi
 | `Empty` | `class` | The centred column. Dashed edge only with `border`; less padding with `p-6 md:p-6`. |
 | `EmptyHeader` | `class` | Holds the media, the title and the description. |
 | `EmptyMedia` | `variant`: `default` · `icon` | An image, or an icon on a grey tile (`icon`). |
-| `EmptyTitle` | `class` | The title (a `<div>`, 18 px). |
+| `EmptyTitle` | `as`, `class` | The title, 18 px: an `h2` by default, as it stands in for the content; `as="h3"` inside a section. |
 | `EmptyDescription` | `class` | The sentence; links in it are underlined. |
 | `EmptyContent` | `class` | The action under it. |
 

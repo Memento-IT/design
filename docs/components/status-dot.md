@@ -59,7 +59,7 @@ import { StatusDot, STATUSES, type Status } from "@memento/ui/status-dot";
 | Prop | Type | What it does |
 | --- | --- | --- |
 | `status` | `running` · `waiting` · `queued` · `done` · `failed` · `blocked` · `idle` | The state. Required. |
-| `label` | `string` | Its accessible name; default the English word («Running»). |
+| `label` | `string` | Its accessible name; by default the app's locale (`memento.status.running` …, see [Words](../foundations/words.html)), else the English word («Running»). |
 | `decorative` | `boolean` | Hidden from screen readers: use it when the word is beside the mark, so the state is not heard twice. |
 | `still` | `boolean` | `running` as a half-filled ring instead of a spinner. |
 | `class` | | Merged last. |

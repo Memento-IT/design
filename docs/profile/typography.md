@@ -47,9 +47,9 @@ page, the title; everything else is a step or two from the body.
 
 ::: details For developers
 
-The kit's stack is `-apple-system, BlinkMacSystemFont, 'Inter Variable', system-ui, sans-serif`
-(`--font-sans` in `src/styles/theme.css`): on Apple devices the apps use the system's face, Inter
-everywhere else. Inter ships in the package (`fonts/inter-latin-wght-normal.woff2`, Latin, every
+The kit's stack is `'Inter Variable', -apple-system, BlinkMacSystemFont, system-ui, sans-serif`
+(`--font-sans` in `src/styles/theme.css`): Inter on every device, the system's face only if the
+font file cannot load. Inter ships in the package (`fonts/inter-latin-wght-normal.woff2`, Latin, every
 weight from 100 to 900, with its licence) and `theme.css` declares it, so an app loads nothing
 else. `--font-mono` is the system's monospace; `code`, `kbd`, `.font-mono` get tabular figures.
 

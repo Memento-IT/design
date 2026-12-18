@@ -46,11 +46,12 @@ export default defineLoader({
         const theme = block(css, /^@theme inline \{/m);
         const brand = root.find(b => b.has("--brand-hue")) ?? new Map<string, string>();
         const stacking = root.find(b => b.has("--z-bar")) ?? new Map<string, string>();
+        const motion = root.find(b => b.has("--motion-fast")) ?? new Map<string, string>();
         return {
             colours: [...light].filter(([name]) => name !== "color-scheme").map(([name, value]) => ({ name, light: value, dark: dark.get(name) })),
             brand: [...brand].map(([name, value]) => ({ name, light: value })),
             stacking: [...stacking].map(([name, value]) => ({ name, light: value })),
-            theme: [...theme].filter(([name]) => !name.startsWith("--color-")).map(([name, value]) => ({ name, light: value }))
+            theme: [...theme, ...motion].filter(([name]) => !name.startsWith("--color-")).map(([name, value]) => ({ name, light: value }))
         };
     }
 });

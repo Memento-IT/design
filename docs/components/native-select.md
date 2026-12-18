@@ -53,6 +53,8 @@ import { NativeSelect } from "@memento/ui/native-select";
 | Prop | Type | What it does |
 | --- | --- | --- |
 | `v-model` | `string \| number \| null` | The picked `<option>`'s value. |
+| `invalid` | `boolean` | Sets `aria-invalid`, which draws the red edge. |
+| `size` | `sm` · `default` | 28 or 32 px tall; 44 px on a touch screen. |
 | `class` | | On the wrapper (its width: `w-fit` by default). |
 
 The default slot holds the `<option>`s (and `<optgroup>`s). Every other attribute (`id`, `name`,

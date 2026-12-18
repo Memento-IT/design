@@ -79,7 +79,8 @@ export const NAV: NavSection[] = [
             { label: "Theme", link: "/foundations/theme.html" },
             { label: "Tokens", link: "/foundations/tokens.html" },
             { label: "Stacking", link: "/foundations/stacking.html" },
-            { label: "Light and dark", link: "/foundations/light-and-dark.html" }
+            { label: "Light and dark", link: "/foundations/light-and-dark.html" },
+            { label: "Words", link: "/foundations/words.html" }
         ]
     },
     {

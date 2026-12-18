@@ -70,8 +70,8 @@ and sets `loading` meanwhile. Full width as a drop zone; the button is inline.
 | `max-file-size` | `number` | Bytes. A larger file is refused (`size`). |
 | `loading` | `boolean` | The app is sending: a spinner, `aria-busy`, no second pick. |
 | `disabled` | `boolean` | No pick. The zone keeps its focus (`aria-disabled`); the button is disabled. |
-| `label` | `string` | The button's words. Default «Choose a file». |
-| `title` / `hint` | `string` | The zone's two lines, its accessible name (slots `#title`, `#hint`; `#icon` replaces the upload icon). |
+| `label` | `string` | The button's words; by default the locale's `memento.fileUpload.choose`, else «Choose a file». |
+| `title` / `hint` | `string` | The zone's two lines (`title` by default the locale's `memento.fileUpload.drop`, else «Drop a file here, or choose one»), its accessible name (slots `#title`, `#hint`; `#icon` replaces the upload icon). |
 | `error` | `string` | The red line under it (slot `#error`); it describes the control and marks it invalid. |
 | `invalid` | `boolean` | `aria-invalid` without a line. |
 | `size` | `"sm"` · `"default"` | The button's size. |
