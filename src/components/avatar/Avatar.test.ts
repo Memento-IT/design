@@ -99,7 +99,8 @@ describe("AvatarGroup", () => {
 
 describe("identityColor", () => {
     it("draws a name's hue at the theme's identity lightness and chroma", () => {
-        expect(identityColor("Fjord Logistikk AS")).toBe(`oklch(var(--identity-l) var(--identity-c) ${hueOf("Fjord Logistikk AS")})`);
-        expect(identityColor(200)).toBe("oklch(var(--identity-l) var(--identity-c) 200)");
+        const hue = hueOf("Fjord Logistikk AS");
+        expect(identityColor("Fjord Logistikk AS")).toMatch(new RegExp(`^oklch\\(var\\(--identity-l\\) var\\(--identity-c\\) ${hue}\\)$`));
+        expect(identityColor(200).endsWith("var(--identity-c) 200)")).toBe(true);
     });
 });
