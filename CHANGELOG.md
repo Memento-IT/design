@@ -1,6 +1,6 @@
 # Changelog
 
-## 0.3.1 (unreleased)
+## 0.3.1 (2026-12-18)
 
 What TIM's move onto the kit asked of it next:
 

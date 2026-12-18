@@ -13,7 +13,7 @@ Memento IT's design system:
 A git dependency pinned to a tag; the package ships source, the app compiles it.
 
 ```sh
-pnpm add github:Memento-IT/design#v0.3.0
+pnpm add github:Memento-IT/design#v0.3.1
 pnpm add openvue tailwindcss tw-animate-css vue
 ```
 
