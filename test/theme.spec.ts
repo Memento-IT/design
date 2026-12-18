@@ -44,6 +44,26 @@ describe("theme.css", () => {
         expect(outside).toEqual([]);
         expect(lowest).toBeGreaterThanOrEqual(4.5);
     });
+
+    // identityColor(): a solid mark at --identity-l / --identity-c, any hue: 3:1 on the card
+    // (WCAG 1.4.11, a graphic with no text), inside sRGB.
+    it.each([["light", ":root,\n.light {", [1, 0, 0]], ["dark", ".dark {", [0.21, 0.007, 256]]] as const)("keeps an identity mark 3:1 on the card at every hue, in sRGB (%s)", (_, selector, card) => {
+        const block = css.slice(css.indexOf(selector), css.indexOf("\n}", css.indexOf(selector)));
+        const l = Number(/--identity-l: ([\d.]+);/.exec(block)?.[1]);
+        const c = Number(/--identity-c: ([\d.]+);/.exec(block)?.[1]);
+        expect(l).toBeGreaterThan(0);
+        const ground = luminance(linearSrgb(card[0], card[1], card[2]));
+        const outside: number[] = [];
+        let lowest = Infinity;
+        for (let hue = 0; hue < 360; hue++) {
+            const mark = linearSrgb(l, c, hue);
+            if (mark.some(channel => channel < -1e-4 || channel > 1 + 1e-4)) outside.push(hue);
+            const [hi, lo] = [luminance(mark), ground].sort((x, y) => y - x) as [number, number];
+            lowest = Math.min(lowest, (hi + 0.05) / (lo + 0.05));
+        }
+        expect(outside).toEqual([]);
+        expect(lowest).toBeGreaterThanOrEqual(3);
+    });
 });
 
 /** OKLCH to linear-light sRGB (Björn Ottosson's OKLab matrices). */

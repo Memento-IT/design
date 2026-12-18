@@ -20,3 +20,14 @@ export function initialsOf (name: string): string {
     const last = words.length > 1 ? [...words[words.length - 1]!][0]! : "";
     return (first + last).toLocaleUpperCase();
 }
+
+/**
+ * A thing's or a person's identity as a solid colour, for a mark with no text on it (a project's
+ * dot in a table, a bar in a chart, a chip's dot): its hue (`hueOf`, or a number) at the theme's
+ * `--identity-l` and `--identity-c` (theme.css), at least 3:1 on the card at every hue in both
+ * themes. The same hue as its Avatar's or Monogram's tint, so a thing keeps one colour.
+ */
+export function identityColor (key: string | number): string {
+    const hue = typeof key === "number" ? key : hueOf(key);
+    return `oklch(var(--identity-l) var(--identity-c) ${hue})`;
+}

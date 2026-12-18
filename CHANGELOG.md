@@ -10,6 +10,9 @@ What TIM's move onto the kit asked of it next:
   word AA on it in both themes).
 - `Progress` `tone`: `warning` (orange) or `destructive` (red) for a bar that asks something of
   the reader or has gone past its end (a budget).
+- `identityColor(name)` (`@memento/ui/avatar`): a thing's identity as a solid colour for a mark
+  with no text (a dot, a bar), its `hueOf` hue at the theme's `--identity-l` / `--identity-c`, 3:1
+  on the card at every hue in both themes.
 - `EmptyTitle` takes a compact `Empty`'s size from the Empty itself, merged with its own classes:
   a caller's size now wins (the old selector outranked it).
 
