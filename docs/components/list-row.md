@@ -13,8 +13,9 @@ import ListRowSlots from "./demos/ListRowSlots.vue";
 </Demo>
 
 A list is rows, not cards: a soft hairline between them, no box around the list. Each row leads
-with a mark (initials or an icon), then the name and one line of detail, then the time and the
-status at the right, where they line up from row to row. The whole row is the link.
+with a [monogram](./monogram.html) (the thing's logo, or its initials on a colour of its own) or an
+icon, then the name and one line of detail, then the time and the status at the right, where they
+line up from row to row. The whole row is the link.
 
 **When to use**
 
@@ -56,8 +57,9 @@ import { ListRow } from "@memento/ui/list-row";
 | --- | --- | --- |
 | `title` | `string` | The row's name (or the default slot). |
 | `meta` | `string` | One grey line under it (or `#meta`). |
-| `monogram` | `string` | Initials in the leading square; the first two letters, upper case. |
-| `hue` | `number` | Leans the monogram's grey towards a hue (0–360), barely: tells items apart without a colour meaning anything (`.monogram` in theme.css). |
+| `monogram` | `string` | Initials in the leading [Monogram](./monogram.html); the first two letters, upper case. |
+| `monogram-src` | `string` | An image URL, the thing's logo, in the square instead of the initials; the initials if it fails to load. |
+| `hue` | `number` | Tints the monogram (0–360, `.monogram` in theme.css): a soft colour of the thing's own, never a status. Grey without it. |
 | `time` | `string` | Right-hand, mono, tabular. |
 | `status` | `Status` | A [Status dot](./status-dot.html) at the end. |
 | `as` | `string \| Component` | `div` by default; `a`, `button` or a component (`RouterLink`) makes the row interactive (hover, focus). |
@@ -67,7 +69,7 @@ import { ListRow } from "@memento/ui/list-row";
 | Slot | What goes in it |
 | --- | --- |
 | default | The title. |
-| `leading` | An icon instead of the monogram, in the 28 px square. |
+| `leading` | An icon instead of the initials, in the 28 px square. |
 | `meta` | The line under the title. |
 | `extra` | A line under the meta, for what is not the row's state. |
 | `trailing` | Before the time and status: the row's one action. |

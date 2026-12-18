@@ -1,15 +1,16 @@
 <script setup lang="ts">
 import type { Component, HTMLAttributes } from "vue";
 import { computed } from "vue";
+import { Monogram } from "../monogram";
 import { StatusDot, type Status } from "../status-dot";
 import { cn } from "../../lib/utils";
 import { Slot } from "../../lib/slot";
 
 /**
  * One row of a list, the way T3 Code draws them: no card, rows separated by space. A leading
- * monogram (from `monogram`, e.g. a repo's initials) or the `leading` slot (an icon), the title,
- * one meta line under it, and on the right the time (mono) and the status. `hue` tints the
- * monogram (`.monogram` in theme.css; any hue 0–360, e.g. one derived from a repo's name). Give it `as="a"` /
+ * `Monogram`: the thing's icon (`monogramSrc`), else its initials (`monogram`, e.g. a repo's) on
+ * the tint of `hue`, or the `leading` slot (an icon of its kind) in their place; then the title,
+ * one meta line under it, and on the right the time (mono) and the status. Give it `as="a"` /
  * `:as="RouterLink"` to make the whole row the link (`as-child` lends the row's look to the one
  * element in its slot instead).
  */
@@ -20,6 +21,7 @@ const props = withDefaults(
         title?: string
         meta?: string
         monogram?: string
+        monogramSrc?: string
         hue?: number
         time?: string
         status?: Status
@@ -27,7 +29,6 @@ const props = withDefaults(
     }>(),
     { as: "div" },
 );
-const initials = computed(() => (props.monogram ?? "").slice(0, 2).toUpperCase());
 // A component (`:as="RouterLink"`) is a link too: only a plain element tag can be inert.
 const interactive = computed(() => props.as === "a" || props.as === "button" || typeof props.as !== "string" || props.asChild);
 const rowClass = computed(() =>
@@ -54,15 +55,19 @@ const rowClass = computed(() =>
     :class="rowClass"
     data-slot="list-row"
   >
-    <span
-      v-if="$slots.leading || monogram"
-      aria-hidden="true"
-      class="inline-flex size-7 shrink-0 items-center justify-center rounded-md text-2xs font-semibold"
-      :class="hue === undefined ? 'bg-secondary text-muted-foreground' : 'monogram'"
-      :style="hue === undefined ? undefined : { '--mono-h': hue }"
+    <Monogram
+      v-if="$slots.leading || monogram || monogramSrc"
+      :hue="hue"
+      :src="monogramSrc"
+      :text="monogram ?? ''"
     >
-      <slot name="leading">{{ initials }}</slot>
-    </span>
+      <template
+        v-if="$slots.leading"
+        #default
+      >
+        <slot name="leading" />
+      </template>
+    </Monogram>
     <span class="min-w-0 flex-1">
       <span class="block truncate text-sm font-medium"><slot>{{ title }}</slot></span>
       <span
