@@ -91,4 +91,13 @@ hue, in light and dark. Never white letters on a strong colour.
 
 <<< ./demos/AvatarGroupWatchers.vue
 
+
+`identityColor(name)` gives the same identity as a solid colour, for a mark with no text: a
+project's dot in a table, a chip's dot, a bar. Its hue is `hueOf(name)`, at the theme's
+`--identity-l` and `--identity-c`, 3:1 on the card at every hue in both themes:
+
+```vue
+<span class="size-2 rounded-full" :style="{ backgroundColor: identityColor(project.id) }" />
+```
+
 :::

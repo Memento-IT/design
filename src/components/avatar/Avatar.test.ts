@@ -1,7 +1,7 @@
 import { mount } from "@vue/test-utils";
 import { h } from "vue";
 import { describe, expect, it } from "vitest";
-import { Avatar, AvatarGroup, hueOf, initialsOf } from ".";
+import { Avatar, AvatarGroup, hueOf, identityColor, initialsOf } from ".";
 
 describe("initialsOf", () => {
     it("takes the first letter of the first and the last word, upper case", () => {
@@ -94,5 +94,13 @@ describe("AvatarGroup", () => {
         expect(named.attributes("role")).toBe("img");
         expect(named.attributes("aria-label")).toBe("Ingrid Berg, Ola Dahl, Kari Nilsen and 2 more");
         expect(named.find("[data-slot=avatar-more]").attributes("aria-label")).toBeUndefined();
+    });
+});
+
+describe("identityColor", () => {
+    it("draws a name's hue at the theme's identity lightness and chroma", () => {
+        const hue = hueOf("Fjord Logistikk AS");
+        expect(identityColor("Fjord Logistikk AS")).toMatch(new RegExp(`^oklch\\(var\\(--identity-l\\) var\\(--identity-c\\) ${hue}\\)$`));
+        expect(identityColor(200).endsWith("var(--identity-c) 200)")).toBe(true);
     });
 });

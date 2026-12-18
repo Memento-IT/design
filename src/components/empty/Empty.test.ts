@@ -39,3 +39,13 @@ describe("Empty", () => {
         expect(w.find("[data-slot=empty-content] button").text()).toBe("Add a server");
     });
 });
+
+describe("Empty's size", () => {
+    it("makes a compact title a step smaller, and a caller's size still wins", () => {
+        const title = (cls?: string) => mount(Empty, { props: { size: "sm" }, slots: { default: () => h(EmptyTitle, { class: cls }, () => "Nothing") } }).find("[data-slot=empty-title]");
+        expect(title().classes()).toContain("text-base");
+        expect(title().classes()).not.toContain("text-lg");
+        expect(title("text-sm").classes()).toEqual(expect.arrayContaining(["text-sm"]));
+        expect(title("text-sm").classes()).not.toContain("text-base");
+    });
+});

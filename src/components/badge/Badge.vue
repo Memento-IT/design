@@ -4,7 +4,7 @@ import type { BadgeVariants } from ".";
 import OvTag from "openvue/tag";
 import { cn } from "../../lib/utils";
 import { Slot } from "../../lib/slot";
-import { badgeVariants } from ".";
+import { badgeSoftVariants, badgeVariants } from ".";
 
 const props = defineProps<{
     variant?: BadgeVariants["variant"]
@@ -13,7 +13,11 @@ const props = defineProps<{
     as?: string | Component
     /** Lend the look to the one child instead. */
     asChild?: boolean
+    /** A tinted pill with a dot in the variant's colour (`badgeSoftVariants`), not a word. */
+    soft?: boolean
 }>();
+
+const classes = () => cn(props.soft ? badgeSoftVariants({ variant: props.variant }) : badgeVariants({ variant: props.variant }), props.class);
 
 // OpenVue's Tag, unstyled: one `<span>`, our classes on it, our slot as its content.
 </script>
@@ -21,7 +25,7 @@ const props = defineProps<{
 <template>
   <Slot
     v-if="asChild"
-    :class="cn(badgeVariants({ variant }), props.class)"
+    :class="classes()"
     data-slot="badge"
   >
     <slot />
@@ -29,9 +33,16 @@ const props = defineProps<{
   <OvTag
     v-else
     data-slot="badge"
-    :pt="{ root: { class: cn(badgeVariants({ variant }), props.class) } }"
+    :data-soft="soft || undefined"
+    :pt="{ root: { class: classes() } }"
     unstyled
   >
+    <span
+      v-if="soft"
+      aria-hidden="true"
+      class="size-1.5 shrink-0 rounded-full bg-current opacity-60"
+      data-slot="badge-dot"
+    />
     <slot />
   </OvTag>
 </template>

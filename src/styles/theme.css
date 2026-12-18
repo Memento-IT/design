@@ -130,6 +130,17 @@
   --on-warning: oklch(0.145 0 0);
   --info: oklch(0.58 calc(0.2 * var(--brand-chroma)) var(--brand-hue));
   --info-foreground: oklch(0.48 calc(0.2 * var(--brand-chroma)) var(--brand-hue));
+  /* A status's soft ground (a soft Badge): its colour at 14% on the card, its `-foreground` word
+     on it at least 4.7:1 in light, 6.2:1 in dark. For an app that tints its statuses; the kit's
+     own rule is the word in colour, without a ground. */
+  --success-soft: color-mix(in oklab, var(--success) 14%, var(--card));
+  --warning-soft: color-mix(in oklab, var(--warning) 14%, var(--card));
+  --info-soft: color-mix(in oklab, var(--info) 14%, var(--card));
+  --destructive-soft: color-mix(in oklab, var(--destructive) 14%, var(--card));
+  /* A thing's identity as a solid mark (`identityColor()`, @memento/ui/avatar): this lightness and
+     chroma at its hue, 3:1 on the card at every hue and inside sRGB (test/theme.spec.ts). */
+  --identity-l: 0.6;
+  --identity-c: 0.1;
   --sidebar: oklch(0.967 0.004 var(--neutral-hue));
   --sidebar-foreground: oklch(0.22 0.012 var(--neutral-hue));
   --sidebar-primary: var(--brand-primary);
@@ -179,6 +190,12 @@
   --warning-foreground: oklch(0.8 0.13 58);
   --info: oklch(0.66 calc(0.17 * var(--brand-chroma)) var(--brand-hue));
   --info-foreground: oklch(0.76 calc(0.12 * var(--brand-chroma)) var(--brand-hue));
+  --success-soft: color-mix(in oklab, var(--success) 14%, var(--card));
+  --warning-soft: color-mix(in oklab, var(--warning) 14%, var(--card));
+  --info-soft: color-mix(in oklab, var(--info) 14%, var(--card));
+  --destructive-soft: color-mix(in oklab, var(--destructive) 14%, var(--card));
+  --identity-l: 0.68;
+  --identity-c: 0.1;
   --sidebar: oklch(0.155 0.005 var(--neutral-hue));
   --sidebar-foreground: oklch(0.94 0.004 var(--neutral-hue));
   --sidebar-primary: oklch(0.56 calc(0.21 * var(--brand-chroma)) var(--brand-hue));
@@ -230,6 +247,10 @@
   --color-on-warning: var(--on-warning);
   --color-info: var(--info);
   --color-info-foreground: var(--info-foreground);
+  --color-success-soft: var(--success-soft);
+  --color-warning-soft: var(--warning-soft);
+  --color-info-soft: var(--info-soft);
+  --color-destructive-soft: var(--destructive-soft);
   --color-sidebar: var(--sidebar);
   --color-sidebar-foreground: var(--sidebar-foreground);
   --color-sidebar-primary: var(--sidebar-primary);

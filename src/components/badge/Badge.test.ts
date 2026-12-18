@@ -33,3 +33,13 @@ describe("Badge", () => {
         expect(w.find("span").exists()).toBe(false);
     });
 });
+
+describe("Badge's soft look", () => {
+    it("is a tinted pill with a dot in the variant's colour, the dot hidden from screen readers", () => {
+        const w = mount(Badge, { props: { variant: "success", soft: true }, slots: { default: () => "Approuvée" } });
+        expect(w.classes()).toEqual(expect.arrayContaining(["bg-success-soft", "text-success-foreground", "rounded-full"]));
+        expect(w.find("[data-slot=badge-dot]").attributes("aria-hidden")).toBe("true");
+        expect(w.text()).toBe("Approuvée");
+        expect(mount(Badge, { props: { variant: "success" }, slots: { default: () => "Done" } }).find("[data-slot=badge-dot]").exists()).toBe(false);
+    });
+});

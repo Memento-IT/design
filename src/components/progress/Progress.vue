@@ -23,11 +23,18 @@ const props = withDefaults(
         valueText?: string
         showValue?: boolean
         size?: "sm" | "default"
+        /**
+         * The fill's colour: blue by default (under way); `warning` (orange) when the bar asks
+         * something of the reader (a budget nearly spent), `destructive` (red) when it is over (a
+         * budget overrun). The words beside it say it too.
+         */
+        tone?: "default" | "warning" | "destructive"
         class?: HTMLAttributes["class"]
     }>(),
-    { value: undefined, max: 100, label: undefined, valueText: undefined, showValue: false, size: "default", class: undefined },
+    { value: undefined, max: 100, label: undefined, valueText: undefined, showValue: false, size: "default", tone: "default", class: undefined },
 );
 
+const FILL = { default: "bg-primary", warning: "bg-warning", destructive: "bg-destructive" } as const;
 const name = useLocaleWord(() => props.label, "memento.progress", "Progress");
 const determinate = computed(() => props.value !== undefined && props.value !== null);
 const clamped = computed(() => Math.min(Math.max(props.value ?? 0, 0), props.max));
@@ -54,13 +61,16 @@ const percent = computed(() => (props.max > 0 ? Math.round((clamped.value / prop
     >
       <div
         v-if="determinate"
-        class="h-full rounded-full bg-primary transition-[width] duration-(--motion-base) ease-out"
+        class="h-full rounded-full transition-[width] duration-(--motion-base) ease-out"
+        :class="FILL[tone]"
         data-slot="progress-fill"
+        :data-tone="tone"
         :style="{ width: `${percent}%` }"
       />
       <div
         v-else
-        class="memento-progress-slide absolute inset-y-0 left-0 w-1/3 rounded-full bg-primary"
+        class="memento-progress-slide absolute inset-y-0 left-0 w-1/3 rounded-full"
+        :class="FILL[tone]"
         data-keep-motion
         data-slot="progress-fill"
       />
