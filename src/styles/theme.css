@@ -383,6 +383,13 @@
 @utility pr-safe {
   padding-right: env(safe-area-inset-right);
 }
+/* Clear of a phone's TabBar (56px and the home indicator); nothing from `md` up, where there is none. */
+@utility pb-tabbar {
+  padding-bottom: calc(3.5rem + env(safe-area-inset-bottom));
+  @media (min-width: 48rem) {
+    padding-bottom: 0;
+  }
+}
 /* Under the keyboard and the home indicator: the bottom of a scrolling sheet. */
 @utility pb-keyboard {
   padding-bottom: calc(env(safe-area-inset-bottom) + var(--kb));
