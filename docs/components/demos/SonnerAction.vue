@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { toast } from "vue-sonner";
+import { toast } from "@memento/ui/sonner";
 
 import { Button } from "@memento/ui/button";
 

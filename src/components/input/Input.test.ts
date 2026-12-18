@@ -1,5 +1,6 @@
 import { mount } from "@vue/test-utils";
 import { describe, expect, it } from "vitest";
+import { h } from "vue";
 import { Input } from ".";
 import { Textarea } from "../textarea";
 
@@ -17,4 +18,27 @@ describe("Input and Textarea", () => {
             expect(field.getAttribute("aria-invalid")).toBe("true");
         });
     }
+});
+
+describe("Input's leading mark", () => {
+    it("draws the mark at the start, decorative, and keeps every attribute on the input", () => {
+        const w = mount(Input, {
+            attrs: { "id": "login-user", "aria-describedby": "login-user-error", "autocomplete": "username" },
+            slots: { leading: () => h("svg", { "data-test": "mark" }) },
+        });
+        expect(w.find("[data-slot=input-group]").exists()).toBe(true);
+        expect(w.find("[data-slot=input-leading]").attributes("aria-hidden")).toBe("true");
+        const input = w.find("input");
+        expect(input.attributes("id")).toBe("login-user");
+        expect(input.attributes("aria-describedby")).toBe("login-user-error");
+        expect(input.attributes("autocomplete")).toBe("username");
+        expect(input.classes()).toContain("pl-9");
+        expect(w.find("[data-slot=input-group]").attributes("id")).toBeUndefined();
+    });
+
+    it("is the input alone without one, its attributes on it", () => {
+        const w = mount(Input, { attrs: { id: "plain" } });
+        expect(w.element.tagName).toBe("INPUT");
+        expect(w.attributes("id")).toBe("plain");
+    });
 });

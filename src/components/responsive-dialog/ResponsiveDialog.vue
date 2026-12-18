@@ -15,6 +15,11 @@
 // content (a picker, a step) instead of opening a dialog from a dialog: one surface, one size, one
 // way out. The header gets a back button; the footer waits for the content. The content stays
 // mounted under the panel (`v-show`), so what was typed in it survives the trip.
+//
+// The desktop's surface takes one width from a scale (`size`), never a length: creating and editing
+// one thing then share it. A panel that must be answered (`dismissable` false) has no ✕, and
+// Escape, the backdrop and a drag down do nothing; the phone's back button is still taken, so the
+// app does not go back under it. Only the app's own `close` or `open` ends it.
 import type { HTMLAttributes } from "vue";
 import { useMediaQuery } from "@vueuse/core";
 import { ArrowLeft, X } from "lucide-vue-next";
@@ -24,7 +29,7 @@ import { cn } from "../../lib/utils";
 import { buttonVariants } from "../button";
 import { Dialog, DialogClose, DialogContent, DialogDescription, DialogTitle } from "../dialog";
 import { SheetContent, SheetDescription, SheetTitle } from "../sheet";
-import { backTargets, RESPONSIVE_DIALOG_KEY, type ResponsiveDialogApi, type ResponsiveDialogFrame, type ResponsiveDialogVariant } from "./context";
+import { backTargets, RESPONSIVE_DIALOG_KEY, type ResponsiveDialogApi, type ResponsiveDialogFrame, type ResponsiveDialogSize, type ResponsiveDialogVariant } from "./context";
 
 const props = withDefaults(defineProps<{
     /** What the task is: the panel's name and its heading. */
@@ -42,6 +47,25 @@ const props = withDefaults(defineProps<{
      * the phone's back button): false (or a promise of false) keeps it open. For unsaved edits.
      */
     beforeClose?: () => boolean | Promise<boolean>
+    /**
+     * The desktop surface's width, the dialog's or the side sheet's, up to the window's (the phone's
+     * sheet is always the screen's width): `sm` 26rem (a short form, filters, a confirmation, a
+     * picker), `md` 32rem (a working panel), `lg` 42rem (columns, a long editor), `xl` 56rem (a
+     * document beside its form).
+     */
+    size?: ResponsiveDialogSize
+    /**
+     * Whether the reader may close it themselves. False: no ✕, Escape, the backdrop and a drag down
+     * do nothing (the phone's handle is hidden), and the phone's back button is taken without
+     * closing. The footer's `close` and `v-model:open` still close it.
+     */
+    dismissable?: boolean
+    /**
+     * Where the focus goes when it closes, instead of what had it when it opened: the opener is
+     * gone (a row deleted from the panel) or unknown. Only when the focus has nowhere better to be
+     * (still in the panel, or nowhere); nothing returned: what opened it, as without.
+     */
+    returnFocus?: () => HTMLElement | null | undefined
     /** The ✕'s name; by default the app's OpenVue locale (`aria.close`), else "Close". */
     closeLabel?: string
     /** The back button's name, over a pushed panel; by default `memento.back`, else "Back". */
@@ -55,7 +79,10 @@ const props = withDefaults(defineProps<{
     desktop: "dialog",
     side: "right",
     breakpoint: 768,
+    size: "md",
+    dismissable: true,
     beforeClose: undefined,
+    returnFocus: undefined,
     closeLabel: undefined,
     backLabel: undefined,
     class: undefined,
@@ -173,7 +200,13 @@ const activeTitle = computed(() => top.value?.title ?? props.title);
 const activeDescription = computed(() => (top.value ? top.value.description : props.description));
 
 // ── The phone's back button ────────────────────────────────────────────────────────────────────
-const backTarget = { back: () => (frames.value.length ? pop() : void requestClose()) };
+// One that may not be dismissed still takes the press, and stays: the app must not go back under it.
+const backTarget = {
+    back: () => {
+        if (frames.value.length) pop();
+        else if (props.dismissable) void requestClose();
+    },
+};
 function release () {
     const i = backTargets.indexOf(backTarget);
     if (i >= 0) backTargets.splice(i, 1);
@@ -197,11 +230,33 @@ function onOpenAutoFocus (event: Event) {
     wanted.focus({ preventScroll: true });
 }
 
+// Closed: the focus goes to `returnFocus`'s element instead of the opener (the kit's is prevented),
+// when it is still in the page, and only from where the focus would be lost: the leaving panel, any
+// dialog, nowhere. Not away from what the closing action focused on purpose.
+function onCloseAutoFocus (event: Event) {
+    const target = props.returnFocus?.();
+    if (!target) return;
+    event.preventDefault();
+    if (!target.isConnected) return;
+    const now = document.activeElement;
+    const lost = !now || now === document.body || !now.isConnected || !!now.closest("[role=dialog], [role=alertdialog]");
+    if (lost) target.focus({ preventScroll: true });
+}
+
 // ── Drawing ────────────────────────────────────────────────────────────────────────────────────
 const Surface = computed(() => (isDialog.value ? DialogContent : SheetContent));
+// The desktop's width, on the scale (26, 32, 42, 56 rem), and never past the window less 1rem a side.
+const widths: Record<ResponsiveDialogSize, string> = { sm: "w-104", md: "w-128", lg: "w-168", xl: "w-224" };
+const width = computed(() => cn(widths[props.size], "max-w-[calc(100%-2rem)] sm:max-w-[calc(100%-2rem)]"));
+// Not dismissable: the phone's grab handle goes, as nothing is dragged away.
+const handle = computed(() => !props.dismissable && "[&>[data-slot=sheet-handle]]:hidden");
 const surfaceProps = computed(() => (isDialog.value
-    ? { showCloseButton: false, class: cn("flex max-h-[85dvh] flex-col gap-0 p-0", props.class) }
-    : { side: variant.value === "sheet" ? "bottom" : props.side, hideClose: true, class: cn("gap-0", props.class) }));
+    ? { showCloseButton: false, class: cn("flex max-h-[85dvh] flex-col gap-0 p-0", width.value, props.class) }
+    : {
+        side: variant.value === "sheet" ? "bottom" : props.side,
+        hideClose: true,
+        class: cn("gap-0", variant.value === "drawer" && width.value, handle.value, props.class),
+    }));
 
 const Title = computed(() => (isDialog.value ? DialogTitle : SheetTitle));
 const Description = computed(() => (isDialog.value ? DialogDescription : SheetDescription));
@@ -223,7 +278,10 @@ const headerButton = cn(
       :is="Surface"
       v-bind="surfaceProps"
       :close-label="closeText"
+      :data-size="size"
       :data-variant="variant"
+      :dismissable="dismissable"
+      @close-auto-focus="onCloseAutoFocus"
       @open-auto-focus="onOpenAutoFocus"
     >
       <div
@@ -276,6 +334,7 @@ const headerButton = cn(
           </div>
         </template>
         <DialogClose
+          v-if="dismissable"
           :class="cn(headerButton, '-mr-2')"
           data-slot="responsive-dialog-close"
         >

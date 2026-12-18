@@ -56,7 +56,17 @@ import { Input } from "@memento/ui/input";
 | `default-value` | `string \| number` | Where an unbound field starts. |
 | `invalid` | `boolean` | Sets `aria-invalid`, which draws the error state. |
 | `size` | `sm` · `default` | 28 or 32 px tall (a toolbar's filter is `sm`); 44 px on a touch screen. |
-| `class` | | Merged last, so it wins a conflict. |
+| `class` | | On the `<input>`, merged last, so it wins a conflict. |
+
+The `leading` slot puts a mark at the field's start (a person, a mail, a house), decorative: the
+label names the field. The input then sits in a box (`data-slot="input-group"`) and keeps every
+attribute (`id`, `aria-*`, `autocomplete`) and `class`.
+
+```vue
+<Input id="login-user" v-model="user" autocomplete="username">
+  <template #leading><User /></template>
+</Input>
+```
 
 Every other attribute (`id`, `type`, `placeholder`, `disabled`, `aria-*`, `min`, …) goes to the
 `<input>`. `aria-invalid="true"` draws the error state; tie the message to the field with
