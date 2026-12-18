@@ -1,12 +1,15 @@
 <script setup lang="ts">
 import type { HTMLAttributes } from "vue";
+import { computed, provide } from "vue";
 import { cn } from "../../lib/utils";
+import { EMPTY_SIZE } from "./context";
 
 /** `sm`: a compact empty state, for a card, a panel or a picker's list rather than a page. */
 const props = withDefaults(defineProps<{
     size?: "default" | "sm"
     class?: HTMLAttributes["class"]
 }>(), { size: "default" });
+provide(EMPTY_SIZE, computed(() => props.size));
 </script>
 
 <template>

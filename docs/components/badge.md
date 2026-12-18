@@ -6,6 +6,7 @@ description: A short word beside a name. Its colour follows the kit's rule; most
 <script setup>
 import BadgeVariants from "./demos/BadgeVariants.vue";
 import BadgeInRow from "./demos/BadgeInRow.vue";
+import BadgeSoft from "./demos/BadgeSoft.vue";
 </script>
 
 <Demo center>
@@ -44,6 +45,16 @@ waiting on you, red broken.
 In a row the state goes in a fixed-width column on the right, so the words line up from row to
 row.
 
+## Soft
+
+<Demo center>
+  <BadgeSoft />
+</Demo>
+
+A tinted pill with a dot, for an app whose lists are read by the colour of their states. Here
+green is done. Use it in such an app only, and the same way on every screen: the kit's own pages
+keep the word in its colour.
+
 ::: details For developers
 
 ```ts
@@ -53,6 +64,7 @@ import { Badge, badgeVariants } from "@memento/ui/badge";
 | Prop | Type | What it does |
 | --- | --- | --- |
 | `variant` | `default` · `outline` · `secondary` · `success` · `info` · `warning` · `destructive` | `default` is filled blue, `outline` a hairline box; the rest are coloured words. `success` is grey, as `secondary`. |
+| `soft` | `boolean` | The tinted pill with a dot: the variant's colour at 14% under its word (`--*-soft`, AA in both themes); `success` is green, `secondary` grey. `badgeSoftVariants({ variant })` gives its classes. |
 | `as-child` | `boolean` | Lends the look to the one child (a link). |
 | `as` | `string \| Component` | Accepted for old call sites; the badge is always a `<span>`. |
 | `class` | | Merged last. |
@@ -63,5 +75,7 @@ classes for another element. A badge's text is 11 px (`text-2xs`) with tabular f
 <<< ./demos/BadgeVariants.vue
 
 <<< ./demos/BadgeInRow.vue
+
+<<< ./demos/BadgeSoft.vue
 
 :::

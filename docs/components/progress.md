@@ -4,6 +4,7 @@ description: "A bar that fills as a task gets done, so the reader sees how far i
 ---
 
 <script setup>
+import ProgressTones from "./demos/ProgressTones.vue";
 import ProgressUpload from "./demos/ProgressUpload.vue";
 import ProgressStates from "./demos/ProgressStates.vue";
 </script>
@@ -43,6 +44,15 @@ sit beside it.
 When the task has started but its size is not known yet, a short segment slides along the track.
 The thin bar suits a row or a card.
 
+## When it asks something
+
+<Demo>
+  <ProgressTones />
+</Demo>
+
+Blue while it is under way. Orange when it asks something of the reader (a budget nearly spent),
+red when it has gone past its end (a budget overrun). The words beside it say so too.
+
 ## Progress, spinner or skeleton
 
 - **Progress**: a task you can count, so the reader sees how far it has got.
@@ -63,6 +73,7 @@ import { Progress } from "@memento/ui/progress";
 | `value-text` | `string` | What a screen reader says for the value: «3 of 12 folders». |
 | `show-value` | `boolean` | The percentage beside the bar, mono. Not while indeterminate. |
 | `size` | `sm` · `default` | 4 or 8px high. |
+| `tone` | `default` · `warning` · `destructive` | The fill: blue, orange, red. |
 | `class` | | On the row around the bar and the percentage. |
 
 A native `role="progressbar"` with `aria-valuenow`, `-valuemin` and `-valuemax` (none while

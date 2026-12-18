@@ -37,3 +37,13 @@ describe("Progress", () => {
         }
     });
 });
+
+describe("Progress's tone", () => {
+    it("fills in the tone's colour, blue by default", () => {
+        const fill = (tone?: "warning" | "destructive") => mount(Progress, { props: { value: 80, label: "Budget", ...(tone ? { tone } : {}) } }).find("[data-slot=progress-fill]");
+        expect(fill().classes()).toContain("bg-primary");
+        expect(fill("warning").classes()).toContain("bg-warning");
+        expect(fill("destructive").classes()).toContain("bg-destructive");
+        expect(fill("destructive").attributes("data-tone")).toBe("destructive");
+    });
+});

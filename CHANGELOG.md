@@ -1,5 +1,18 @@
 # Changelog
 
+## 0.3.1 (unreleased)
+
+What TIM's move onto the kit asked of it next:
+
+- `Badge` `soft`: a tinted pill with a dot in the variant's colour, for an app that tints its
+  statuses (TIM); `success` is green there. `badgeSoftVariants` is exported. New tokens
+  `--success-soft`, `--warning-soft`, `--info-soft`, `--destructive-soft` (14% on the card, the
+  word AA on it in both themes).
+- `Progress` `tone`: `warning` (orange) or `destructive` (red) for a bar that asks something of
+  the reader or has gone past its end (a budget).
+- `EmptyTitle` takes a compact `Empty`'s size from the Empty itself, merged with its own classes:
+  a caller's size now wins (the old selector outranked it).
+
 ## 0.3.0 (2026-12-18)
 
 What a full design audit found missing, and what TIM's move onto the kit needs.
