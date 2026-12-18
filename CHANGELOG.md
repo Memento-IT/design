@@ -1,6 +1,6 @@
 # Changelog
 
-## 0.3.0 (unreleased)
+## 0.3.0 (2026-12-18)
 
 What a full design audit found missing, and what TIM's move onto the kit needs.
 
