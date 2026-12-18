@@ -1,5 +1,6 @@
 <script setup lang="ts">
 import type { Component, HTMLAttributes } from "vue";
+import { onBeforeUnmount, onMounted, onUpdated, useTemplateRef } from "vue";
 import type { ButtonVariants } from ".";
 import { LoaderCircle } from "lucide-vue-next";
 import OvButton from "openvue/button";
@@ -39,28 +40,49 @@ const classes = () => cn(buttonVariants({ variant: props.variant, size: props.si
 // Loading is not native `disabled`, which would throw the focus to <body> from the button that was
 // just pressed: the press is swallowed here instead, before the app's handler and a link's or a
 // form's own action (the capture phase; a canceled click neither follows a link nor submits).
-function swallow (event: MouseEvent) {
+function swallow (event: Event) {
     if (!props.loading) return;
     event.preventDefault();
     event.stopImmediatePropagation();
 }
+
+// A native listener on the root, not a Vue one (`@click.capture`, `pt`'s `onClickCapture`): Vue
+// stamps an event with the time its first Vue listener sees it and skips a later listener on the
+// same element that is not older than that stamp. When the clock does not move between mount and
+// press (a test's frozen `Date`), the capture listener's stamp made Vue skip the app's own @click.
+const root = useTemplateRef<{ $el?: Element } | null>("root");
+let bound: Element | null = null;
+function bind () {
+    const el = (root.value?.$el as Element | undefined) ?? null;
+    if (el === bound) return;
+    bound?.removeEventListener("click", swallow, true);
+    el?.addEventListener("click", swallow, true);
+    bound = el;
+}
+onMounted(bind);
+onUpdated(bind);
+onBeforeUnmount(() => {
+    bound?.removeEventListener("click", swallow, true);
+    bound = null;
+});
 </script>
 
 <template>
   <Slot
     v-if="asChild"
+    ref="root"
     :aria-busy="loading || undefined"
     :aria-disabled="loading || undefined"
     :class="classes()"
     :data-size="size"
     data-slot="button"
     :data-variant="variant"
-    @click.capture="swallow"
   >
     <slot />
   </Slot>
   <OvButton
     v-else
+    ref="root"
     :aria-busy="loading || undefined"
     :aria-disabled="loading || undefined"
     :as="element()"
@@ -68,7 +90,7 @@ function swallow (event: MouseEvent) {
     data-slot="button"
     :data-variant="variant"
     :disabled="disabled || undefined"
-    :pt="{ root: { class: classes(), onClickCapture: swallow } }"
+    :pt="{ root: { class: classes() } }"
     unstyled
   >
     <LoaderCircle

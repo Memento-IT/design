@@ -31,6 +31,20 @@ describe("Button loading", () => {
         expect(button.hasAttribute("aria-disabled")).toBe(false);
     });
 
+    it("runs the app's @click when the clock does not move between mount and press (a frozen Date)", () => {
+        vi.useFakeTimers({ toFake: ["Date"] });
+        vi.setSystemTime(new Date("2026-12-01T12:00:00Z"));
+        try {
+            const onClick = vi.fn();
+            const w = mount(Button, { attrs: { onClick }, slots: { default: "Merge" }, attachTo: document.body });
+            (w.element as HTMLButtonElement).click();
+            expect(onClick).toHaveBeenCalledTimes(1);
+            w.unmount();
+        } finally {
+            vi.useRealTimers();
+        }
+    });
+
     it("does not submit its form while loading", async () => {
         const onSubmit = vi.fn((event: Event) => event.preventDefault());
         const form = document.createElement("form");

@@ -15,6 +15,10 @@ What telling Atlas's repos apart at a glance asked of the kit:
   initials.
 - `ListRow` draws its monogram with `Monogram` and takes `monogramSrc`, an image in the square
   instead of the initials. Without it a row renders as before.
+- `Button` swallows a press while `loading` through a native listener on its root, not a Vue
+  `@click.capture`: Vue skipped the app's own `@click` behind it when the clock does not move
+  between mount and press (a test's frozen `Date`), so every press did nothing there.
+
 
 ## 0.2.4 (2026-12-18)
 
