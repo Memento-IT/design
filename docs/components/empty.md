@@ -29,7 +29,7 @@ the space the list would take.
 
 ::: danger Don't
 - A blank space or a lone «No data».
-- An empty state for an error. Say what failed, in an [Alert](./alert.html).
+- An empty state for an error. A list that failed to load is an [Error state](./error-state.html).
 :::
 
 </div>
