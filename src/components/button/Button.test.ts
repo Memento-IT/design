@@ -58,3 +58,22 @@ describe("Button loading", () => {
         expect(onSubmit).toHaveBeenCalledTimes(1);
     });
 });
+
+describe("Button size on a touch screen", () => {
+    const classes = (props: Record<string, unknown>) => (mount(Button, { props, slots: { default: "Filtres" } }).element as HTMLElement).className.split(/\s+/);
+
+    it("is drawn 44px tall under a finger, as a field is, whatever its size but xs", () => {
+        for (const size of ["sm", "default", "lg"]) expect(classes({ size })).toContain("pointer-coarse:h-11");
+        for (const size of ["icon", "icon-sm", "icon-lg"]) expect(classes({ size })).toContain("pointer-coarse:size-11");
+        // xs sits in a line or a chip: only its hit area grows (touchTarget's ::after).
+        expect(classes({ size: "xs" }).some(c => c.startsWith("pointer-coarse:h-") || c.startsWith("pointer-coarse:size-"))).toBe(false);
+        expect(classes({ size: "xs" })).toContain("pointer-coarse:after:min-h-11");
+    });
+
+    it("keeps a link as tall as its text, the size's height and padding notwithstanding", () => {
+        const link = classes({ variant: "link", size: "default" });
+        expect(link).toEqual(expect.arrayContaining(["h-auto", "px-0", "pointer-coarse:h-auto", "pointer-coarse:px-0"]));
+        expect(link).not.toContain("h-8");
+        expect(link).not.toContain("pointer-coarse:h-11");
+    });
+});

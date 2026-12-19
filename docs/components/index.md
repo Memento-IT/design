@@ -91,6 +91,7 @@ Every part is drawn with the kit's tokens and works in the light and the dark th
 | [Breadcrumb](./breadcrumb.html) | The trail from the top of the app to the page you are on, in the top bar. The way back up. |
 | [Sidebar](./sidebar.html) | The app's menu: a column on the left of every page on a desktop, a panel from the left on a phone. |
 | [Tab bar](./tab-bar.html) | A phone's way around the app, at the bottom of the screen, under the thumb. |
+| [Floating action](./floating-action.html) | A list's «add» on a phone, floating above the tab bar at the thumb, with its word. |
 | [Tabs](./tabs.html) | Several views of one thing, one at a time, under a row of tabs. |
 | [Kbd](./kbd.html) | A key on the keyboard, drawn as a small grey key, for shortcuts in text, menus and tooltips. |
 | [Theme toggle](./theme-toggle.html) | Lets the reader pick light, dark, or whatever their device uses. |

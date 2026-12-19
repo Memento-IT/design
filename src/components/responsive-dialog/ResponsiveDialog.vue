@@ -285,7 +285,7 @@ const headerButton = cn(
       @open-auto-focus="onOpenAutoFocus"
     >
       <div
-        :class="cn('flex shrink-0 items-start gap-2', isDialog ? 'px-6 pt-6 pb-4' : 'p-4 pb-3')"
+        :class="cn('flex shrink-0 items-start gap-2', isDialog ? 'px-6 pt-6 pb-3' : 'p-4 pb-2')"
         :data-slot="isDialog ? 'dialog-header' : 'sheet-header'"
       >
         <template v-if="$slots.header">
@@ -343,9 +343,11 @@ const headerButton = cn(
         </DialogClose>
       </div>
 
+      <!-- pt-1 (taken off the header's bottom padding): the body is a scroll box, which clips at
+           its edge, so a field at its top keeps its border and its 3 px focus ring. -->
       <div
         ref="bodyEl"
-        :class="cn('min-h-0 flex-1 overflow-x-hidden overflow-y-auto overscroll-contain', isDialog ? 'px-6 pb-6' : 'px-4 pb-4', contentClass)"
+        :class="cn('min-h-0 flex-1 overflow-x-hidden overflow-y-auto overscroll-contain pt-1', isDialog ? 'px-6 pb-6' : 'px-4 pb-4', contentClass)"
         data-slot="responsive-dialog-body"
       >
         <div class="relative">

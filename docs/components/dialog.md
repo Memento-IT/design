@@ -63,8 +63,8 @@ import {
 | `DialogClose` | `as`, `as-child` | Closes it. |
 | `DialogOverlay` | `class` | The backdrop alone, for a custom surface. |
 
-The corner ✕ is the ghost icon button (32 px) with a 44 px hit area, under a mouse as on a touch
-screen. The panel grows in over 200 ms and the backdrop (`--scrim`, 40% black) fades with it; under
+The corner ✕ is the ghost icon button (32 px, drawn 44 px on a touch screen) with a 44 px hit area
+under a mouse too. The panel grows in over 200 ms and the backdrop (`--scrim`, 40% black) fades with it; under
 reduced motion both fade in place.
 
 `DialogContent` and `DialogScrollContent` emit `openAutoFocus`, `escapeKeyDown`,

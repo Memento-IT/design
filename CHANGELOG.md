@@ -1,5 +1,24 @@
 # Changelog
 
+## 0.3.3 (unreleased)
+
+- `FloatingAction` (`@memento/ui/floating-action`): a list page's «add» on a phone, floating
+  above the `TabBar` with its word, folding to its icon while the page scrolls down (the window or
+  a box of its own) and hiding while a text field has the focus. Not drawn from its `breakpoint`
+  up (768 px by default), where the page header holds the action; it keeps its height at the end
+  of the content so the last row scrolls clear.
+- `Button` is drawn 44 px tall on a coarse pointer, at every size but `xs` (a 44 px square for the
+  icon sizes), as the fields already were: a search beside its «Filtres» button, a period field
+  beside its actions, are one height on a phone. It was drawn at 28 or 32 px with only an
+  invisible 44 px hit area. `sm` takes 14 px text there. The `ResponsiveDialog` and `Dialog` ✕ grow
+  with it (ghost, so only its pressed state shows the room).
+- `Button variant="link"` is as tall as its text at every size: the size's height and padding
+  (`h-8 px-3` by default) won over the variant's `h-auto px-0`.
+- `ResponsiveDialog`'s and `SheetBody`'s scrolling body has 4 px of room at its top (`pt-1`,
+  taken off the `ResponsiveDialog` header's bottom padding, so the spacing holds): a scroll box
+  clips at its edge, and a field first in the body (a picker's search) lost the top of its border
+  and of its focus ring.
+
 ## 0.3.2 (2026-12-18)
 
 What moving TIM's sign-in fields, budget bars and dialogs onto the kit asked of it:
