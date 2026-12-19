@@ -82,9 +82,9 @@ export const sheetOverlayClass = (side: "top" | "right" | "bottom" | "left"): st
 );
 
 /**
- * The ✕ of a dialog or a sheet: the ghost icon button (32 px, the drawing every icon button has)
- * in the corner, with a 44 px hit area under a mouse too, which a touch screen gets from the
- * button itself: alone in its corner, it cannot take another control's press.
+ * The ✕ of a dialog or a sheet: the ghost icon button (32 px, 44 px on a touch screen, as every
+ * icon button) in the corner, with a 44 px hit area under a mouse too: alone in its corner, it
+ * cannot take another control's press.
  */
 export const closeButtonClass = cn(
     buttonVariants({ variant: "ghost", size: "icon" }),

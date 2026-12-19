@@ -1,5 +1,15 @@
 # Changelog
 
+## 0.3.3 (unreleased)
+
+- `Button` is drawn 44 px tall on a coarse pointer, at every size but `xs` (a 44 px square for the
+  icon sizes), as the fields already were: a search beside its «Filtres» button, a period field
+  beside its actions, are one height on a phone. It was drawn at 28 or 32 px with only an
+  invisible 44 px hit area. `sm` takes 14 px text there. The `ResponsiveDialog` and `Dialog` ✕ grow
+  with it (ghost, so only its pressed state shows the room).
+- `Button variant="link"` is as tall as its text at every size: the size's height and padding
+  (`h-8 px-3` by default) won over the variant's `h-auto px-0`.
+
 ## 0.3.2 (2026-12-18)
 
 What moving TIM's sign-in fields, budget bars and dialogs onto the kit asked of it:
