@@ -101,11 +101,11 @@ const caption = computed(() => [
 const tone = computed(() => ["", "bg-destructive", "bg-warning", "bg-muted-foreground"][strength.value]);
 
 const BOX = cn(
-    "border-input dark:bg-input/30 flex h-8 pointer-coarse:min-h-11 w-full min-w-0 items-center rounded-lg border bg-card shadow-xs transition-[color,box-shadow]",
+    "border-input dark:bg-input/30 flex h-9 pointer-coarse:min-h-11 w-full min-w-0 items-center rounded-lg border bg-card shadow-xs transition-[color,box-shadow]",
     "has-[input:focus-visible]:border-ring has-[input:focus-visible]:ring-ring/50 has-[input:focus-visible]:ring-3",
     "has-[[aria-invalid=true]]:border-destructive has-[[aria-invalid=true]]:ring-destructive/20 dark:has-[[aria-invalid=true]]:ring-destructive/40",
     "has-[input:disabled]:cursor-not-allowed has-[input:disabled]:opacity-50",
-    "data-[size=sm]:h-7",
+    "data-[size=sm]:h-8",
 );
 const INPUT = "h-full min-w-0 flex-1 self-stretch bg-transparent px-3 text-base outline-none placeholder:text-muted-foreground selection:bg-primary selection:text-primary-foreground disabled:cursor-not-allowed md:text-sm";
 const TOGGLE = `${touchTarget} mr-1 inline-flex size-6 shrink-0 cursor-pointer items-center justify-center rounded-md text-muted-foreground outline-none transition-colors hover:bg-accent hover:text-foreground focus-visible:ring-2 focus-visible:ring-ring disabled:pointer-events-none [&_svg]:pointer-events-none [&_svg]:size-4`;

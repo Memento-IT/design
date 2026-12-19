@@ -266,7 +266,7 @@ const pt = computed(() => ({
             "onInput": onFieldInput,
             "onBlur": onFieldBlur,
             "onVnodeUpdated": onFieldUpdated,
-            "class": cn(FIELD, props.size === "sm" ? "h-7 pr-8" : "h-8 pr-9"),
+            "class": cn(FIELD, props.size === "sm" ? "h-8 pr-8" : "h-9 pr-9"),
         },
     },
     dropdown: {

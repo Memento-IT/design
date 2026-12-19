@@ -76,11 +76,11 @@ function onKeydown (event: KeyboardEvent) {
 }
 
 const BOX = cn(
-    "border-input dark:bg-input/30 relative flex h-8 pointer-coarse:min-h-11 w-full min-w-0 items-center rounded-lg border bg-card shadow-xs transition-[color,box-shadow] duration-(--motion-fast)",
+    "border-input dark:bg-input/30 relative flex h-9 pointer-coarse:min-h-11 w-full min-w-0 items-center rounded-lg border bg-card shadow-xs transition-[color,box-shadow] duration-(--motion-fast)",
     "has-[input:focus-visible]:border-ring has-[input:focus-visible]:ring-ring/50 has-[input:focus-visible]:ring-3",
     "has-[[aria-invalid=true]]:border-destructive has-[[aria-invalid=true]]:ring-destructive/20 dark:has-[[aria-invalid=true]]:ring-destructive/40",
     "has-[input:disabled]:cursor-not-allowed has-[input:disabled]:opacity-50",
-    "data-[size=sm]:h-7",
+    "data-[size=sm]:h-8",
 );
 // The browser's own ✕ and the search field's inner padding are taken off: the ✕ is ours.
 const INPUT = "h-full min-w-0 flex-1 self-stretch appearance-none bg-transparent pr-2 pl-8 text-base outline-none placeholder:text-muted-foreground selection:bg-primary selection:text-primary-foreground disabled:cursor-not-allowed md:text-sm [&::-webkit-search-cancel-button]:appearance-none [&::-webkit-search-decoration]:appearance-none";

@@ -101,11 +101,11 @@ const atMax = computed(() => props.max != null && current.value != null && curre
 const inputmode = computed(() => (props.maxFractionDigits === 0 ? "numeric" : "decimal"));
 
 const ROOT = cn(
-    "border-input dark:bg-input/30 flex h-8 pointer-coarse:min-h-11 w-full min-w-0 items-center rounded-lg border bg-card shadow-xs transition-[color,box-shadow]",
+    "border-input dark:bg-input/30 flex h-9 pointer-coarse:min-h-11 w-full min-w-0 items-center rounded-lg border bg-card shadow-xs transition-[color,box-shadow]",
     "has-[input:focus-visible]:border-ring has-[input:focus-visible]:ring-ring/50 has-[input:focus-visible]:ring-3",
     "has-[[aria-invalid=true]]:border-destructive has-[[aria-invalid=true]]:ring-destructive/20 dark:has-[[aria-invalid=true]]:ring-destructive/40",
     "has-[input:disabled]:cursor-not-allowed has-[input:disabled]:opacity-50",
-    "data-[size=sm]:h-7",
+    "data-[size=sm]:h-8",
 );
 const INPUT = "h-full min-w-0 flex-1 self-stretch bg-transparent px-3 text-base tabular-nums outline-none placeholder:text-muted-foreground selection:bg-primary selection:text-primary-foreground disabled:cursor-not-allowed md:text-sm";
 const STEP = `${touchTarget} inline-flex shrink-0 cursor-pointer touch-manipulation select-none items-center justify-center rounded-md text-muted-foreground outline-none transition-colors hover:bg-accent hover:text-foreground disabled:pointer-events-none disabled:opacity-50 [&_svg]:pointer-events-none`;

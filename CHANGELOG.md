@@ -1,5 +1,16 @@
 # Changelog
 
+## (unreleased)
+
+- Controls are one step taller under a mouse: `Button` 36 px by default (was 32), `sm` 32 px
+  with 14 px text (was 28 px, 12 px text), `icon` a 36 px square and `icon-sm` 32; and the fields
+  with them, so a button beside a field is still its height: `Input`, `SearchInput`,
+  `PasswordInput`, `NumberInput`, `NativeSelect`, `Select`, `MultiSelect` (and its filter),
+  `Combobox`, `DatePicker` are 36 px (`sm` 32). `Pagination` follows its buttons; the `Dialog`,
+  `ResponsiveDialog` and `Sheet` ✕ are the 36 px icon button. At 32/28 px a desktop page's
+  actions read as cramped. `SegmentedControl` and `TabsList` were already 36/32 px; `xs`, `lg`,
+  the coarse-pointer 44 px and the `Sidebar`'s rows are unchanged.
+
 ## 0.3.3 (2026-12-19)
 
 - `FloatingAction` (`@memento/ui/floating-action`): a list page's «add» on a phone, floating

@@ -81,7 +81,7 @@ describe("Sheet — its backdrop, its motion and its ✕", () => {
     it("draws its ✕ as an icon button, named, with a hit area under a mouse too", async () => {
         const { close } = await openOn("right");
         expect(close.tagName).toBe("BUTTON");
-        expect(close.className).toContain("size-8");
+        expect(close.className).toContain("size-9");
         expect(close.className).toContain("pointer-fine:after:-inset-1.5");
         expect(close.textContent).toContain("Close");
     });

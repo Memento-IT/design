@@ -64,7 +64,7 @@ import { PasswordInput, passwordStrength, type PasswordStrength } from "@memento
 | `v-model` | `string` | The value, written on every key. |
 | `default-value` | `string` | Where an unbound field starts. |
 | `id` | `string` | On the `<input>`, so a `<Label for>` names it. |
-| `size` | `sm` · `default` | 28 or 32 px tall (44 px on a coarse pointer). |
+| `size` | `sm` · `default` | 32 or 36 px tall (44 px on a coarse pointer). |
 | `toggle-mask` | `boolean` | The show/hide button. On by default. |
 | `show-label` | `string` | The button's name. It does not change; `aria-pressed` says whether the password shows. |
 | `feedback` | `boolean` | The strength meter under the field. Off by default. |

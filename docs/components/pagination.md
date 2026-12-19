@@ -57,7 +57,7 @@ import { Pagination } from "@memento/ui/pagination";
 | `total` | `number` | How many items the list has in all. Required. |
 | `pageSize` | `number` | How many a page holds (default 20). With `total`, it sets the number of pages. |
 | `siblings` | `number` | Pages shown on each side of the current one (default 1). The row keeps one length as the page moves, so the buttons under the pointer do not jump. |
-| `size` | `default` · `sm` | 32 px buttons (the default) or 28 px. |
+| `size` | `default` · `sm` | 36 px buttons (the default) or 32 px. |
 | `showRange` | `boolean` | «21–40 of 214» before the pages (hidden on a phone). |
 | `label` | `string` | The navigation's name (`aria-label`); name it after its list when a page has several. |
 | `previousLabel`, `nextLabel` | `string` | The arrows' names. |

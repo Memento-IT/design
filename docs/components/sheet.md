@@ -102,7 +102,7 @@ import {
 does most of its travel in its first fifth, so shorter times landed it in four frames and then
 crept); the backdrop fades on the same curve and times, `--scrim` (40%) from the bottom and the top,
 `--scrim-beside` (20%) from the side. Under reduced motion both fade in place over 200 ms. The ✕
-is the ghost icon button (32 px, drawn 44 px on a touch screen) with a 44 px hit area under a mouse too;
+is the ghost icon button (36 px, drawn 44 px on a touch screen) with a 44 px hit area under a mouse too;
 `SheetTitle` is the dialog title's size (`text-lg`).
 
 `SheetContent` emits `openAutoFocus`, `closeAutoFocus`, `escapeKeyDown`, `pointerDownOutside` and

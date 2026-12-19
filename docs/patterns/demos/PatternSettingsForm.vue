@@ -155,7 +155,7 @@ function go (key: Checked) {
           orientation="horizontal"
         >
           <!-- On or off, saved with the form: a checkbox (a switch would act at once). -->
-          <div class="flex @xl:h-8 @xl:items-center @xl:justify-end">
+          <div class="flex @xl:h-9 @xl:items-center @xl:justify-end">
             <Checkbox
               :id="id"
               v-model="form.backups"

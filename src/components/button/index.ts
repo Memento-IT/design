@@ -5,8 +5,10 @@ import { touchTarget } from "../../lib/utils";
 export { default as Button } from "./Button.vue";
 
 /*
- * T3 Code's button: the control radius, 32px by default (dense), a quiet press (scale 0.97), one
- * filled `default` for the primary action and quiet variants for the rest. On a coarse pointer it is
+ * T3 Code's button: the control radius, 36px by default (`sm` 32px, at the same text size), a quiet
+ * press (scale 0.97), one filled `default` for the primary action and quiet variants for the rest.
+ * Under a mouse the fields are drawn at the same heights, so a button beside one lines up; at 32/28px
+ * the scale read as cramped on a desktop page. On a coarse pointer it is
  * drawn 44px tall, as the fields are, so a button beside a field (a search and its «Filtres») is
  * the field's height; `xs` alone keeps its drawing there and grows only its hit area
  * (`touchTarget`), and so does a `link`, which reads as text.
@@ -26,11 +28,11 @@ export const buttonVariants = cva(
             },
             size: {
                 "xs": "h-6 gap-1 rounded-md px-2 text-xs [&_svg:not([class*='size-'])]:size-3.5",
-                "sm": "h-7 px-2.5 text-xs pointer-coarse:h-11 pointer-coarse:px-3 pointer-coarse:text-sm",
-                "default": "h-8 px-3 pointer-coarse:h-11 pointer-coarse:px-4",
+                "sm": "h-8 px-3 pointer-coarse:h-11",
+                "default": "h-9 px-4 pointer-coarse:h-11",
                 "lg": "h-10 px-4 text-sm pointer-coarse:h-11",
-                "icon": "size-8 pointer-coarse:size-11",
-                "icon-sm": "size-7 [&_svg:not([class*='size-'])]:size-3.5 pointer-coarse:size-11 pointer-coarse:[&_svg:not([class*='size-'])]:size-4",
+                "icon": "size-9 pointer-coarse:size-11",
+                "icon-sm": "size-8 pointer-coarse:size-11",
                 "icon-lg": "size-10 pointer-coarse:size-11",
             },
         },

@@ -54,7 +54,7 @@ import { SearchInput } from "@memento/ui/search-input";
 | `v-model` | `string` | The text. |
 | `default-value` | `string` | Where an unbound field starts. |
 | `placeholder` | `string` | Shown while empty. Not a name: give `aria-label` or a `<Label for>`. |
-| `size` | `sm` · `default` | 28 or 32 px tall; 44 px on a touch screen. |
+| `size` | `sm` · `default` | 32 or 36 px tall; 44 px on a touch screen. |
 | `loading` | `boolean` | A spinner in place of the cross. |
 | `disabled` | `boolean` | Greyed, no cross. |
 | `invalid` | `boolean` | `aria-invalid` on the input, the red edge. |

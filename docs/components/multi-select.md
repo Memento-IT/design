@@ -64,7 +64,7 @@ import { MultiSelect, type MultiSelectOption } from "@memento/ui/multi-select";
 | `filter` | `boolean` | A search over the list, which takes the focus when the list opens. |
 | `filter-placeholder` | `string` | The search's placeholder. |
 | `empty-message` / `empty-filter-message` | `string` | No options; nothing matches the search. By default the app's OpenVue locale. |
-| `size` | `sm` · `default` | 28 or 32 px tall; 44 px on a coarse pointer, with 16 px text on a phone, whatever the size. |
+| `size` | `sm` · `default` | 32 or 36 px tall; 44 px on a coarse pointer, with 16 px text on a phone, whatever the size. |
 | `clearable` | `boolean` | A ✕ while something is ticked, which empties it. Delete or Backspace on the closed box does the same. |
 | `clear-label` | `string` | The ✕'s name. By default the app's OpenVue locale (`clear`), else «Clear». |
 | `invalid` | `boolean` | Sets `aria-invalid` on the combobox, which draws the error state. |

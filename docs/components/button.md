@@ -50,8 +50,8 @@ Red, for an action that deletes or cannot be undone. The solid red belongs in th
   <ButtonSizes />
 </Demo>
 
-The default is compact (32 px tall), as the rest of the kit. The small one goes in a list's row
-and in tight toolbars; an icon alone needs a name for screen readers. While the action is under
+The default is 36 px tall, the height of the fields beside it; the small one, 32 px at the same
+text size, goes in a list's row and in tight toolbars; an icon alone needs a name for screen readers. While the action is under
 way, a spinner takes the label's place, the button keeps its size and its focus, and it cannot be
 pressed again. On a touch screen every button is drawn 44 px tall, whatever its size, as the
 fields are: a search and its «Filtres» button are one height. Only the extra-small one keeps its
@@ -66,7 +66,7 @@ import { Button, buttonVariants } from "@memento/ui/button";
 | Prop | Type | What it does |
 | --- | --- | --- |
 | `variant` | `default` · `outline` · `secondary` · `ghost` · `destructive` · `destructive-outline` · `link` | The look. `default` is the filled blue. |
-| `size` | `xs` · `sm` · `default` · `lg` · `icon` · `icon-sm` · `icon-lg` | 24, 28, 32, 40 px tall; `icon` is a 32 px square, `icon-sm` 28, `icon-lg` 40. 44 px tall (a 44 px square) on a coarse pointer, all but `xs`. `lg` is for a page with one action (a sign-in), never in a row or a toolbar. |
+| `size` | `xs` · `sm` · `default` · `lg` · `icon` · `icon-sm` · `icon-lg` | 24, 32, 36, 40 px tall; `icon` is a 36 px square, `icon-sm` 32, `icon-lg` 40. 44 px tall (a 44 px square) on a coarse pointer, all but `xs`. `lg` is for a page with one action (a sign-in), never in a row or a toolbar. |
 | `loading` | `boolean` | A spinner over the label (kept, hidden, so the size holds), `aria-busy` and `aria-disabled`; a press does nothing until it is `false` (the click is swallowed, so neither `@click`, a link nor a form's submit runs). Not native `disabled`: the focus stays on the button. |
 | `disabled` | `boolean` | Greyed, not pressable. |
 | `as` | `string \| Component` | The element to draw (`a` for a link that looks like a button). |

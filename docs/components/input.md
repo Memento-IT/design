@@ -55,7 +55,7 @@ import { Input } from "@memento/ui/input";
 | `v-model` | `string \| number \| null` | The value; `null` (a nullable field from an API) shows as empty. With `type="number"` it is a number when the text parses as one, the text otherwise (`""` while empty). |
 | `default-value` | `string \| number` | Where an unbound field starts. |
 | `invalid` | `boolean` | Sets `aria-invalid`, which draws the error state. |
-| `size` | `sm` · `default` | 28 or 32 px tall (a toolbar's filter is `sm`); 44 px on a touch screen. |
+| `size` | `sm` · `default` | 32 or 36 px tall (a toolbar's filter is `sm`); 44 px on a touch screen. |
 | `class` | | On the `<input>`, merged last, so it wins a conflict. |
 
 The `leading` slot puts a mark at the field's start (a person, a mail, a house), decorative: the

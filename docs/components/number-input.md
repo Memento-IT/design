@@ -77,7 +77,7 @@ import { NumberInput } from "@memento/ui/number-input";
 | `v-model` | `number \| null` | The value; `null` when the field is empty. Written when the field is left, on Enter, an arrow key or a stepper, not on every key (see below). |
 | `default-value` | `number \| null` | Where an unbound field starts. |
 | `id` | `string` | On the `<input>`, so a `<Label for>` names it. |
-| `size` | `sm` · `default` | 28 or 32 px tall (44 px on a coarse pointer). |
+| `size` | `sm` · `default` | 32 or 36 px tall (44 px on a coarse pointer). |
 | `min` / `max` | `number` | The value is kept between them when the field is left; a stepper greys out at them. |
 | `step` | `number` | What an arrow key or a stepper adds. `1` by default. |
 | `mode` | `decimal` · `currency` | `currency` formats with `currency` (`EUR`, `NOK`) and `currency-display`. |

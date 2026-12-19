@@ -26,7 +26,7 @@ const KEEP: SelectOption[] = [
       orientation="horizontal"
     >
       <!-- A switch sits at the row's end once there are two columns, level with the label. -->
-      <div class="flex @xl:h-8 @xl:items-center @xl:justify-end">
+      <div class="flex @xl:h-9 @xl:items-center @xl:justify-end">
         <Switch
           :id="id"
           v-model="backups"

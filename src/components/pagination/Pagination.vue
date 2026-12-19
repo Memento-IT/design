@@ -106,7 +106,7 @@ const END = "aria-disabled:cursor-default aria-disabled:opacity-50 aria-disabled
         <span
           v-if="item.type === 'gap'"
           aria-hidden="true"
-          :class="cn('flex items-center justify-center text-muted-foreground', sm ? 'size-7' : 'size-8')"
+          :class="cn('flex items-center justify-center text-muted-foreground', sm ? 'size-8' : 'size-9')"
           data-slot="pagination-gap"
         ><Ellipsis class="size-4" /></span>
         <Button

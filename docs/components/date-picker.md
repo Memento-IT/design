@@ -106,7 +106,7 @@ import { DatePicker, type DatePickerValue } from "@memento/ui/date-picker";
 | `v-model` | `Date \| Date[] \| null` | The date; `[start, end]` for a period (`end` is `null` until it is picked). |
 | `default-value` | same | Where an unbound picker starts. |
 | `id` | `string` | On the input, so a `<Label for>` names it. |
-| `size` | `sm` · `default` | 28 or 32 px tall (44 px on a coarse pointer). |
+| `size` | `sm` · `default` | 32 or 36 px tall (44 px on a coarse pointer). |
 | `invalid` | `boolean` | Sets `aria-invalid` on the input: the red edge. With `v-model:invalid`, the field also sets it itself (below). |
 | `disabled` / `required` / `name` / `placeholder` | | As on a form control. |
 | `date-format` | `string` | OpenVue's format: `dd/mm/yy`, `mm/yy`, `MM yy`, `yy`. The locale's by default. |

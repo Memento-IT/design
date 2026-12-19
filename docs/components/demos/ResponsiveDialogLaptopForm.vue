@@ -47,7 +47,7 @@ function pickCompany () {
         class="text-sm font-medium"
       >Company</span>
       <button
-        class="flex h-8 items-center justify-between gap-2 rounded-lg border border-input bg-card px-3 text-left text-sm outline-none focus-visible:ring-3 focus-visible:ring-ring/50 pointer-coarse:min-h-11"
+        class="flex h-9 items-center justify-between gap-2 rounded-lg border border-input bg-card px-3 text-left text-sm outline-none focus-visible:ring-3 focus-visible:ring-ring/50 pointer-coarse:min-h-11"
         type="button"
         @click="pickCompany"
       >

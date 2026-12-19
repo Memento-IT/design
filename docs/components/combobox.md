@@ -63,7 +63,7 @@ import { Combobox, type ComboboxOption, type ComboboxGroup } from "@memento/ui/c
 | `placeholder` | `string` | Shown while the field is empty. |
 | `empty-message` | `string` | In the list when nothing matches; by default the locale's `emptySearchMessage`, else «No results». |
 | `toggle-label` / `clear-label` | `string` | The buttons' accessible names; by default the locale's `memento.showAll` and `clear`, else «Show all», «Clear». |
-| `size` | `sm` · `default` | 28 or 32 px tall; 44 px on a touch screen. |
+| `size` | `sm` · `default` | 32 or 36 px tall; 44 px on a touch screen. |
 | `invalid` / `disabled` | `boolean` | `invalid` sets `aria-invalid` on the input (the red border). |
 | `id` | `string` | On the input, so a `<Label for>` names it. |
 | `class` | | On the field's box (`w-full` by default). |
