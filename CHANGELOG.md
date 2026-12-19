@@ -9,6 +9,10 @@
   with it (ghost, so only its pressed state shows the room).
 - `Button variant="link"` is as tall as its text at every size: the size's height and padding
   (`h-8 px-3` by default) won over the variant's `h-auto px-0`.
+- `ResponsiveDialog`'s and `SheetBody`'s scrolling body has 4 px of room at its top (`pt-1`,
+  taken off the `ResponsiveDialog` header's bottom padding, so the spacing holds): a scroll box
+  clips at its edge, and a field first in the body (a picker's search) lost the top of its border
+  and of its focus ring.
 
 ## 0.3.2 (2026-12-18)
 

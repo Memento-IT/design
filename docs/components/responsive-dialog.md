@@ -112,7 +112,7 @@ to dismiss and the stacking are theirs.
 
 | Slot | Props | What it is |
 | --- | --- | --- |
-| default | `{ close }` | The body, which scrolls. |
+| default | `{ close }` | The body, which scrolls; 4 px of room at its top, so a field first in it keeps its focus ring. |
 | `footer` | `{ close }` | The buttons, under a hairline, which stay; the primary last (stacked on a narrow screen, the primary on top). Hidden while a panel is pushed. |
 | `header` | `{ close }` | In place of the title and the description. The `title` still names the panel, unseen. |
 

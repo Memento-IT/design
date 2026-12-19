@@ -46,6 +46,18 @@ describe("ResponsiveDialog", () => {
         expect(byslot("sheet-handle")).toBeNull();
     });
 
+    it("leaves room at the top of its scrolling body, so a field there keeps its border and focus ring", async () => {
+        for (const viewport of ["phone", "desktop"] as const) {
+            setViewport(viewport);
+            const { unmount } = open();
+            await settle();
+            // A scroll box clips at its padding edge: a 3 px ring needs the padding to show.
+            expect(byslot("responsive-dialog-body")?.className.split(/\s+/)).toContain("pt-1");
+            unmount();
+            await settle();
+        }
+    });
+
     it("is a sheet from the side on a desktop when asked, at its own breakpoint", async () => {
         const first = open({ desktop: "sheet", side: "left" });
         await settle();
