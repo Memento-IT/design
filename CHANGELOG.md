@@ -1,6 +1,6 @@
 # Changelog
 
-## 0.3.3 (unreleased)
+## 0.3.3 (2026-12-19)
 
 - `FloatingAction` (`@memento/ui/floating-action`): a list page's «add» on a phone, floating
   above the `TabBar` with its word, folding to its icon while the page scrolls down (the window or
