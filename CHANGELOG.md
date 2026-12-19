@@ -2,6 +2,11 @@
 
 ## 0.3.3 (unreleased)
 
+- `FloatingAction` (`@memento/ui/floating-action`): a list page's «add» on a phone, floating
+  above the `TabBar` with its word, folding to its icon while the page scrolls down (the window or
+  a box of its own) and hiding while a text field has the focus. Not drawn from its `breakpoint`
+  up (768 px by default), where the page header holds the action; it keeps its height at the end
+  of the content so the last row scrolls clear.
 - `Button` is drawn 44 px tall on a coarse pointer, at every size but `xs` (a 44 px square for the
   icon sizes), as the fields already were: a search beside its «Filtres» button, a period field
   beside its actions, are one height on a phone. It was drawn at 28 or 32 px with only an

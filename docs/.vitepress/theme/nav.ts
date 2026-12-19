@@ -37,6 +37,7 @@ export const COMPONENTS: NavLink[] = [
     ["Error state", "error-state"],
     ["Field", "field"],
     ["File upload", "file-upload"],
+    ["Floating action", "floating-action"],
     ["Input", "input"],
     ["Kbd", "kbd"],
     ["Label", "label"],
