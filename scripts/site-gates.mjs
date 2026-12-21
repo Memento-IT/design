@@ -1,5 +1,5 @@
-// The design site's UI gate (the handbook's ci.md, «UI gates»): axe (WCAG 2.1 A + AA, contrast
-// included) on every built page, at desktop and phone width, in light and dark, with the
+// The design site's UI gate (the handbook's ci.md, «UI gates»): axe (WCAG 2.2 A + AA, contrast
+// and target size included) on every built page, at desktop and phone width, in light and dark, with the
 // «For developers» folds open, plus the states a page alone does not show (the search with
 // results, an open dialog, an open menu, an open list); no page wider than a 390 px phone; and
 // what only a browser can tell of the kit (LOOKS).
@@ -34,6 +34,8 @@ const port = await new Promise(resolve => {
 const preview = spawn("pnpm", ["exec", "vitepress", "preview", "docs", "--port", String(port)], { cwd: root, stdio: "ignore", detached: true });
 const base = `http://localhost:${port}`;
 const stop = () => { try { process.kill(-preview.pid); } catch { /* already gone */ } };
+// A crash (a page that never settles) must not leave the server running.
+process.on("exit", stop);
 
 async function up () {
     for (let i = 0; i < 50; i++) {
@@ -90,6 +92,22 @@ const STATES = [
         await page.locator("figure.demo [role=combobox]").first().pressSequentially("berg");
         await page.waitForSelector("[data-slot=combobox-item]");
         await page.keyboard.press("ArrowDown");
+    }],
+    ["/components/button.html", "busy button", async page => {
+        await page.getByRole("button", { name: "Sync now" }).click();
+        await page.waitForSelector("figure.demo [aria-busy=true]");
+    }],
+    ["/components/sonner.html", "toasts", async page => {
+        for (const button of await page.locator("figure.demo button").all()) await button.click();
+        await page.waitForSelector("[data-sonner-toast].toast-undo");
+    }],
+    ["/components/error-summary.html", "refused form", async page => {
+        await page.getByRole("button", { name: "Create user" }).click();
+        await page.waitForSelector("[data-slot=error-summary]");
+    }],
+    ["/components/undo-notice.html", "undo notice", async page => {
+        await page.locator("figure.demo [data-archive]").first().click();
+        await page.waitForSelector("[data-slot=undo-notice]");
     }]
 ];
 
@@ -106,6 +124,49 @@ const LOOKS = [
             return gap > 16 ? [`a ✕ ${Math.round(gap)}px from its chevron`] : [];
         });
     })]),
+    // The focus ring (theme.css, `focus-ring`): a 2px solid outline in `--ring`, 2px off the edge, on
+    // every button variant, light and dark, under Memento IT's colours and a strongly coloured brand
+    // (Playout's violet, `--brand-*` as its theme sets them). Its contrast is test/theme.spec.ts's.
+    ...[["light", null], ["dark", null], ["light", "Playout"], ["dark", "Playout"]].map(([theme, brand]) => ["/components/button.html", `the focus ring (${theme}${brand ? `, ${brand}` : ""})`, async page => {
+        await page.evaluate(([dark, violet]) => {
+            document.documentElement.classList.toggle("dark", dark);
+            if (violet) {
+                const root = document.documentElement.style;
+                root.setProperty("--brand-hue", "294");
+                root.setProperty("--brand-chroma", "1");
+                root.setProperty("--brand-primary", "oklch(0.54 0.21 294)");
+            }
+        }, [theme === "dark", Boolean(brand)]);
+        const failures = [];
+        for (const button of await page.locator("figure.demo [data-slot=button]:not([disabled])").all()) {
+            await button.focus();
+            failures.push(...await button.evaluate(element => {
+                const style = getComputedStyle(element);
+                const ring = getComputedStyle(document.documentElement).getPropertyValue("--ring").trim();
+                const probe = document.createElement("i");
+                probe.style.color = ring;
+                document.body.append(probe);
+                const ringColour = getComputedStyle(probe).color;
+                probe.remove();
+                const name = element.textContent.trim() || element.getAttribute("aria-label");
+                const found = [];
+                if (!element.matches(":focus-visible")) found.push(`${name}: not :focus-visible`);
+                if (style.outlineStyle !== "solid" || style.outlineWidth !== "2px") found.push(`${name}: outline ${style.outlineStyle} ${style.outlineWidth}`);
+                if (style.outlineOffset !== "2px") found.push(`${name}: outline-offset ${style.outlineOffset}`);
+                if (style.outlineColor !== ringColour) found.push(`${name}: outline ${style.outlineColor}, the ring is ${ringColour}`);
+                return found;
+            }));
+        }
+        return failures;
+    }]),
+    // A busy button keeps its label as its accessible name (the spinner is aria-hidden).
+    ["/components/button.html", "a busy button's name", async page => {
+        const busy = page.locator("figure.demo [aria-busy=true]");
+        const named = page.getByRole("button", { name: "Saving changes", exact: true });
+        return (await busy.count()) && (await named.count()) === 1 && (await named.getAttribute("aria-busy")) === "true"
+            ? []
+            : ["no busy button named «Saving changes»"];
+    }],
     // Reduced motion stops all motion but inside `data-keep-motion` (theme.css).
     ["/index.html", "data-keep-motion under reduced motion", page => page.evaluate(() => {
         const duration = keep => {
@@ -134,6 +195,9 @@ async function check (path, theme, width, act, label) {
     const context = await browser.newContext({ viewport: VIEWPORTS[width], colorScheme: theme });
     await context.addInitScript(mode => localStorage.setItem("memento-design-theme", mode), theme);
     const page = await context.newPage();
+    // A busy machine (several builds at once) can take longer than Playwright's 30 s to settle a
+    // page: the gate is about what the page is, not how fast a loaded laptop serves it.
+    page.setDefaultNavigationTimeout(120_000);
     const errors = [];
     page.on("pageerror", error => errors.push(error.message));
     await page.goto(`${base}${path}`, { waitUntil: "networkidle" });
@@ -142,7 +206,7 @@ async function check (path, theme, width, act, label) {
     else await page.evaluate(() => document.querySelectorAll("details").forEach(details => (details.open = true)));
     await page.waitForTimeout(250);
     const where = `${path}${label ? ` [${label}]` : ""} ${theme} ${width}`;
-    const { violations } = await new AxeBuilder({ page }).withTags(["wcag2a", "wcag2aa", "wcag21a", "wcag21aa"]).analyze();
+    const { violations } = await new AxeBuilder({ page }).withTags(["wcag2a", "wcag2aa", "wcag21a", "wcag21aa", "wcag22aa"]).analyze();
     for (const v of violations) failures.push(`${where}: ${v.id} (${v.impact}) ${v.help}\n    ${v.nodes.slice(0, 3).map(node => node.target.join(" ")).join("\n    ")}`);
     if (width === "phone" && !act) {
         const overflow = await page.evaluate(() => document.documentElement.scrollWidth - window.innerWidth);
@@ -164,6 +228,7 @@ for (const [path, label, act] of STATES) {
 for (const [path, what, look, options = {}] of LOOKS) {
     const context = await browser.newContext({ viewport: VIEWPORTS.desktop, ...options });
     const page = await context.newPage();
+    page.setDefaultNavigationTimeout(120_000);
     await page.goto(`${base}${path}`, { waitUntil: "networkidle" });
     for (const failure of await look(page)) failures.push(`${path} [${what}]: ${failure}`);
     await context.close();
