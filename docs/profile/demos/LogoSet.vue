@@ -46,7 +46,7 @@ const LOGOS = [
         </div>
         <a
           :aria-label="`Download ${logo.file}`"
-          class="inline-flex h-7 shrink-0 items-center gap-1.5 rounded-lg border border-input bg-card px-2.5 text-xs font-medium text-foreground no-underline shadow-xs outline-none hover:bg-accent focus-visible:ring-2 focus-visible:ring-ring"
+          class="inline-flex h-7 shrink-0 items-center gap-1.5 rounded-lg border border-input bg-card px-2.5 text-xs font-medium text-foreground no-underline shadow-xs outline-none hover:bg-accent focus-ring"
           :download="logo.file"
           :href="logo.src"
         >

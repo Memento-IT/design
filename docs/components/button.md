@@ -7,6 +7,7 @@ description: What the reader presses to do something. One blue button per page, 
 import ButtonVariants from "./demos/ButtonVariants.vue";
 import ButtonDestructive from "./demos/ButtonDestructive.vue";
 import ButtonSizes from "./demos/ButtonSizes.vue";
+import ButtonFocus from "./demos/ButtonFocus.vue";
 </script>
 
 <Demo center>
@@ -57,6 +58,17 @@ screen reader, and it cannot be pressed again. On a touch screen every button is
 fields are: a search and its «Filtres» button are one height. Only the extra-small one keeps its
 drawing there, and is still easy to hit.
 
+## The focus ring
+
+<Demo center>
+  <ButtonFocus />
+</Demo>
+
+Press Tab to move through the buttons: the one the keyboard is on wears a blue ring, a little
+apart from its edge, so it shows as well on the filled blue and red buttons as on the quiet ones,
+in the light theme and the dark, and under another company's colours. Every control in the kit
+wears the same ring; a text field shows it as a blue edge.
+
 ::: details For developers
 
 ```ts
@@ -80,10 +92,18 @@ tall (`pointer-coarse:h-11`, `pointer-coarse:size-11`), the fields' height there
 `link` keep their drawing and grow only the hit area (`touchTarget`). A `link` is as tall as its
 text at every size.
 
+The focus ring is the `focus-ring` utility (`theme.css`): a 2 px outline in `--ring`, 2 px off
+the edge, on `:focus-visible`; `focus-ring-inset` draws it inside the edge, for a row or a cell
+whose container clips. `--ring` is 3:1 against the page, the card, the popover and the frame in
+both themes, at every brand hue in the dark one (`test/theme.spec.ts`), so the ring meets WCAG 2.2's
+focus appearance. An element of the app's own takes the same class.
+
 <<< ./demos/ButtonVariants.vue
 
 <<< ./demos/ButtonDestructive.vue
 
 <<< ./demos/ButtonSizes.vue
+
+<<< ./demos/ButtonFocus.vue
 
 :::

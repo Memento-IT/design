@@ -75,7 +75,7 @@ function move (event: KeyboardEvent) {
               'data-state': mode === o.value ? 'on' : 'off',
               tabindex: mode === o.value ? 0 : -1,
               class: cn(
-                'inline-flex size-6 items-center justify-center rounded-md text-muted-foreground transition-colors outline-none hover:text-foreground focus-visible:ring-2 focus-visible:ring-ring data-[state=on]:bg-accent data-[state=on]:text-foreground',
+                'inline-flex size-6 items-center justify-center rounded-md text-muted-foreground transition-colors outline-none hover:text-foreground focus-ring data-[state=on]:bg-accent data-[state=on]:text-foreground',
                 touchTarget,
               ),
             },

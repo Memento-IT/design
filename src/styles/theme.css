@@ -369,6 +369,30 @@
   }
 }
 
+/*
+ * The focus ring, one for the whole kit: a 2px outline in `--ring`, 2px off the control's edge. Off
+ * the edge, it never lies on the control's own colour: drawn on the edge of a solid button (the
+ * box-shadow ring it replaces), it was blue on blue, and violet on violet under a violet brand.
+ * `--ring` is 3:1 against the page, the card and the frame in both themes (test/theme.spec.ts; the
+ * light theme's is `--brand-primary`, which carries white text at 4.5:1), so the ring meets WCAG
+ * 2.2's focus appearance (2.4.13): a 2px perimeter, 3:1 against what it covers. Every action control
+ * takes it (`focus-ring`); `focus-ring-inset` draws it inside the edge, for a row, a cell or a scroll
+ * box whose container clips what is outside. A text field keeps its own: its edge turns `--ring`,
+ * with a halo. The base rule above gives the same outline to what sets none (a link).
+ */
+@utility focus-ring {
+  &:focus-visible {
+    outline: 2px solid var(--ring);
+    outline-offset: 2px;
+  }
+}
+@utility focus-ring-inset {
+  &:focus-visible {
+    outline: 2px solid var(--ring);
+    outline-offset: -2px;
+  }
+}
+
 /* A monogram's tint (`Monogram`'s and ListRow's `hue`, `--mono-h`, 0–360): an identity, not a
    signal. Each hue reads as a colour of its own, so a thing is told apart at a glance and keeps
    its colour wherever it shows; soft, as Linear's project colours, at under half the chroma of the

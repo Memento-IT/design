@@ -211,12 +211,12 @@ const onInput = computed(() => (props.inline
 const onRoot = computed(() => Object.fromEntries(Object.entries(attrs).filter(([key]) => !(key in onInput.value) && key !== "class")));
 
 const FIELD = "placeholder:text-muted-foreground selection:bg-primary selection:text-primary-foreground dark:bg-input/30 border-input pointer-coarse:min-h-11 w-full min-w-0 rounded-lg border bg-card pl-3 py-1 text-base shadow-xs transition-[color,box-shadow] outline-none read-only:cursor-pointer disabled:pointer-events-none disabled:cursor-not-allowed disabled:opacity-50 md:text-sm focus-visible:border-ring focus-visible:ring-ring/50 focus-visible:ring-3 aria-invalid:ring-destructive/20 dark:aria-invalid:ring-destructive/40 aria-invalid:border-destructive";
-const TRIGGER = "absolute right-1 inline-flex cursor-pointer items-center justify-center rounded-md text-muted-foreground outline-none transition-colors hover:bg-accent hover:text-foreground focus-visible:ring-2 focus-visible:ring-ring disabled:pointer-events-none disabled:opacity-50 [&_svg]:pointer-events-none [&_svg]:size-4";
+const TRIGGER = "absolute right-1 inline-flex cursor-pointer items-center justify-center rounded-md text-muted-foreground outline-none transition-colors hover:bg-accent hover:text-foreground focus-ring disabled:pointer-events-none disabled:opacity-50 [&_svg]:pointer-events-none [&_svg]:size-4";
 const SURFACE = "rounded-lg border p-3 outline-hidden";
 const POPUP = "bg-popover text-popover-foreground shadow-md max-w-(--floating-available-width) origin-(--floating-transform-origin) data-[state=open]:animate-in data-[state=closed]:animate-out data-[state=closed]:fade-out-0 data-[state=open]:fade-in-0 data-[state=closed]:zoom-out-95 data-[state=open]:zoom-in-95 data-[side=bottom]:slide-in-from-top-2 data-[side=top]:slide-in-from-bottom-2";
 const INLINE = "bg-card text-card-foreground w-fit max-w-full";
 /** Day, month and year cells: square-cornered tiles, a tint on hover, the ring on keyboard focus. */
-const CELL = "relative flex cursor-pointer items-center justify-center rounded-md text-sm outline-none select-none transition-colors hover:bg-accent focus-visible:ring-2 focus-visible:ring-ring";
+const CELL = "relative flex cursor-pointer items-center justify-center rounded-md text-sm outline-none select-none transition-colors hover:bg-accent focus-ring focus-visible:z-10";
 const FILLED = "bg-primary text-primary-foreground hover:bg-primary/90";
 const DISABLED = "pointer-events-none cursor-default opacity-50";
 /** The grid's width: seven 32px days, 40px on a finger; the month and year views keep it. */

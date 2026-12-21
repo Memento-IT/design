@@ -27,7 +27,7 @@ const props = withDefaults(
 
 const classes = computed(() =>
     cn(
-        "relative flex min-h-14 min-w-0 flex-1 flex-col items-center justify-center gap-0.5 text-2xs font-medium no-underline outline-none transition-colors duration-(--motion-fast) focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-inset [&_svg:not([class*='size-'])]:size-5 [&_svg]:shrink-0",
+        "relative flex min-h-14 min-w-0 flex-1 flex-col items-center justify-center gap-0.5 text-2xs font-medium no-underline outline-none transition-colors duration-(--motion-fast) focus-ring-inset [&_svg:not([class*='size-'])]:size-5 [&_svg]:shrink-0",
         props.active ? "text-foreground" : "text-muted-foreground hover:text-foreground",
         props.class,
     ),

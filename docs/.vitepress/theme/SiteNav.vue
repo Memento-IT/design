@@ -12,14 +12,14 @@ import { NAV } from "./nav";
 const props = defineProps<{ path: string }>();
 const emit = defineEmits<{ navigate: [] }>();
 
-const row = "flex min-h-8 items-center gap-2.5 rounded-md px-2.5 text-sm text-sidebar-foreground/80 no-underline outline-none transition-colors hover:bg-sidebar-accent hover:text-sidebar-accent-foreground focus-visible:ring-2 focus-visible:ring-sidebar-ring max-md:min-h-11";
+const row = "flex min-h-8 items-center gap-2.5 rounded-md px-2.5 text-sm text-sidebar-foreground/80 no-underline outline-none transition-colors hover:bg-sidebar-accent hover:text-sidebar-accent-foreground focus-ring-inset max-md:min-h-11";
 const current = (link: string) => props.path === link;
 </script>
 
 <template>
   <div class="flex h-full flex-col gap-3 px-3 py-3">
     <a
-      class="flex min-h-9 items-center gap-2 rounded-md px-1 text-sidebar-foreground no-underline outline-none focus-visible:ring-2 focus-visible:ring-sidebar-ring"
+      class="flex min-h-9 items-center gap-2 rounded-md px-1 text-sidebar-foreground no-underline outline-none focus-ring-inset"
       :href="withBase('/index.html')"
       @click="emit('navigate')"
     >

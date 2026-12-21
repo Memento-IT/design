@@ -64,6 +64,38 @@ describe("theme.css", () => {
         expect(outside).toEqual([]);
         expect(lowest).toBeGreaterThanOrEqual(3);
     });
+
+    // The focus ring (`focus-ring`) is a 2px outline 2px off the control, so it lies on the
+    // surface around it: 3:1 against every surface (WCAG 2.2 focus appearance, 2.4.13). Dark: the
+    // ring follows the brand's hue and chroma, so at every hue. Light: it is the brand's primary,
+    // checked for Memento IT's and for a strongly coloured one (Playout's violet).
+    const block = (selector: string) => css.slice(css.indexOf(selector), css.indexOf("\n}", css.indexOf(selector)));
+    const surfaces = (selector: string) => ["background", "card", "popover", "sidebar"].map(name => {
+        const [, l, c] = new RegExp(`--${name}: oklch\\(([\\d.]+) ([\\d.]+) `).exec(block(selector)) ?? [];
+        expect(l, name).toBeDefined();
+        return [name, Number(l), Number(c)] as const;
+    });
+    const contrast = (a: number, b: number) => (Math.max(a, b) + 0.05) / (Math.min(a, b) + 0.05);
+
+    it("keeps the dark theme's focus ring 3:1 on every surface at every hue", () => {
+        expect(block(".dark {")).toMatch(/--ring: oklch\(0\.68 calc\(0\.16 \* var\(--brand-chroma\)\) var\(--brand-hue\)\);/);
+        let lowest = Infinity;
+        for (const chroma of [0.76, 1]) {
+            for (let hue = 0; hue < 360; hue++) {
+                const ring = luminance(linearSrgb(0.68, 0.16 * chroma, hue));
+                for (const [, l, c] of surfaces(".dark {")) lowest = Math.min(lowest, contrast(ring, luminance(linearSrgb(l, c, hue))));
+            }
+        }
+        expect(lowest).toBeGreaterThanOrEqual(3);
+    });
+
+    it.each([["Memento IT", [0.485, 0.164, 256]], ["Playout", [0.54, 0.21, 294]]] as const)("keeps the light theme's focus ring (%s's primary) 3:1 on every surface", (_, [l, c, hue]) => {
+        expect(block(":root,\n.light {")).toMatch(/--ring: var\(--brand-primary\);/);
+        const ring = luminance(linearSrgb(l, c, hue));
+        for (const [name, sl, sc] of surfaces(":root,\n.light {")) {
+            expect(contrast(ring, luminance(linearSrgb(sl, sc, hue))), name).toBeGreaterThanOrEqual(3);
+        }
+    });
 });
 
 /** OKLCH to linear-light sRGB (Björn Ottosson's OKLab matrices). */

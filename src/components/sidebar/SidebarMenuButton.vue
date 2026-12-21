@@ -28,7 +28,7 @@ defineSlots<{
 
 const bind = computed(() => ({
     "class": cn(
-        "flex min-h-8 w-full min-w-0 cursor-pointer items-center gap-2.5 rounded-lg px-2.5 text-left text-sm text-sidebar-foreground/80 no-underline outline-none transition-colors duration-(--motion-fast) hover:bg-sidebar-accent hover:text-sidebar-accent-foreground focus-visible:ring-2 focus-visible:ring-sidebar-ring pointer-coarse:min-h-11 disabled:pointer-events-none disabled:opacity-50 [&_svg]:size-4 [&_svg]:shrink-0",
+        "flex min-h-8 w-full min-w-0 cursor-pointer items-center gap-2.5 rounded-lg px-2.5 text-left text-sm text-sidebar-foreground/80 no-underline outline-none transition-colors duration-(--motion-fast) hover:bg-sidebar-accent hover:text-sidebar-accent-foreground focus-ring-inset pointer-coarse:min-h-11 disabled:pointer-events-none disabled:opacity-50 [&_svg]:size-4 [&_svg]:shrink-0",
         props.active && "bg-sidebar-accent font-medium text-sidebar-accent-foreground",
         props.class,
     ),

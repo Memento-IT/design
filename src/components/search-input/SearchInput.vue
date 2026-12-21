@@ -84,7 +84,7 @@ const BOX = cn(
 );
 // The browser's own ✕ and the search field's inner padding are taken off: the ✕ is ours.
 const INPUT = "h-full min-w-0 flex-1 self-stretch appearance-none bg-transparent pr-2 pl-8 text-base outline-none placeholder:text-muted-foreground selection:bg-primary selection:text-primary-foreground disabled:cursor-not-allowed md:text-sm [&::-webkit-search-cancel-button]:appearance-none [&::-webkit-search-decoration]:appearance-none";
-const CLEAR = `${touchTarget} mr-1 inline-flex size-6 shrink-0 cursor-pointer items-center justify-center rounded-md text-muted-foreground outline-none transition-colors duration-(--motion-fast) hover:bg-accent hover:text-foreground focus-visible:ring-2 focus-visible:ring-ring [&_svg]:pointer-events-none [&_svg]:size-3.5`;
+const CLEAR = `${touchTarget} mr-1 inline-flex size-6 shrink-0 cursor-pointer items-center justify-center rounded-md text-muted-foreground outline-none transition-colors duration-(--motion-fast) hover:bg-accent hover:text-foreground focus-ring [&_svg]:pointer-events-none [&_svg]:size-3.5`;
 
 const pt = computed(() => ({
     root: {
