@@ -35,6 +35,7 @@ export const COMPONENTS: NavLink[] = [
     ["Dropdown menu", "dropdown-menu"],
     ["Empty", "empty"],
     ["Error state", "error-state"],
+    ["Error summary", "error-summary"],
     ["Field", "field"],
     ["File upload", "file-upload"],
     ["Floating action", "floating-action"],
@@ -71,7 +72,8 @@ export const COMPONENTS: NavLink[] = [
     ["Tabs", "tabs"],
     ["Textarea", "textarea"],
     ["Theme toggle", "theme-toggle"],
-    ["Tooltip", "tooltip"]
+    ["Tooltip", "tooltip"],
+    ["Undo notice", "undo-notice"]
 ].map(([label, slug]) => ({ label: label!, link: `/components/${slug}.html` }));
 
 /**

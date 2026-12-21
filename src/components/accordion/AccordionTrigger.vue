@@ -24,7 +24,7 @@ const props = withDefaults(defineProps<{ level?: 2 | 3 | 4 | 5 | 6; class?: HTML
           'data-slot': 'accordion-trigger',
           'data-state': context.active ? 'open' : 'closed',
           class: cn(
-            'group/accordion-trigger flex flex-1 cursor-pointer items-center gap-2 rounded-md py-3 text-left font-medium text-foreground outline-none focus-visible:ring-2 focus-visible:ring-ring disabled:cursor-not-allowed disabled:opacity-50 pointer-coarse:min-h-11',
+            'group/accordion-trigger flex flex-1 cursor-pointer items-center gap-2 rounded-md py-3 text-left font-medium text-foreground outline-none focus-ring disabled:cursor-not-allowed disabled:opacity-50 pointer-coarse:min-h-11',
             props.class,
           ),
         }),

@@ -1,11 +1,13 @@
 <script setup lang="ts">
-import { toast } from "@memento/ui/sonner";
+import { notify, toast } from "@memento/ui/sonner";
 
 import { Button } from "@memento/ui/button";
 
+let ticket = 4821;
 function archive () {
-    toast("Ticket #4821 archived", {
-        action: { label: "Undo", onClick: () => toast("Ticket #4821 is back in the queue") }
+    const number = ticket++;
+    notify.success(`Ticket #${number} archived`, {
+        undo: () => notify.info(`Ticket #${number} is back in the queue`)
     });
 }
 function sync () {

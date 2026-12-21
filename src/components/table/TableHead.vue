@@ -52,7 +52,7 @@ function press () {
     <button
       v-if="sortable"
       :class="cn(
-        'flex h-10 w-full cursor-pointer items-center gap-1.5 rounded-md px-2 font-medium outline-none transition-colors duration-(--motion-fast) hover:bg-accent focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-inset pointer-coarse:min-h-11',
+        'flex h-10 w-full cursor-pointer items-center gap-1.5 rounded-md px-2 font-medium outline-none transition-colors duration-(--motion-fast) hover:bg-accent focus-ring-inset pointer-coarse:min-h-11',
         align === 'right' && 'flex-row-reverse',
       )"
       data-slot="table-sort"

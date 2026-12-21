@@ -131,7 +131,7 @@ function onDrop (event: DragEvent) {
     take([...(event.dataTransfer?.files ?? [])]);
 }
 
-const ZONE = "relative flex w-full cursor-pointer flex-col items-center justify-center gap-2 rounded-lg border border-dashed border-input bg-card px-6 py-8 text-center outline-none transition-[color,background-color,border-color,box-shadow] dark:bg-input/30 hover:bg-accent dark:hover:bg-input/50 focus-visible:border-ring focus-visible:ring-3 focus-visible:ring-ring/50 aria-invalid:border-destructive aria-invalid:ring-destructive/20 dark:aria-invalid:ring-destructive/40 aria-disabled:cursor-not-allowed aria-disabled:hover:bg-card dark:aria-disabled:hover:bg-input/30 data-[dragging]:border-solid data-[dragging]:border-ring data-[dragging]:bg-accent data-[dragging]:ring-3 data-[dragging]:ring-ring/30 pointer-coarse:min-h-11";
+const ZONE = "relative flex w-full cursor-pointer flex-col items-center justify-center gap-2 rounded-lg border border-dashed border-input bg-card px-6 py-8 text-center outline-none transition-[color,background-color,border-color,box-shadow] dark:bg-input/30 hover:bg-accent dark:hover:bg-input/50 focus-ring aria-invalid:border-destructive aria-invalid:ring-destructive/20 dark:aria-invalid:ring-destructive/40 aria-disabled:cursor-not-allowed aria-disabled:hover:bg-card dark:aria-disabled:hover:bg-input/30 data-[dragging]:border-solid data-[dragging]:border-ring data-[dragging]:bg-accent data-[dragging]:ring-3 data-[dragging]:ring-ring/30 pointer-coarse:min-h-11";
 </script>
 
 <template>

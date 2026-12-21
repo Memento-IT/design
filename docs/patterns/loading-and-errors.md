@@ -46,7 +46,7 @@ with.
 :::
 
 ::: danger Don't
-- A toast as the only sign that a list did not load: it is gone before it is read.
+- A toast as the only sign that a list did not load: once it is closed, nothing says so.
 - Throw away rows already on screen because a refresh failed.
 :::
 
@@ -71,7 +71,7 @@ The three states, in the order a list checks them:
 <ul v-else class="rows">…</ul>
 ```
 
-A failed refetch with rows on screen: `toast.error(…, { action: { label: "Try again", onClick: refetch } })`
+A failed refetch with rows on screen: `notify.error(…, { action: { label: "Try again", onClick: refetch } })`
 and keep the rows. `ErrorState`'s `variant="inline"` is for one section of a page.
 
 <<< ./demos/PatternListStates.vue

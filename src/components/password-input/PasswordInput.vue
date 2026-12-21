@@ -108,7 +108,7 @@ const BOX = cn(
     "data-[size=sm]:h-7",
 );
 const INPUT = "h-full min-w-0 flex-1 self-stretch bg-transparent px-3 text-base outline-none placeholder:text-muted-foreground selection:bg-primary selection:text-primary-foreground disabled:cursor-not-allowed md:text-sm";
-const TOGGLE = `${touchTarget} mr-1 inline-flex size-6 shrink-0 cursor-pointer items-center justify-center rounded-md text-muted-foreground outline-none transition-colors hover:bg-accent hover:text-foreground focus-visible:ring-2 focus-visible:ring-ring disabled:pointer-events-none [&_svg]:pointer-events-none [&_svg]:size-4`;
+const TOGGLE = `${touchTarget} mr-1 inline-flex size-6 shrink-0 cursor-pointer items-center justify-center rounded-md text-muted-foreground outline-none transition-colors hover:bg-accent hover:text-foreground focus-ring disabled:pointer-events-none [&_svg]:pointer-events-none [&_svg]:size-4`;
 
 const pt = computed(() => ({
     root: { class: "contents" },

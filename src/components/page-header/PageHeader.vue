@@ -21,7 +21,7 @@ const props = defineProps<{
     class?: HTMLAttributes["class"]
 }>();
 
-const BACK = "-ml-1 inline-flex min-h-11 items-center gap-1 rounded-md px-1 text-sm text-muted-foreground no-underline outline-none transition-colors duration-(--motion-fast) hover:text-foreground focus-visible:ring-2 focus-visible:ring-ring";
+const BACK = "-ml-1 inline-flex min-h-11 items-center gap-1 rounded-md px-1 text-sm text-muted-foreground no-underline outline-none transition-colors duration-(--motion-fast) hover:text-foreground focus-ring";
 </script>
 
 <template>

@@ -190,7 +190,7 @@ const pt = computed(() => ({
       <button
         v-if="canClear"
         :aria-label="clearText"
-        class="-mr-1 flex size-5 shrink-0 cursor-pointer items-center justify-center rounded-sm text-muted-foreground opacity-70 outline-none hover:bg-accent hover:opacity-100 pointer-coarse:size-7"
+        class="-mr-1 flex size-6 shrink-0 cursor-pointer items-center justify-center rounded-sm text-muted-foreground opacity-70 outline-none hover:bg-accent hover:opacity-100 pointer-coarse:size-7"
         data-pc-section="clearicon"
         data-slot="select-clear"
         tabindex="-1"

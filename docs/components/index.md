@@ -33,6 +33,7 @@ Every part is drawn with the kit's tokens and works in the light and the dark th
 | [Switch](./switch.html) | Turns one setting on or off, at once, without a save button. |
 | [Label](./label.html) | The name of a field or a control. A click on it moves to the field or ticks the box. |
 | [Field](./field.html) | A label, a hint and an error tied to one control, above it in a form or beside it in a settings row. |
+| [Error summary](./error-summary.html) | What a refused form shows at its top: what to put right, each a link to its field. |
 | [File upload](./file-upload.html) | A button or a drop zone that takes a file from the reader's computer or phone, and checks its type and size before the app sends it. |
 
 ## Over the page
@@ -55,7 +56,8 @@ Every part is drawn with the kit's tokens and works in the light and the dark th
 | [Badge](./badge.html) | A short word beside a name. Its colour follows the kit's rule; most badges are only a word in a colour. |
 | [Callout](./callout.html) | A one-line note above a page's content, with a status mark that carries the colour. |
 | [Alert](./alert.html) | A box at the top of a page or a section that says something the reader must know before going on. |
-| [Sonner (toasts)](./sonner.html) | A short message in the corner that confirms what the reader just did, then goes away. |
+| [Sonner (toasts)](./sonner.html) | A short message in the corner that says what just happened. A success goes by itself; an error stays until it is closed. |
+| [Undo notice](./undo-notice.html) | «Done. Undo» above a list, in place of «Are you sure?», with a bar that counts down the time to take it back. |
 | [Empty](./empty.html) | What a list or a page shows when it has nothing to show, and the way to its first item. |
 | [Error state](./error-state.html) | What a list or a page shows when it failed to load, with a way to try again. |
 | [Skeleton](./skeleton.html) | Grey shapes where content is about to appear, so the page does not jump when it arrives. |

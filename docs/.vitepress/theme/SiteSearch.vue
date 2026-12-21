@@ -81,7 +81,7 @@ onUnmounted(() => document.removeEventListener("keydown", onKey));
 
 <template>
   <button
-    class="flex h-8 min-w-0 items-center gap-2 rounded-lg border border-input bg-card px-2.5 text-sm text-muted-foreground shadow-xs outline-none transition-colors hover:bg-accent focus-visible:ring-2 focus-visible:ring-ring max-md:size-11 max-md:justify-center max-md:border-0 max-md:bg-transparent max-md:shadow-none md:w-64"
+    class="flex h-8 min-w-0 items-center gap-2 rounded-lg border border-input bg-card px-2.5 text-sm text-muted-foreground shadow-xs outline-none transition-colors hover:bg-accent focus-ring max-md:size-11 max-md:justify-center max-md:border-0 max-md:bg-transparent max-md:shadow-none md:w-64"
     type="button"
     @click="open = true"
   >

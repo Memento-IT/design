@@ -39,7 +39,7 @@ const bind = computed(() => ({
   <button
     v-else
     :class="cn(
-      'group/collapsible-trigger inline-flex max-w-full cursor-pointer items-center gap-1.5 rounded-md text-left text-sm text-muted-foreground outline-none transition-colors duration-(--motion-fast) hover:text-foreground focus-visible:ring-2 focus-visible:ring-ring disabled:cursor-not-allowed disabled:opacity-50 disabled:hover:text-muted-foreground pointer-coarse:min-h-11',
+      'group/collapsible-trigger inline-flex max-w-full cursor-pointer items-center gap-1.5 rounded-md text-left text-sm text-muted-foreground outline-none transition-colors duration-(--motion-fast) hover:text-foreground focus-ring disabled:cursor-not-allowed disabled:opacity-50 disabled:hover:text-muted-foreground pointer-coarse:min-h-11',
       props.class,
     )"
     :disabled="ctx.disabled.value || undefined"

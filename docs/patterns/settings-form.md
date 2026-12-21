@@ -25,7 +25,7 @@ form says so beside the button, quietly.
 
 ## When a save is refused
 
-- **A summary at the top**, in a neutral box with a red mark ([Callout](../components/callout.html)):
+- **A summary at the top**, in a neutral box with a red mark ([Error summary](../components/error-summary.html)):
   how many settings were not saved, and a link to each, which puts the cursor in its field. It
   takes the focus when it appears, so a screen reader reads it once.
 - **The reason under each field**, in red words, with the field's edge red: what is wrong and what
@@ -51,10 +51,10 @@ form says so beside the button, quietly.
 
 Each row is a `Field` with `orientation="horizontal"` (`class="py-3.5"`), in a card
 (`divide-y divide-border rounded-xl border border-border bg-card px-4`). The server's refusals come
-back per field and go to each `Field`'s `error`; the summary is the app's own, a `Callout` with
-`status="failed"` in a `role="group"` box with `tabindex="-1"` that takes the focus after the
-refusal is drawn (`nextTick`). Its links point at each control's id and focus it (`#<id>`, with
-`preventDefault`). The Save button is `type="submit"` with `loading` while the request is on its way.
+back per field and go to each `Field`'s `error`, and to the `ErrorSummary` as a new list of
+`{ id, label, message }` with each `Field`'s id: the summary takes the focus after the refusal is
+drawn, and its links focus each control. The Save button is `type="submit"` with `loading` while
+the request is on its way.
 
 <<< ./demos/PatternSettingsForm.vue
 

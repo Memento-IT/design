@@ -30,7 +30,7 @@ useResizeObserver(box, measure);
   <div
     ref="box"
     :aria-label="scrolls ? name : undefined"
-    class="relative w-full overflow-auto focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-none"
+    class="relative w-full overflow-auto focus-ring-inset"
     data-slot="table-container"
     :role="scrolls ? 'region' : undefined"
     :tabindex="scrolls ? 0 : undefined"

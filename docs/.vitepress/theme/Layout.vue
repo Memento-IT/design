@@ -80,7 +80,7 @@ onMounted(() => {
         <header class="sticky top-0 z-(--z-bar) flex h-[calc(3rem+env(safe-area-inset-top))] shrink-0 items-center gap-2 bg-background pt-safe pr-2 pl-2 md:rounded-t-xl md:px-4">
           <button
             aria-label="Open the menu"
-            class="inline-flex size-11 items-center justify-center rounded-md text-muted-foreground outline-none hover:bg-accent hover:text-foreground focus-visible:ring-2 focus-visible:ring-ring md:hidden"
+            class="inline-flex size-11 items-center justify-center rounded-md text-muted-foreground outline-none hover:bg-accent hover:text-foreground focus-ring md:hidden"
             type="button"
             @click="menuOpen = true"
           >
@@ -101,7 +101,7 @@ onMounted(() => {
           </ClientOnly>
           <a
             aria-label="Memento-IT/design on GitHub"
-            class="inline-flex size-8 items-center justify-center rounded-md text-muted-foreground outline-none hover:bg-accent hover:text-foreground focus-visible:ring-2 focus-visible:ring-ring max-md:size-11"
+            class="inline-flex size-8 items-center justify-center rounded-md text-muted-foreground outline-none hover:bg-accent hover:text-foreground focus-ring max-md:size-11"
             href="https://github.com/Memento-IT/design"
             rel="noopener"
             target="_blank"

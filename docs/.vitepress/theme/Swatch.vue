@@ -51,7 +51,7 @@ async function copy (value: string) {
         >
           <span class="w-9 shrink-0 text-2xs font-medium text-muted-foreground">{{ code.label }}</span>
           <button
-            class="group -mx-1.5 flex min-w-0 flex-1 items-center justify-between gap-2 rounded-md px-1.5 py-0.5 text-left outline-none hover:bg-accent focus-visible:ring-2 focus-visible:ring-ring"
+            class="group -mx-1.5 flex min-h-6 min-w-0 flex-1 items-center justify-between gap-2 rounded-md px-1.5 py-0.5 text-left outline-none hover:bg-accent focus-ring"
             title="Copy"
             type="button"
             @click="copy(code.value)"

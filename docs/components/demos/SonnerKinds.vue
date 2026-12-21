@@ -1,19 +1,19 @@
 <script setup lang="ts">
-import { toast } from "@memento/ui/sonner";
+import { notify } from "@memento/ui/sonner";
 
 import { Button } from "@memento/ui/button";
 
 function saved () {
-    toast.success("Changes saved", { description: "The laptop policy for Fjord Logistikk AS is updated." });
+    notify.success("Changes saved", { description: "The laptop policy for Fjord Logistikk AS is updated." });
 }
 function info () {
-    toast.info("Backup started", { description: "srv-file-02 copies to the offsite store tonight." });
+    notify.info("Backup started", { description: "srv-file-02 copies to the offsite store tonight." });
 }
 function warning () {
-    toast.warning("Licence renews in 3 days", { description: "Microsoft 365 Business, 42 seats." });
+    notify.warning("Licence renews in 3 days", { description: "Microsoft 365 Business, 42 seats." });
 }
 function failed () {
-    toast.error("Could not reach srv-mail-01", { description: "The server did not answer. Try again in a minute." });
+    notify.error("Could not reach srv-mail-01", { description: "The server did not answer. Try again in a minute." });
 }
 </script>
 
