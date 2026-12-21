@@ -1,5 +1,62 @@
 # Changelog
 
+## 0.4.0 (unreleased)
+
+The shared pieces of the forms-and-feedback standard, from what worked best in Playout and Atlas,
+so every app has one of each.
+
+**New parts**
+
+- `ErrorSummary` (`@memento/ui/error-summary`): a refused form's errors at its top, each a link
+  that puts the focus in its field, opening a closed `<details>` around it first. It takes
+  `{ id, label, message }` per error (the `Field`'s id) and knows no form library. A new list takes
+  the focus, which is the refusal's one announcement (a group named by its heading). `title`
+  (locale `memento.errorSummary`), `description`, `headingLevel`, `autofocus`, `focus()`.
+  `focusField(id)` is exported. It replaces Playout's `VErrorSummary` and Atlas' settings
+  `ErrorSummary`; the settings-form pattern uses it.
+- `notify` (`@memento/ui/sonner`): one toast behaviour on vue-sonner. `notify.success`, `.info`,
+  `.warning`, `.error` (`description`, `id`, `action`, `undo`, `undoLabel`, `testId`) and
+  `notify.dismiss(id?)`. An error or a warning stays until closed; a success or an info leaves
+  after 5 s, 10 s with an `undo`; the same message refreshes the toast on screen (read again, its
+  time restarted) instead of stacking; at most 4, the oldest that leaves by itself going first.
+  `undo` gives an Undo button and a bar counting its time down. `NOTIFY_LIMIT`,
+  `NOTIFY_DURATION`, `NOTIFY_UNDO_DURATION`, and `announce(text, politeness)`.
+  Atlas' `showNotice` maps onto it with `id: "notice"`.
+- `UndoNotice` (`@memento/ui/undo-notice`): «Done. Undo» in the page, above the list a row left,
+  with a bar that counts down its 10 s and stops while the pointer or the focus is on it. A polite
+  live region that stays in the page. Playout's `VUndoNotice`, without `floating` (that is
+  `notify`'s Undo toast).
+
+**Changed parts**
+
+- `Toaster`: 4 toasts visible and 5 s by default, as `notify`; `undoLabel` and `closeLabel`
+  (locale `memento.undo`, `aria.close`). Every toast is read from two live regions it keeps in the
+  page, errors assertively, and vue-sonner's own region is turned off: an app that announced its
+  toasts from its own regions drops that, or they are read twice. The clock stops while the focus
+  is in the stack, not only under the pointer (vue-sonner does not). The action button is 24 px
+  tall at least (it was 23), 44 px to a finger.
+- **The focus ring** is a 2 px outline in `--ring`, 2 px off the control's edge (`focus-ring`, or
+  `focus-ring-inset` inside it), on every action control: it was a box-shadow on the edge, barely
+  visible on a solid primary button (violet on violet under Playout's theme). `--ring` is 3:1 on
+  every surface in both themes (tested), for WCAG 2.2's focus appearance. Text fields keep their
+  ring. An app's own control can take the class.
+- The ✕ that empties a `Select` or a `MultiSelect`, and a small `DatePicker`'s calendar button,
+  are 24 px (they were 20 px with a mouse: WCAG 2.5.8).
+
+**Fixed**
+
+- A busy `Button` (`loading`) keeps its label as its accessible name. Since 0.2.4 the label was
+  hidden with `visibility: hidden`, which left the button nameless while busy (axe's
+  `button-name`); Atlas and TIM can drop any `aria-label` added for it.
+
+**Site**
+
+- Pages for Error summary and Undo notice; the toast page states the rules (a success only when
+  the page does not show the result) and the Button page the focus ring. The UI gates run axe on
+  WCAG 2.2 AA (target size included), open a busy button, toasts, a refused form and an undo
+  notice, and check the focus ring on every button variant in light and dark, under Memento IT's
+  colours and Playout's.
+
 ## 0.3.3 (2026-12-19)
 
 - `FloatingAction` (`@memento/ui/floating-action`): a list page's «add» on a phone, floating
