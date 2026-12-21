@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import { RefreshCw } from "lucide-vue-next";
 import { ref } from "vue";
-import { toast } from "vue-sonner";
+import { notify } from "@memento/ui/sonner";
 
 import { Button } from "@memento/ui/button";
 
@@ -15,7 +15,7 @@ function refresh () {
     refreshing.value = true;
     setTimeout(() => {
         refreshing.value = false;
-        toast.error("The servers did not refresh", { description: "The list shows them as of 10:42.", action: { label: "Try again", onClick: refresh } });
+        notify.error("The servers did not refresh", { description: "The list shows them as of 10:42.", action: { label: "Try again", onClick: refresh } });
     }, 900);
 }
 </script>

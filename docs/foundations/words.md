@@ -33,6 +33,7 @@ app.use(OpenVue, {
             status: { running: 'Kjører', waiting: 'Venter', queued: 'I kø', done: 'Ferdig', failed: 'Feilet', blocked: 'Blokkert', idle: 'Inaktiv' },
             theme: { label: 'Tema', system: 'Systemets tema', light: 'Lyst tema', dark: 'Mørkt tema' },
             fileUpload: { choose: 'Velg en fil', drop: 'Slipp en fil her, eller velg en' },
+            undo: 'Angre',
         },
     },
 });
@@ -49,7 +50,7 @@ fillWord('{0} selected', 3); // "3 selected"
 
 | Key | English | Where |
 | --- | --- | --- |
-| `aria.close` | Close | The ✕ of a dialog and a sheet |
+| `aria.close` | Close | The ✕ of a dialog, a sheet and a toast |
 | `aria.breadcrumb` | Breadcrumb | The breadcrumb's name |
 | `clear` | Clear | The ✕ of a select, a multi-select, a combobox |
 | `selectionMessage` | {0} selected | A multi-select's count |
@@ -64,6 +65,8 @@ fillWord('{0} selected', 3); // "3 selected"
 | `memento.loading` | Loading | A spinner's name |
 | `memento.progress` | Progress | A progress bar's name, when it has no label |
 | `memento.retry` | Try again | An error state's button |
+| `memento.errorSummary` | There is a problem | An error summary's heading, when the app gives none |
+| `memento.undo` | Undo | The Undo button of an undo notice and of a toast with an Undo |
 | `memento.trend.up` · `.down` | Up, Down | A stat's change, for a screen reader |
 | `memento.table` | Table | A table that scrolls sideways (its region's name) |
 | `aria.previousPageLabel` · `aria.nextPageLabel` | Previous page, Next page | Pagination's buttons |
