@@ -281,6 +281,18 @@
   --text-3xs--line-height: 0.875rem;
 
   --ease-drawer: cubic-bezier(0.32, 0.72, 0, 1);
+
+  /* An offer's time running out (`UndoNotice`'s bar): it empties towards the start. The caller sets
+     the duration (`animation-duration`) and stops it (`animation-play-state`). */
+  --animate-countdown: countdown 10s linear forwards;
+  @keyframes countdown {
+    from {
+      transform: scaleX(1);
+    }
+    to {
+      transform: scaleX(0);
+    }
+  }
 }
 
 /*
