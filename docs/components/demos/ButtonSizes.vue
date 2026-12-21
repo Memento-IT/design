@@ -40,6 +40,9 @@ function sync () {
         aria-hidden="true"
       /> {{ syncing ? "Syncing…" : "Sync now" }}
     </Button>
+    <Button loading>
+      Saving changes
+    </Button>
     <Button disabled>
       Disabled
     </Button>

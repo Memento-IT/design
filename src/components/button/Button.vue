@@ -37,6 +37,11 @@ const props = withDefaults(defineProps<Props>(), {
 const element = () => (props.as === "button" ? "BUTTON" : props.as);
 const classes = () => cn(buttonVariants({ variant: props.variant, size: props.size }), props.loading && "relative cursor-progress active:scale-100", props.class);
 
+// While loading, the label stays where it was, so the button keeps its width, and in the
+// accessibility tree, so it keeps its name: hidden by its colour and opacity, not by `visibility`
+// or `aria-hidden` (either would leave a busy button without a name). The spinner is decorative:
+// `aria-busy` says it.
+//
 // Loading is not native `disabled`, which would throw the focus to <body> from the button that was
 // just pressed: the press is swallowed here instead, before the app's handler and a link's or a
 // form's own action (the capture phase; a canceled click neither follows a link nor submits).
@@ -100,7 +105,7 @@ onBeforeUnmount(() => {
       data-testid="button-spinner"
     />
     <span
-      :class="loading ? 'contents invisible' : 'contents'"
+      :class="loading ? 'contents text-transparent [&_*]:opacity-0' : 'contents'"
       data-slot="button-label"
     ><slot /></span>
   </OvButton>

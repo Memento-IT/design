@@ -31,6 +31,22 @@ describe("Button loading", () => {
         expect(button.hasAttribute("aria-disabled")).toBe(false);
     });
 
+    it("keeps its label as its accessible name while busy", async () => {
+        // The name from content, as a screen reader computes it: text outside what is hidden from it
+        // (`aria-hidden`, `hidden`, and `visibility: hidden`, here Tailwind's `invisible`).
+        const nameOf = (node: Node): string => {
+            if (node.nodeType === Node.TEXT_NODE) return node.textContent ?? "";
+            const element = node as Element;
+            if (element.getAttribute("aria-hidden") === "true" || element.hasAttribute("hidden") || element.classList.contains("invisible")) return "";
+            return [...element.childNodes].map(nameOf).join("");
+        };
+        const w = mount(Button, { props: { loading: true }, slots: { default: "Save changes" } });
+        expect(nameOf(w.element).trim()).toBe("Save changes");
+        expect(w.get("[data-testid=button-spinner]").attributes("aria-hidden")).toBe("true");
+        // Hidden from sight by its colour and opacity, which keep it in the accessibility tree.
+        expect(w.get("[data-slot=button-label]").classes()).toEqual(expect.arrayContaining(["text-transparent"]));
+    });
+
     it("runs the app's @click when the clock does not move between mount and press (a frozen Date)", () => {
         vi.useFakeTimers({ toFake: ["Date"] });
         vi.setSystemTime(new Date("2026-12-01T12:00:00Z"));
