@@ -271,7 +271,7 @@ const pt = computed(() => ({
     },
     dropdown: {
         "data-slot": "date-picker-trigger",
-        "class": cn(touchTarget, TRIGGER, props.size === "sm" ? "size-5 [&_svg]:size-3.5" : "size-6"),
+        "class": cn(touchTarget, TRIGGER, "size-6", props.size === "sm" && "[&_svg]:size-3.5"),
     },
     panel: {
         "data-slot": "date-picker-content",
