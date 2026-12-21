@@ -1,9 +1,9 @@
 <script setup lang="ts">
-import { computed, nextTick, reactive, ref, watch } from "vue";
+import { computed, reactive, ref, watch } from "vue";
 
 import { Button } from "@memento/ui/button";
-import { Callout } from "@memento/ui/callout";
 import { Checkbox } from "@memento/ui/checkbox";
+import { ErrorSummary, type ErrorSummaryItem } from "@memento/ui/error-summary";
 import { Field } from "@memento/ui/field";
 import { Input } from "@memento/ui/input";
 import { Select, type SelectOption } from "@memento/ui/select";
@@ -25,8 +25,9 @@ type Checked = keyof typeof LABELS;
 const errors = ref<Partial<Record<Checked, string>>>({});
 const saving = ref(false);
 const saved = ref(false);
-const summary = ref<HTMLElement | null>(null);
-const count = computed(() => Object.keys(errors.value).length);
+// The summary's list: a new one for each refused save, which is what makes it take the focus.
+const summary = ref<ErrorSummaryItem[]>([]);
+const count = computed(() => summary.value.length);
 
 // A field the reader changes loses its error; the others keep theirs until the next save.
 for (const key of Object.keys(LABELS) as Checked[]) {
@@ -51,17 +52,8 @@ async function save () {
     await new Promise(resolve => setTimeout(resolve, 600));
     saving.value = false;
     errors.value = refusals();
-    if (count.value) {
-        // The summary takes the focus: its heading is read, once, and its links lead to each field.
-        await nextTick();
-        summary.value?.focus();
-    } else {
-        saved.value = true;
-    }
-}
-
-function go (key: Checked) {
-    document.getElementById(`settings-${key}`)?.focus();
+    summary.value = (Object.entries(errors.value) as [Checked, string][]).map(([key, message]) => ({ id: `settings-${key}`, label: LABELS[key], message }));
+    saved.value = !count.value;
 }
 </script>
 
@@ -71,35 +63,11 @@ function go (key: Checked) {
     novalidate
     @submit.prevent="save"
   >
-    <div
-      v-if="count"
-      ref="summary"
-      aria-labelledby="settings-errors-title"
-      class="rounded-lg outline-offset-2 focus:outline-2 focus:outline-destructive"
-      role="group"
-      tabindex="-1"
-    >
-      <Callout status="failed">
-        <h3
-          id="settings-errors-title"
-          class="m-0 text-sm font-semibold"
-        >
-          {{ count === 1 ? "1 setting was not saved" : `${count} settings were not saved` }}
-        </h3>
-        <ul class="mt-1 mb-0 flex list-none flex-col gap-1 p-0">
-          <li
-            v-for="(message, key) in errors"
-            :key="key"
-          >
-            <a
-              class="font-medium text-foreground underline underline-offset-2"
-              :href="`#settings-${key}`"
-              @click.prevent="go(key)"
-            >{{ LABELS[key] }}</a>: {{ message }}
-          </li>
-        </ul>
-      </Callout>
-    </div>
+    <ErrorSummary
+      :errors="summary"
+      :heading-level="3"
+      :title="count === 1 ? '1 setting was not saved' : `${count} settings were not saved`"
+    />
 
     <section aria-labelledby="settings-company-title">
       <h2
