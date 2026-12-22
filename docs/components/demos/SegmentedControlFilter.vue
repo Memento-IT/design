@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import { computed, ref } from "vue";
 
-import { SegmentedControl, type SegmentedOption } from "@memento/ui/segmented-control";
+import { SegmentedControl, SegmentedLabel, type SegmentedOption } from "@memento/ui/segmented-control";
 
 type Show = "open" | "waiting" | "closed";
 const TICKETS = [
@@ -29,7 +29,7 @@ const rows = computed(() => TICKETS.filter(t => t.status === show.value));
       :options="OPTIONS"
     >
       <template #option="{ option }">
-        {{ option.label }}
+        <SegmentedLabel :text="option.label" />
         <span class="text-xs text-muted-foreground tabular-nums">{{ countOf(option.value) }}</span>
       </template>
     </SegmentedControl>

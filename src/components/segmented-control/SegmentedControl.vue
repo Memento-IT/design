@@ -4,6 +4,7 @@ import type { SegmentedOption } from ".";
 import OvSelectButton from "openvue/selectbutton";
 import { computed, nextTick, onMounted, ref, watch } from "vue";
 import { cn, touchTarget } from "../../lib/utils";
+import SegmentedLabel from "./SegmentedLabel.vue";
 
 /*
  * One of a few options side by side (a period, a status filter), on OpenVue's SelectButton: the
@@ -13,6 +14,10 @@ import { cn, touchTarget } from "../../lib/utils";
  * (the picked option, else the first that can be picked), and the arrow keys move *and* pick,
  * skipping disabled options and wrapping round; Home and End go to the ends. Space or Enter on an
  * option picks it (the button's own click). `#option` replaces an option's icon and text.
+ *
+ * Options are drawn regular and the picked one medium: five medium words in a toolbar outweighed
+ * the page's title, and the raised option alone marked the pick. Each word holds its picked width
+ * (`SegmentedLabel`), so moving the pick shifts nothing.
  */
 
 const props = withDefaults(defineProps<{
@@ -100,7 +105,7 @@ function onKeydown (event: KeyboardEvent) {
     group.value?.$el.querySelectorAll<HTMLElement>("[role=radio]")[index]?.focus();
 }
 
-const BUTTON = `text-foreground dark:text-muted-foreground inline-flex h-[calc(100%-1px)] flex-1 items-center justify-center gap-1.5 rounded-md border border-transparent px-2 py-1 text-sm font-medium whitespace-nowrap transition-[color,box-shadow] outline-none focus-ring disabled:pointer-events-none disabled:opacity-50 data-[state=active]:bg-card data-[state=active]:shadow-sm dark:data-[state=active]:border-input dark:data-[state=active]:bg-input/30 dark:data-[state=active]:text-foreground [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-4`;
+const BUTTON = `text-foreground dark:text-muted-foreground inline-flex h-[calc(100%-1px)] flex-1 items-center justify-center gap-1.5 rounded-md border border-transparent px-2 py-1 text-sm font-normal data-[state=active]:font-medium whitespace-nowrap transition-[color,box-shadow] outline-none focus-ring disabled:pointer-events-none disabled:opacity-50 data-[state=active]:bg-card data-[state=active]:shadow-sm dark:data-[state=active]:border-input dark:data-[state=active]:bg-input/30 dark:data-[state=active]:text-foreground [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-4`;
 
 /** What OpenVue hands a toggle button's pass-through: its state, and the button's own instance (keyed by value). */
 interface ToggleContext { context: { active: boolean }; instance: { $: { vnode: { key: unknown } } } }
@@ -161,7 +166,7 @@ const pt = computed(() => ({
           v-if="option.icon"
           aria-hidden="true"
         />
-        <span class="truncate">{{ option.label }}</span>
+        <SegmentedLabel :text="option.label" />
       </slot>
     </template>
   </OvSelectButton>
