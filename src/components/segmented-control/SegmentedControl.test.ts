@@ -124,6 +124,18 @@ describe("SegmentedControl", () => {
         expect(radios()[1]!.textContent).toBe("Month");
     });
 
+    // Inline, an option is as wide as its word (its width is measured in the site's gates). An
+    // equal share of the band, the options' flex-1 with a word that may truncate, cut «Month».
+    it("sizes an inline option to its word, and shares a fluid band", async () => {
+        const { wrapper } = render();
+        await flushPromises();
+        expect(radios().every(r => r.classList.contains("flex-none") && !r.classList.contains("flex-1"))).toBe(true);
+        wrapper.unmount();
+        render({ fluid: true });
+        await flushPromises();
+        expect(radios().every(r => r.classList.contains("flex-1") && r.classList.contains("min-w-0"))).toBe(true);
+    });
+
     it("stretches with fluid, and a disabled group has no Tab stop", async () => {
         render({ fluid: true, disabled: true });
         await flushPromises();

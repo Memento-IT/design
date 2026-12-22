@@ -113,6 +113,13 @@ const STATES = [
 
 /** What only a browser can tell, each on a page: [page, what, check → the failures], desktop, light. */
 const LOOKS = [
+    // An inline segmented control is as wide as its words: none is cut. 0.4.0 let a word truncate
+    // (for a fluid band) and so shrank every option to an equal share of the band, cutting each
+    // word longer than the average («Month», «CSV»).
+    ["/components/segmented-control.html", "every inline option's word whole", page => page.evaluate(() =>
+        [...document.querySelectorAll("[data-slot=segmented-control]:not(.w-full) [data-slot=segmented-control-label] > span")]
+            .filter(word => word.scrollWidth > word.clientWidth)
+            .map(word => `«${word.textContent}» cut to ${word.clientWidth}px of ${word.scrollWidth}px`))],
     // A clear ✕ sits by the chevron (the box's last icon), however wide the box (`w-full`, `w-56`).
     ...["select", "combobox", "multi-select"].map(name => [`/components/${name}.html`, "the ✕ by the chevron", page => page.evaluate(() => {
         const clears = [...document.querySelectorAll("[data-slot=select-clear], [data-slot=combobox-clear], [data-slot=multi-select-clear]")];

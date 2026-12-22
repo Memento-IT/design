@@ -1,5 +1,16 @@
 # Changelog
 
+## 0.4.1 (unreleased)
+
+**Fixed**
+
+- `SegmentedControl`, inline (not `fluid`): every option is as wide as its word again. 0.4.0 let
+  a word truncate, for a fluid band, which made an option's smallest width its padding: the
+  options' equal share of a band as wide as they are then cut every word longer than the average
+  («Month» and «Week» beside «Year», «CSV» beside «PDF», a status with its count). An inline option
+  no longer flexes (`flex-none`); a fluid band still shares its width, each word truncating in its
+  share. The site's gates check that no inline option's word is cut.
+
 ## 0.4.0 (2026-12-22)
 
 The shared pieces of the forms-and-feedback standard, from what worked best in Playout and Atlas,

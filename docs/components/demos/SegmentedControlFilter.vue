@@ -47,7 +47,7 @@ const rows = computed(() => TICKETS.filter(t => t.status === show.value));
       <SegmentedControl
         aria-label="Chart"
         default-value="bars"
-        :options="[{ value: 'bars', label: 'Bars' }, { value: 'lines', label: 'Lines' }]"
+        :options="[{ value: 'bars', label: 'Bars' }, { value: 'lines', label: 'Lines' }, { value: 'stacked', label: 'Stacked areas' }]"
         size="sm"
       />
       <SegmentedControl
