@@ -1,2 +1,2 @@
 export { default as FloatingAction } from "./FloatingAction.vue";
-export { foldOnScroll, opensKeyboard } from "./fold";
+export { foldOnScroll, opensKeyboard, scrollRun, type ScrollRun } from "./fold";
