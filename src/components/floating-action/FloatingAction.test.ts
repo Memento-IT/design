@@ -2,7 +2,7 @@ import { flushPromises, mount } from "@vue/test-utils";
 import { nextTick } from "vue";
 import { afterEach, describe, expect, it, vi } from "vitest";
 import { setViewport } from "../../../test/viewport";
-import { FloatingAction, foldOnScroll, opensKeyboard } from ".";
+import { FloatingAction, foldOnScroll, opensKeyboard, scrollRun } from ".";
 
 const action = () => document.querySelector<HTMLButtonElement>("[data-slot=floating-action]");
 const spacer = () => document.querySelector("[data-slot=floating-action-spacer]");
@@ -21,12 +21,54 @@ afterEach(() => {
 });
 
 describe("foldOnScroll", () => {
-    it("is open near the top, folds going down, opens going up, and ignores a jitter", () => {
+    it("is open near the top, folds after a run down, opens after a run up, and ignores a short one", () => {
         expect(foldOnScroll(4, 200, true)).toBe(false);
-        expect(foldOnScroll(120, 100, false)).toBe(true);
-        expect(foldOnScroll(100, 120, true)).toBe(false);
-        expect(foldOnScroll(102, 100, true)).toBe(true);
-        expect(foldOnScroll(102, 100, false)).toBe(false);
+        expect(foldOnScroll(130, 100, false)).toBe(true);
+        expect(foldOnScroll(100, 130, true)).toBe(false);
+        // Shorter than FOLD_TRAVEL either way: it stays as it was.
+        expect(foldOnScroll(110, 100, false)).toBe(false);
+        expect(foldOnScroll(90, 100, true)).toBe(true);
+    });
+});
+
+describe("scrollRun", () => {
+    it("keeps its start while the scroll goes one way, and starts again where it turns", () => {
+        let run = scrollRun(undefined, 100);
+        expect(run).toEqual({ top: 100, start: 100 });
+        run = scrollRun(run, 110);
+        run = scrollRun(run, 130);
+        expect(run).toEqual({ top: 130, start: 100 });
+        run = scrollRun(run, 120);
+        expect(run).toEqual({ top: 120, start: 130 });
+    });
+
+    it("reads iOS's rubber band at either end as no movement", () => {
+        let run = scrollRun(undefined, 480, 500);
+        run = scrollRun(run, 500, 500);
+        run = scrollRun(run, 560, 500); // past the end, bouncing
+        expect(run).toEqual({ top: 500, start: 480 });
+        run = scrollRun(run, 500, 500); // back: no turn, so no opening
+        expect(run).toEqual({ top: 500, start: 480 });
+        expect(scrollRun(undefined, -40).top).toBe(0);
+    });
+
+    it("folds only after a run, through many small events", () => {
+        let run = scrollRun(undefined, 100);
+        let folded = false;
+        for (const top of [104, 108, 112, 116, 120]) {
+            run = scrollRun(run, top);
+            folded = foldOnScroll(run.top, run.start, folded);
+        }
+        expect(folded).toBe(false);
+        for (const top of [124, 128]) {
+            run = scrollRun(run, top);
+            folded = foldOnScroll(run.top, run.start, folded);
+        }
+        expect(folded).toBe(true);
+        // A momentum scroll's small last steps back do not open it.
+        run = scrollRun(run, 126);
+        folded = foldOnScroll(run.top, run.start, folded);
+        expect(folded).toBe(true);
     });
 });
 

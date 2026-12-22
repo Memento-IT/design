@@ -1,5 +1,18 @@
 # Changelog
 
+## (unreleased)
+
+**Fixed**
+
+- `FloatingAction` folds and opens smoothly. Its width switched to `w-14` at once (a width cannot
+  ease from `auto`) while its word eased a `max-width` toward 16rem, a ceiling it never reached, so
+  the word spent half the time standing still and then jumped. The padding is now constant and the
+  word sits in a grid column that eases between `0fr` and `1fr`: the button follows the word's
+  own width. And it folds after a run of 24 px one way (`FOLD_TRAVEL`), not after any 4 px event:
+  the small last steps of a momentum scroll, and iOS's rubber band at the end of a list, flipped it
+  back and forth. `foldOnScroll(top, start, folded)` now takes where the run started, which the new
+  `scrollRun(run, top, max)` follows for one scrolling box.
+
 ## 0.4.1 (2026-12-22)
 
 **Fixed**

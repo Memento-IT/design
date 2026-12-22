@@ -53,8 +53,12 @@ Slot `icon`: the mark, a plus by default (decorative). Event `click`.
 Place it **last in the page's scrolling content**: it keeps its height there (a spacer), so the
 last row scrolls clear of it. It folds on a scroll of the window or of any box the page scrolls
 in (heard on the document), and hides while a text field has the focus. It sits on the
-`--z-tabbar` layer, under sheets and dialogs. `foldOnScroll(top, previous, folded)` and
-`opensKeyboard(element)` are exported for an app that draws its own.
+`--z-tabbar` layer, under sheets and dialogs. It folds and opens after a run of 24 px one way, not
+on each scroll event, so a momentum scroll's last steps or iOS's bounce at the end of a list do not
+flip it; the word eases in and out on its own width (a grid column between `0fr` and `1fr`), never
+a set one. `foldOnScroll(top, start, folded)`, `scrollRun(run, top, max)` (one box's run: where it
+is, where its direction began) and `opensKeyboard(element)` are exported for an app that draws its
+own.
 
 <<< ./demos/FloatingActionPhone.vue
 

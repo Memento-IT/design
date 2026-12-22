@@ -5,7 +5,7 @@ import { useMediaQuery } from "@vueuse/core";
 import { Plus } from "lucide-vue-next";
 import { Button } from "../button";
 import { cn } from "../../lib/utils";
-import { foldOnScroll, opensKeyboard } from "./fold";
+import { foldOnScroll, opensKeyboard, scrollRun, type ScrollRun } from "./fold";
 
 /**
  * A list page's one «add» action on a phone, floating above the `TabBar` at the thumb, with its
@@ -54,16 +54,18 @@ const shown = computed(() => props.breakpoint === false || narrow.value);
 // Folded while scrolling down. A page scrolls either the window or one of its own boxes (a view
 // that owns its scrolling), so the scroll is heard on the document, in the capture phase, from
 // whichever box moved; a sideways scroll (a row of chips) does not move `scrollTop` and is ignored.
+// Each box keeps its run (`scrollRun`): the fold follows a run of some length in one direction,
+// never a single event.
 const folded = shallowRef(false);
-const tops = new WeakMap<object, number>();
+const runs = new WeakMap<object, ScrollRun>();
 function onScroll (event: Event): void {
     const target = event.target === document ? document.scrollingElement : event.target;
     if (!(target instanceof Element)) return;
-    const top = target.scrollTop;
-    const previous = tops.get(target) ?? 0;
-    tops.set(target, top);
-    if (top === previous) return;
-    folded.value = foldOnScroll(top, previous, folded.value);
+    const previous = runs.get(target) ?? { top: 0, start: 0 };
+    const run = scrollRun(previous, target.scrollTop, target.scrollHeight - target.clientHeight || undefined);
+    runs.set(target, run);
+    if (run.top === previous.top) return;
+    folded.value = foldOnScroll(run.top, run.start, folded.value);
 }
 
 // Hidden while the keyboard is up: a text field has the focus.
@@ -83,11 +85,15 @@ onBeforeUnmount(() => {
     document.removeEventListener("focusout", onFocusOut);
 });
 
+// Its width is never set: the padding is constant (18px either side of a 20px icon: a 56px circle
+// folded), and the word sits in a grid column that eases between `0fr` and `1fr`, so the button
+// grows and shrinks with the word itself. A width switched to `w-14` could not be eased (from
+// `auto`), and a `max-width` easing toward a ceiling the word never reached spent half its time
+// doing nothing and then jumped.
 const classes = computed(() => cn(
-    "fixed right-[calc(1rem+env(safe-area-inset-right))] z-(--z-tabbar) h-14 pointer-coarse:h-14 rounded-full text-base font-semibold shadow-lg",
-    "transition-[padding,gap,transform,box-shadow] duration-(--motion-base) ease-out motion-reduce:transition-none",
+    "fixed right-[calc(1rem+env(safe-area-inset-right))] z-(--z-tabbar) h-14 min-w-14 pointer-coarse:h-14 rounded-full text-base font-semibold shadow-lg",
+    "gap-0 px-4.5 pointer-coarse:px-4.5",
     props.tabBar ? "bottom-[calc(3.5rem+env(safe-area-inset-bottom)+1rem)]" : "bottom-[calc(env(safe-area-inset-bottom)+1rem)]",
-    folded.value ? "w-14 gap-0 px-0 pointer-coarse:px-0" : "gap-2 px-5 pointer-coarse:px-5",
     "[&_svg:not([class*='size-'])]:size-5",
     props.class,
 ));
@@ -125,9 +131,10 @@ const classes = computed(() => cn(
             <Plus aria-hidden="true" />
           </slot>
           <span
-            class="overflow-hidden whitespace-nowrap transition-[max-width,opacity] duration-(--motion-base) ease-out motion-reduce:transition-none"
-            :class="folded ? 'max-w-0 opacity-0' : 'max-w-64 opacity-100'"
-          >{{ label }}</span>
+            class="grid transition-[grid-template-columns,opacity] duration-(--motion-base) ease-drawer motion-reduce:transition-none"
+            :class="folded ? 'grid-cols-[0fr] opacity-0' : 'grid-cols-[1fr] opacity-100'"
+            data-slot="floating-action-label"
+          ><span class="min-w-0 overflow-hidden"><span class="block whitespace-nowrap pl-2 pr-0.5">{{ label }}</span></span></span>
         </Button>
       </Transition>
     </Teleport>
