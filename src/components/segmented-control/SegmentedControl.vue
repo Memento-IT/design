@@ -133,7 +133,11 @@ const pt = computed(() => ({
             "tabindex": instance.$.vnode.key === tabStop.value ? 0 : -1,
             "data-slot": "segmented-control-item",
             "data-state": context.active ? "active" : "inactive",
-            "class": cn(BUTTON, touchTarget, props.fluid ? "min-w-0" : "shrink-0"),
+            // Fluid, the options share the band (flex-1) and a word truncates in its share. Inline,
+            // each is as wide as its word (flex-none): its word may truncate (min-w-0, for a fluid
+            // band), so an option's smallest width is its padding, and an equal share of a band as
+            // wide as its options cut every word longer than the average («Month», «CSV»).
+            "class": cn(BUTTON, touchTarget, props.fluid ? "min-w-0" : "flex-none"),
         }),
         content: { class: "contents" },
     },
