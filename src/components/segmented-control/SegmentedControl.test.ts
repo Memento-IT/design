@@ -108,6 +108,22 @@ describe("SegmentedControl", () => {
         expect(radios().map(r => r.textContent)).toEqual(["Week", "Month*", "Quarter", "Year"]);
     });
 
+    // Five medium words in a toolbar outweighed the page's title; and a word that grew when it
+    // was picked pushed its neighbours along an inline band.
+    it("draws the options regular and the picked one medium, each word holding its picked width", async () => {
+        render();
+        await flushPromises();
+        for (const radio of radios()) {
+            expect(radio.className).toContain("font-normal");
+            expect(radio.className).toContain("data-[state=active]:font-medium");
+        }
+        const label = radios()[1]!.querySelector<HTMLElement>("[data-slot=segmented-control-label]")!;
+        expect(label.dataset.text).toBe("Month");
+        expect(label.className).toContain("after:content-[attr(data-text)]");
+        expect(label.className).toContain("after:invisible");
+        expect(radios()[1]!.textContent).toBe("Month");
+    });
+
     it("stretches with fluid, and a disabled group has no Tab stop", async () => {
         render({ fluid: true, disabled: true });
         await flushPromises();

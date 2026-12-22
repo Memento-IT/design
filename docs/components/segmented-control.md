@@ -12,8 +12,9 @@ import SegmentedControlFilter from "./demos/SegmentedControlFilter.vue";
   <SegmentedControlPeriod />
 </Demo>
 
-A grey band with the options in it; the one that is picked is raised, as an open tab is. A press
-picks another. The arrow keys move along the band and pick as they go.
+A grey band with the options in it; the one that is picked is raised, as an open tab is, and its
+word is a step heavier than the others'. A press picks another. The arrow keys move along the band
+and pick as they go.
 
 **When to use**
 
@@ -47,7 +48,7 @@ a count beside its word. A small size sits in toolbars; disabled, it is greyed.
 ::: details For developers
 
 ```ts
-import { SegmentedControl, type SegmentedOption } from "@memento/ui/segmented-control";
+import { SegmentedControl, SegmentedLabel, type SegmentedOption } from "@memento/ui/segmented-control";
 ```
 
 | Prop | Type | What it does |
@@ -63,7 +64,13 @@ import { SegmentedControl, type SegmentedOption } from "@memento/ui/segmented-co
 
 | Slot | Scope | What it draws |
 | --- | --- | --- |
-| `option` | `{ option, selected }` | An option's content instead of its icon and label (a count beside it). |
+| `option` | `{ option, selected }` | An option's content instead of its icon and label (a count beside it). Put its word in a `<SegmentedLabel :text>`. |
+
+Options are drawn regular and the picked one medium. `SegmentedLabel` holds a word at its picked
+width (an unseen copy at that weight, a pseudo-element: no text, and no part of the accessible
+name), so on an inline band moving the pick does not push the other options along. The default
+label is one; a custom `#option` slot wraps its word in one too, and keeps anything beside it (a
+count) at a weight that does not change.
 
 Emits `update:modelValue`. `aria-label` / `aria-labelledby` and other attributes go on the band.
 

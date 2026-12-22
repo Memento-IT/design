@@ -42,6 +42,10 @@ so every app has one of each.
   ring. An app's own control can take the class.
 - The ✕ that empties a `Select` or a `MultiSelect`, and a small `DatePicker`'s calendar button,
   are 24 px (they were 20 px with a mouse: WCAG 2.5.8).
+- `SegmentedControl` draws its options regular and the picked one medium: five medium words in a
+  toolbar outweighed the page's title, and only the raised option marked the pick. Each word holds
+  its picked width, so moving the pick no longer pushes the other options along an inline band.
+  `SegmentedLabel` (exported) is that word; a custom `#option` slot wraps its word in one.
 
 **Fixed**
 
