@@ -1,6 +1,6 @@
 # Changelog
 
-## 0.4.0 (unreleased)
+## 0.4.0 (2026-12-22)
 
 The shared pieces of the forms-and-feedback standard, from what worked best in Playout and Atlas,
 so every app has one of each.
