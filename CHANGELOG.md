@@ -1,5 +1,16 @@
 # Changelog
 
+## (unreleased)
+
+**Changed**
+
+- `TabBar` is white: the card's colour at 90 % (`bg-card/90`, its hairline `border-border`), no
+  longer the desktop sidebar's grey. Every phone app on the kit had a light grey bar between a
+  grey page and the white chrome around it (the status bar, the browser's bars, Android's
+  navigation), a third shade that matched neither, and it ran into the home indicator's zone. The
+  dark theme keeps the sidebar's near black (`dark:bg-sidebar/95`), darker than the page like the
+  system bars there; the card's dark grey would have been lighter than the page.
+
 ## 0.4.2 (2026-12-22)
 
 **Fixed**
