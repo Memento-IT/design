@@ -48,6 +48,11 @@ import { TabBar, TabBarItem } from "@memento/ui/tab-bar";
 Slots of `TabBarItem`: `icon` (hidden from screen readers) and the default, its word. Give a
 `RouterLink` with `:as="RouterLink" :to="…"`.
 
+The bar is the card's white (the sidebar's near black in the dark theme), a little see-through
+and blurred, with a hairline above: the colour of the status bar, the browser's bars and the
+phone's own navigation, so it ends the screen instead of standing on it as a third grey. The
+hairline is what parts it from a white card scrolling under it; keep it.
+
 The bar covers the bottom of the page: pad the page's scrolling area with the `pb-tabbar`
 utility (56 px and the home indicator, nothing from `md` up). «More» usually opens the
 [Sidebar](./sidebar.html)'s phone sheet: give it `aria-expanded`.
