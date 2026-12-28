@@ -44,6 +44,19 @@ describe("Field", () => {
         expect(document.querySelector("[data-slot=field]")!.hasAttribute("data-invalid")).toBe(true);
     });
 
+    it("puts the hint under the control, so fields in a row keep their controls level", () => {
+        render({ hint: "Lower case, no spaces.", error: "A server is already called that." });
+        const slots = [...document.querySelector("[data-slot=field-control]")!.children].map(el => el.id);
+        expect(slots).toEqual(["hostname", "hostname-hint", "hostname-error"]);
+    });
+
+    it("keeps the hint with the label in a settings row", () => {
+        render({ hint: "Lower case, no spaces.", orientation: "horizontal" });
+        const hint = document.getElementById("hostname-hint")!;
+        expect(hint.previousElementSibling!.id).toBe("hostname-label");
+        expect(hint.closest("[data-slot=field-control]")).toBeNull();
+    });
+
     it("marks a required field quietly, in the label, and hands required to the control", () => {
         render({ required: true });
         expect(document.querySelector("label")!.textContent).toMatch(/Server name\s*required/);

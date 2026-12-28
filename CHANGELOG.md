@@ -1,5 +1,14 @@
 # Changelog
 
+## 0.4.4 (unreleased)
+
+**Changed**
+
+- `Field`: the hint is under the control, before the error, no longer between the label and the
+  control. In a row of two fields, one with a hint pushed its control below its neighbour's; the
+  labels now share a line and so do the controls. The `meta` slot moves with the hint. A settings
+  row (`horizontal`) keeps both with the label, on the left.
+
 ## 0.4.3 (2026-12-25)
 
 **Changed**
