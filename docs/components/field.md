@@ -13,8 +13,9 @@ import FieldSettings from "./demos/FieldSettings.vue";
   <FieldInput />
 </Demo>
 
-The label over the control, a grey hint under the label when the reader needs one. A field the
-form cannot do without says «required» beside its label, quietly.
+The label over the control, a grey hint under the control when the reader needs one: fields side
+by side keep their controls level, whichever of them has a hint. A field the form cannot do
+without says «required» beside its label, quietly.
 
 **When to use**
 
@@ -53,7 +54,7 @@ shows its own (see [A settings form](../patterns/settings-form.html)).
 
 Beside its control, the label and hint take the left and the control the right, all controls at
 one width, so a card of settings reads down two straight columns. Where the card is narrow (a
-phone, a side panel), the row stacks as a form field does. A switch sits at the row's end.
+phone, a side panel), the row stacks: label, hint, control. A switch sits at the row's end.
 
 ::: details For developers
 
@@ -65,7 +66,7 @@ import { Field } from "@memento/ui/field";
 | --- | --- | --- |
 | `id` | `string` | The control's id: the label's `for`, and the root of the label's, hint's and error's ids (`<id>-label`, `<id>-hint`, `<id>-error`). |
 | `label` | `string` | The label's text (or the `label` slot). |
-| `hint` | `string` | A grey line under the label. |
+| `hint` | `string` | A grey line under the control, before the error; in a settings row, under the label. |
 | `error` | `string` | The reason under the control, in red; the slot's `invalid` turns on. |
 | `required` | `boolean` | «required» beside the label, and `required` in the slot. |
 | `required-label` | `string` | That word; by default the app's locale (`memento.required`), else "required". |
@@ -76,7 +77,7 @@ import { Field } from "@memento/ui/field";
 | --- | --- | --- |
 | default | `{ id, labelId, describedBy, invalid, required }` | The control. Bind `:id`, `:aria-describedby="describedBy"`, `:invalid` (and `:required`). |
 | `label` | | The label's content instead of `label` (a badge beside it). |
-| `meta` | | More under the hint: a source, a recommended value, a link. |
+| `meta` | | More after the hint: a source, a recommended value, a link. |
 
 `describedBy` is the hint's and the error's ids, hint first, or `undefined` when there is neither.
 A control a `<label for>` cannot name (a [Radio group](./radio-group.html), a group of checkboxes)

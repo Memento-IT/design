@@ -13,6 +13,9 @@ import { cn } from "../../lib/utils";
  * with the control. The error is plain text (no live region): a refused save announces itself once,
  * from its summary at the top of the form, not from every field at once.
  *
+ * The hint is under the control, before the error: fields side by side in a row then keep their
+ * labels on one line and their controls on another, whichever of them has a hint.
+ *
  * `horizontal` is a settings row (Atlas' SettingRow, Linear's): the label and hint on the left, the
  * control on the right at one width, the error under the control. The field is its own container,
  * so the columns follow the card's width, not the window's; narrower than 36rem it stacks. A
@@ -39,7 +42,7 @@ defineSlots<{
     default?: (scope: FieldControlProps) => unknown
     /** The label's content instead of `label` (a badge beside it). */
     label?: () => unknown
-    /** More under the hint: a source, a recommended value, a link. */
+    /** More after the hint: a source, a recommended value, a link. */
     meta?: () => unknown
 }>();
 
@@ -85,21 +88,34 @@ const horizontal = computed(() => props.orientation === "horizontal");
             data-slot="field-required"
           >{{ requiredText }}</span>
         </Label>
-        <p
-          v-if="hint"
-          :id="hintId"
-          class="m-0 text-xs text-muted-foreground"
-          data-slot="field-hint"
-        >
-          {{ hint }}
-        </p>
-        <slot name="meta" />
+        <template v-if="horizontal">
+          <p
+            v-if="hint"
+            :id="hintId"
+            class="m-0 text-xs text-muted-foreground"
+            data-slot="field-hint"
+          >
+            {{ hint }}
+          </p>
+          <slot name="meta" />
+        </template>
       </div>
       <div
         class="flex min-w-0 flex-col gap-1.5"
         data-slot="field-control"
       >
         <slot v-bind="scope" />
+        <template v-if="!horizontal">
+          <p
+            v-if="hint"
+            :id="hintId"
+            class="m-0 text-xs text-muted-foreground"
+            data-slot="field-hint"
+          >
+            {{ hint }}
+          </p>
+          <slot name="meta" />
+        </template>
         <p
           v-if="error"
           :id="errorId"
